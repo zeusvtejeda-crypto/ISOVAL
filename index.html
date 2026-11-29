@@ -993,6 +993,19 @@ footer{
   contain-intrinsic-size:auto 600px;
 }
 
+/* Nav legible sobre el hero oscuro */
+nav:not(.scrolled) .nav-brand{color:#F3EDE0;}
+nav:not(.scrolled) .nav-links a{color:rgba(243,237,224,0.62);}
+nav:not(.scrolled) .nav-links a:hover{color:#F3EDE0;}
+/* Touch: sin hover, los títulos del portafolio siempre visibles */
+@media(hover:none){.port-glass{transform:none;opacity:1;}}
+/* Móvil: el hero no se mete bajo el nav y los botones caben */
+@media(max-width:1024px){.hero-content{padding-top:120px;}}
+@media(max-width:600px){
+  .hero-actions{gap:10px;}
+  .hero-actions .btn{flex:1;text-align:center;padding:16px 14px;}
+}
+
 /* prefers-reduced-motion: respeta preferencia del sistema */
 @media(prefers-reduced-motion:reduce){
   .reveal{transition:none;opacity:1;transform:none;}

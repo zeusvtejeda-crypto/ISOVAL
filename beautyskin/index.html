@@ -53,7 +53,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(251,247,244,.9);backdrop
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(1100px 600px at 90% 10%,#DCEFF2 0,transparent 60%),radial-gradient(800px 500px at 0% 100%,#F6E8E0 0,transparent 60%),var(--cream)}
 .script{font-family:'Great Vibes',cursive;font-weight:400;color:var(--rose2);font-size:clamp(28px,3.4vw,40px);line-height:1}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
 .hero h1{font-size:clamp(46px,7vw,84px)}
 .hero p.lead{font-size:19px;color:var(--ink2);max-width:520px;margin:22px 0 32px;font-weight:300}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -68,7 +68,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(251,247,244,.9);backdrop
 .badge{position:absolute;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(43,32,36,.35);font-size:14px;display:flex;gap:10px;align-items:center}
 .badge b{font:600 22px 'Cormorant Garamond'}
 .b1{left:-24px;bottom:70px}.b2{right:-16px;top:60px}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding:44px 0 60px}.hero-art{max-width:340px}.b1{left:-6px}.b2{right:-6px}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding-top:44px;padding-bottom:60px}.hero-art{max-width:340px}.b1{left:-6px}.b2{right:-6px}}
 /* promo */
 .promo{background:var(--ink);color:var(--cream);padding:0}
 .promo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:34px;padding-bottom:34px;flex-wrap:wrap}
@@ -346,7 +346,7 @@ input:invalid:not(:placeholder-shown)+.err-msg{display:block}
   <span class="hero-line"></span>
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Clínica estética en <span data-n="ciudad"></span></p>
+      <p class="eyebrow"><span>Clínica estética en <span data-n="ciudad"></span></span></p>
       <h1><span class="rw"><span class="rl" data-d="250">Resaltar</span></span><span class="rw"><span class="rl" data-d="420"><em>tu belleza</em>.</span></span></h1>
       <p class="script fade-up" style="margin-top:10px;animation-delay:.75s">Atrévete a ser como quieres ser</p>
       <p class="lead fade-up" style="animation-delay:.9s">Tu espacio 100% seguro y confiable en Tepic. Medicina estética con la <b data-n="medico"></b> y cosmetología profesional: cuidamos tu piel con profesionalismo, precisión y calidez.</p>
@@ -444,7 +444,7 @@ input:invalid:not(:placeholder-shown)+.err-msg{display:block}
 <section class="promos" id="promos">
   <div class="wrap">
     <div class="head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;max-width:none;flex-wrap:wrap"><div style="max-width:640px"><p class="eyebrow">Promociones</p><h2>Lo más pedido <em>este mes</em></h2><p>Toca una promoción para verla completa y apartarla por WhatsApp.</p></div><div class="pr-nav"><button type="button" id="prPrev" aria-label="Anterior">‹</button><button type="button" id="prNext" aria-label="Siguiente">›</button></div></div>
-    <div class="pr-row" id="prRow"></div>
+    <div class="pr-row reveal" id="prRow"></div>
   </div>
   <dialog class="lb" id="lb"><button class="lb-x" type="button" aria-label="Cerrar">✕</button><img id="lbImg" alt=""/><div class="lb-a"><a class="btn btn-rose" id="lbWa" target="_blank" rel="noopener">Apartar por WhatsApp</a></div></dialog>
 </section>
@@ -681,7 +681,7 @@ $('#waBar').href=waBase;
 (function(){var mb=$('#mbar'),h=document.querySelector('.hero');if(!mb||!h)return;var io=new IntersectionObserver(function(e){mb.classList.toggle('on',!e[0].isIntersecting)},{threshold:0});io.observe(h)})();
 // promociones + lightbox
 (function(){var P=[['01-toxina-botulinica','Toxina botulínica','$3,500 · retoque incluido'],['05-rinomodelacion','Rinomodelación','10% de descuento'],['02-hollywood-peel','Hollywood Peel','2 sesiones $1,450'],['06-labios','Labios','Ácido hialurónico'],['03-valoracion','Valoración','$300 a cuenta'],['04-menu-servicios','Todos los tratamientos','Ver menú']];
- var row=$('#prRow');row.innerHTML=P.map(function(p,i){return '<button type="button" class="pr reveal" data-i="'+i+'"><img src="posts/'+p[0]+'.png" alt="'+esc(p[1])+'" loading="lazy"/><div><b>'+esc(p[1])+'</b><span>'+esc(p[2])+'</span></div></button>'}).join('');
+ var row=$('#prRow');row.innerHTML=P.map(function(p,i){return '<button type="button" class="pr" data-i="'+i+'"><img src="posts/'+p[0]+'.png" alt="'+esc(p[1])+'" loading="lazy"/><div><b>'+esc(p[1])+'</b><span>'+esc(p[2])+'</span></div></button>'}).join('');
  var lb=$('#lb');row.onclick=function(e){var b=e.target.closest('.pr');if(!b)return;var p=P[+b.dataset.i];$('#lbImg').src='posts/'+p[0]+'.png';$('#lbImg').alt=p[1];$('#lbWa').href=waLink('Hola ✨ me interesa la promoción de '+p[1]+'. ¿Me dan informes?');if(lb.showModal)lb.showModal();else window.open('posts/'+p[0]+'.png')};
  lb.querySelector('.lb-x').onclick=function(){lb.close()};lb.onclick=function(e){if(e.target===lb)lb.close()};
  function step(d){row.scrollBy({left:d*(row.querySelector('.pr').offsetWidth+18),behavior:RM?'auto':'smooth'})}
