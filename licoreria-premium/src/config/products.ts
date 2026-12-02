@@ -189,7 +189,7 @@ export const products: Product[] = [
     presentation: "2 × 700 ml",
     availability: "consultar",
     stock: null,
-    image: null, // pendiente: "/products/duo-centenario.webp"
+    image: "/products/duo-centenario.webp",
     model3d: null,
     ambience: { key: "#e8c27a", rim: "#fff3d6", bg: "#0d0a05" },
     shape: "classic",
