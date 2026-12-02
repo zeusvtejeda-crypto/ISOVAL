@@ -107,6 +107,52 @@ footer img{height:26px;margin:0 auto 12px;mix-blend-mode:multiply}
 /* flotante */
 .float{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--brown);color:#fff;padding:13px 22px;border-radius:999px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.22)}
 
+
+/* ── animaciones ── */
+body::before{content:'';position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.03;background-size:220px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sp{position:fixed;top:0;left:0;height:2px;width:0;background:var(--brown);z-index:1000}
+@media(hover:hover) and (pointer:fine){body,a,button{cursor:none}
+#cur{position:fixed;top:0;left:0;pointer-events:none;z-index:9999}
+#cur .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--brown);transform:translate(-50%,-50%);transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+body.hov #cur .dot{transform:translate(-50%,-50%) scale(3);opacity:.55}}
+@media(hover:none){#cur{display:none}}
+header{transition:background .4s,box-shadow .4s}
+header.scrolled{background:rgba(245,244,242,.97);box-shadow:0 6px 24px rgba(74,53,41,.08)}
+header img{transition:height .3s}header.scrolled img{height:24px}
+nav a{position:relative}
+nav a::after{content:'';position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--brown);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+nav a:hover::after{transform:scaleX(1)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.rl{display:block;overflow:hidden}
+.rl>span{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.rl.go>span{transform:none}
+.hero figure{overflow:visible}
+.hero .imgw{overflow:hidden;border-radius:220px 220px 14px 14px}
+.hero .imgw img{border-radius:0;transform:scale(1.12);animation:kb 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{to{transform:scale(1.2) translate(-1.5%,1%)}}
+.hero .tag{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.cue{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:38px;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brown);opacity:0;animation:fadeIn 1s ease 2s forwards}
+.cue i{width:1px;height:46px;background:linear-gradient(var(--brown),transparent);transform-origin:top;animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes fadeIn{to{opacity:1}}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn-fill::before{content:'';position:absolute;inset:0;background:var(--brown-d);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1);z-index:-1}
+.btn-fill:hover::before{transform:scaleX(1)}
+.cta .btn-fill::before{background:#fff}
+.card{transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(74,53,41,.16)}
+.card img,.card .ph svg{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.card:hover img,.card:hover .ph svg{transform:scale(1.07)}
+.card .ph,.card{overflow:hidden}
+.step{transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .4s}
+.step:hover{transform:translateY(-6px);border-color:var(--brown);box-shadow:0 16px 34px rgba(74,53,41,.12)}
+.about .imgw{overflow:hidden;border-radius:14px}
+.about .imgw img{border-radius:0;height:118%;transform:translateY(0);will-change:transform}
+.float{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.22),0 0 0 0 rgba(111,82,67,.45)}50%{box-shadow:0 8px 24px rgba(0,0,0,.22),0 0 0 14px rgba(111,82,67,0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.rl>span{opacity:1;transform:none}}
 @media(max-width:820px){
   nav{display:none}
   .hero .wrap,.about .wrap{grid-template-columns:1fr}
@@ -118,8 +164,10 @@ footer img{height:26px;margin:0 auto 12px;mix-blend-mode:multiply}
 </style>
 </head>
 <body>
+<div id="cur"><div class="dot"></div></div>
+<div class="sp" id="sp"></div>
 
-<header>
+<header id="nav">
   <div class="wrap">
     <a href="#top"><img src="assets/logo.jpg" alt="Lunera — Lentes de sol"/></a>
     <nav>
@@ -136,15 +184,16 @@ footer img{height:26px;margin:0 auto 12px;mix-blend-mode:multiply}
     <div class="wrap">
       <div>
         <p class="eyebrow">Sun glasses · Tepic, Nayarit</p>
-        <h1>Tu estilo,<br><em>tu luz.</em></h1>
+        <h1><span class="rl" data-d="200"><span>Tu estilo,</span></span><span class="rl" data-d="450"><span><em>tu luz.</em></span></span></h1>
         <p>Una mirada diferente, un estilo único y detalles que nunca pasan desapercibidos. Lentes de sol para quien le gusta que lo noten.</p>
         <div class="ctas">
           <a class="btn btn-fill" href="https://ig.me/m/sun_lunera_glass" target="_blank" rel="noopener">Pedir por DM</a>
           <a class="btn btn-line" href="#estilos">Ver estilos</a>
         </div>
+        <div class="cue"><i></i>Desliza</div>
       </div>
       <figure>
-        <img src="assets/lentes.jpg" alt="Lentes de sol Lunera sobre bolso plateado" fetchpriority="high"/>
+        <div class="imgw"><img src="assets/lentes.jpg" alt="Lentes de sol Lunera sobre bolso plateado" fetchpriority="high"/></div>
         <span class="tag">The Lunera mood 🖤</span>
       </figure>
     </div>
@@ -154,22 +203,22 @@ footer img{height:26px;margin:0 auto 12px;mix-blend-mode:multiply}
 
   <section id="estilos">
     <div class="wrap">
-      <div class="head">
+      <div class="head reveal">
         <p class="eyebrow">Colección</p>
         <h2>Encuentra tu armazón</h2>
       </div>
       <div class="grid">
-        <article class="card">
+        <article class="card reveal">
           <div class="ph">
             <svg viewBox="0 0 200 80" fill="none" stroke="#1D1816" stroke-width="5" stroke-linecap="round"><ellipse cx="55" cy="42" rx="40" ry="20" fill="#1D1816"/><ellipse cx="145" cy="42" rx="40" ry="20" fill="#1D1816"/><path d="M95 40q5-6 10 0"/></svg>
           </div>
           <div class="t"><h3>Ovalados</h3><p>Mini, negros y con actitud. El detalle retro que sube cualquier outfit.</p></div>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <img src="assets/amarillos.jpg" alt="Lentes aviador con micas amarillas, café, gris y rosa"/>
           <div class="t"><h3>Aviador de colores</h3><p>Micas amarillas, ahumadas y rosas. Elige tu tono favorito.</p></div>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <div class="ph">
             <svg viewBox="0 0 200 90" fill="none" stroke="#1D1816" stroke-width="5" stroke-linejoin="round"><path d="M12 22h76l-6 44H24z" fill="#3a2f2a"/><path d="M112 22h76l-6 44h-58z" fill="#3a2f2a"/><path d="M88 30h24"/></svg>
           </div>
@@ -181,10 +230,10 @@ footer img{height:26px;margin:0 auto 12px;mix-blend-mode:multiply}
 
   <section class="about" id="nosotros">
     <div class="wrap">
-      <img src="assets/bolsa.jpg" alt="Lentes Lunera con accesorios"/>
+      <div class="imgw reveal"><img id="parImg" src="assets/bolsa.jpg" alt="Lentes Lunera con accesorios"/></div>
       <div>
         <p class="eyebrow">Sobre Lunera</p>
-        <h2>Detalles que nunca pasan desapercibidos</h2>
+        <h2 class="reveal">Detalles que nunca pasan desapercibidos</h2>
         <p>Somos una marca de lentes de sol de Tepic. Creemos que unos buenos lentes cambian todo el look, y que verse bien no tiene por qué costar de más.</p>
         <ul class="points">
           <li>Estilos para todos los días y para ocasiones especiales</li>
@@ -197,21 +246,21 @@ footer img{height:26px;margin:0 auto 12px;mix-blend-mode:multiply}
 
   <section id="pedir">
     <div class="wrap">
-      <div class="head">
+      <div class="head reveal">
         <p class="eyebrow">Fácil y rápido</p>
         <h2>Cómo pedir</h2>
       </div>
       <div class="steps">
-        <div class="step"><h3>Elige</h3><p>Revisa el catálogo en nuestras historias destacadas de Instagram.</p></div>
-        <div class="step"><h3>Escríbenos</h3><p>Mándanos DM con el modelo que te gustó y confirmamos disponibilidad.</p></div>
-        <div class="step"><h3>Recíbelo</h3><p>Coordinamos tu entrega en Tepic y estrenas tus lentes.</p></div>
+        <div class="step reveal"><h3>Elige</h3><p>Revisa el catálogo en nuestras historias destacadas de Instagram.</p></div>
+        <div class="step reveal"><h3>Escríbenos</h3><p>Mándanos DM con el modelo que te gustó y confirmamos disponibilidad.</p></div>
+        <div class="step reveal"><h3>Recíbelo</h3><p>Coordinamos tu entrega en Tepic y estrenas tus lentes.</p></div>
       </div>
     </div>
   </section>
 
   <section class="cta" id="contacto">
     <div class="wrap">
-      <h2>Pedidos por DM</h2>
+      <h2 class="reveal">Pedidos por DM</h2>
       <p>📍 Tepic, Nayarit<br>Escríbenos y encuentra los lentes que van contigo.</p>
       <div class="ctas">
         <a class="btn btn-fill" href="https://ig.me/m/sun_lunera_glass" target="_blank" rel="noopener">Escribir por Instagram</a>
@@ -227,5 +276,23 @@ footer img{height:26px;margin:0 auto 12px;mix-blend-mode:multiply}
 </footer>
 
 <a class="float" href="https://ig.me/m/sun_lunera_glass" target="_blank" rel="noopener">Pedir por DM</a>
+<script>
+(function(){
+var nav=document.getElementById('nav'),sp=document.getElementById('sp'),img=document.getElementById('parImg'),t=false;
+var dot=document.querySelector('#cur .dot');
+document.addEventListener('mousemove',function(e){dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px'},{passive:true});
+document.addEventListener('mouseover',function(e){document.body.classList.toggle('hov',!!e.target.closest('a,button,.card,.step'))});
+addEventListener('scroll',function(){if(t)return;t=true;requestAnimationFrame(function(){
+ var y=scrollY,sh=document.body.scrollHeight-innerHeight;
+ nav.classList.toggle('scrolled',y>50);sp.style.width=(sh>0?y/sh*100:0)+'%';
+ if(img){var r=img.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)img.style.transform='translateY('+(-(innerHeight/2-(r.top+r.height/2))*.08-20)+'px)'}
+ t=false})},{passive:true});
+document.querySelectorAll('.grid,.steps').forEach(function(g){g.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=i*110+'ms'})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.rl').forEach(function(el){setTimeout(function(){el.classList.add('go')},+el.dataset.d||0)});
+setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in')})},2500);
+})();
+</script>
 </body>
 </html>
