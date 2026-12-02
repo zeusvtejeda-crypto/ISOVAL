@@ -143,7 +143,7 @@ export const products: Product[] = [
   {
     id: "maestro-dobel",
     name: "Maestro Dobel Diamante",
-    price: null,
+    price: 850,
     presentation: "700 ml",
     availability: "consultar",
     stock: null,
@@ -180,6 +180,20 @@ export const products: Product[] = [
     ambience: { key: "#e8b65a", rim: "#fff3d6", bg: "#0e0a05" },
     shape: "classic",
     note: "Tequila reposado",
+    visible: true,
+  },
+  {
+    id: "duo-centenario",
+    name: "Dúo Gran Centenario",
+    price: 660,
+    presentation: "2 × 700 ml",
+    availability: "consultar",
+    stock: null,
+    image: null, // pendiente: "/products/duo-centenario.webp"
+    model3d: null,
+    ambience: { key: "#e8c27a", rim: "#fff3d6", bg: "#0d0a05" },
+    shape: "classic",
+    note: "Plata + Reposado",
     visible: true,
   },
 ];
