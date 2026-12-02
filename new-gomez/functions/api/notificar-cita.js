@@ -20,6 +20,23 @@ export async function onRequestPost({ request, env }) {
     });
   }
 
+  // Solo acepta peticiones que vengan del propio sitio (evita que terceros
+  // usen este endpoint para mandar correos al dueño).
+  var origin = request.headers.get('Origin') || '';
+  var host = new URL(request.url).host;
+  var okOrigin = false;
+  try { okOrigin = new URL(origin).host === host; } catch (e) {}
+  if (!okOrigin) {
+    return new Response(JSON.stringify({ ok: false, error: 'forbidden' }), {
+      status: 403, headers: { 'Content-Type': 'application/json' }
+    });
+  }
+  if (Number(request.headers.get('Content-Length') || 0) > 8192) {
+    return new Response(JSON.stringify({ ok: false, error: 'too_large' }), {
+      status: 413, headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
   var body;
   try { body = await request.json(); }
   catch (e) {
@@ -37,6 +54,12 @@ export async function onRequestPost({ request, env }) {
   var servicios = Array.isArray(body.servicios) ? body.servicios.slice(0, 10).map(function (s) { return String(s).slice(0, 80) }) : [];
   var total = Number(body.total) || 0;
   var nota = String(body.nota || '').slice(0, 500);
+
+  if (!/^[0-9+()\s-]{7,30}$/.test(telefono) || !fecha) {
+    return new Response(JSON.stringify({ ok: false, error: 'invalid' }), {
+      status: 400, headers: { 'Content-Type': 'application/json' }
+    });
+  }
 
   var html =
     '<div style="font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:480px;color:#15130F">' +

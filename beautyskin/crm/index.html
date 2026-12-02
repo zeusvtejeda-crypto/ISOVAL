@@ -284,8 +284,9 @@ function renderLogin(){
   dots();
   function press(n){
     if(n==='⌫'){v=v.slice(0,-1);dots();return}
+    var bl=+(localStorage.getItem(K('lock'))||0);if(Date.now()<bl){toast('Demasiados intentos. Espera '+Math.ceil((bl-Date.now())/1000)+' s');return}
     if(v.length>=4)return;v+=n;dots();
-    if(v.length===4){if(hash(N.slug+':'+v)===DB.cfg.pin){sessionStorage.setItem(K('auth'),'1');S.auth=true;render()}else{var d=$('#dots');d.classList.remove('err');void d.offsetWidth;d.classList.add('err');setTimeout(function(){v='';dots();toast('PIN incorrecto')},350)}}
+    if(v.length===4){if(hash(N.slug+':'+v)===DB.cfg.pin){localStorage.removeItem(K('fails'));sessionStorage.setItem(K('auth'),'1');S.auth=true;render()}else{var f=+(localStorage.getItem(K('fails'))||0)+1;localStorage.setItem(K('fails'),f);if(f>=5){localStorage.setItem(K('lock'),Date.now()+Math.min(60000*Math.pow(2,f-5),3600000))}var d=$('#dots');d.classList.remove('err');void d.offsetWidth;d.classList.add('err');setTimeout(function(){v='';dots();toast('PIN incorrecto')},350)}}
   }
   $('#pad').onclick=function(e){var b=e.target.closest('button');if(b)press(b.dataset.n)};
   document.onkeydown=function(e){if(S.auth)return;if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫')};

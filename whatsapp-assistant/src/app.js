@@ -17,8 +17,52 @@ const { generarRespuesta } = require("./brain");
 const { enviarTexto } = require("./whatsapp");
 const { reporte, aTexto } = require("./salud");
 
+const crypto = require("crypto");
 const app = express();
-app.use(express.json());
+app.disable("x-powered-by");
+
+// ── Cabeceras de seguridad básicas ──────────────────────────────
+app.use((_req, res, next) => {
+  res.set({
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "Cache-Control": "no-store",
+  });
+  next();
+});
+
+// ── Firma de Meta (X-Hub-Signature-256) ─────────────────────────
+// Con WHATSAPP_APP_SECRET definido (App Secret de la app de Meta) se
+// rechaza todo POST /webhook que no venga firmado por Meta. Sin la
+// variable sigue funcionando como antes, pero avisa en el log.
+const APP_SECRET = process.env.WHATSAPP_APP_SECRET || "";
+if (!APP_SECRET) {
+  console.warn("[seguridad] WHATSAPP_APP_SECRET no está definido: el webhook acepta mensajes SIN verificar firma.");
+}
+function firmaValida(req) {
+  const recibida = String(req.get("x-hub-signature-256") || "");
+  if (!req.rawBody) return false;
+  const esperada = "sha256=" + crypto.createHmac("sha256", APP_SECRET).update(req.rawBody).digest("hex");
+  const a = Buffer.from(recibida), b = Buffer.from(esperada);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+app.use(express.json({
+  limit: "100kb",
+  verify: (req, _res, buf) => { req.rawBody = buf; },
+}));
+
+// ── Límite por remitente (anti-abuso de la IA): 10 msgs/min ─────
+const ventana = new Map();
+function excedeLimite(usuario) {
+  const ahora = Date.now();
+  const arr = (ventana.get(usuario) || []).filter((t) => ahora - t < 60000);
+  arr.push(ahora);
+  ventana.set(usuario, arr);
+  if (ventana.size > 5000) ventana.clear();
+  return arr.length > 10;
+}
 
 // ── Salud: para comprobar que el servidor está vivo ─────────────
 app.get("/", (_req, res) => res.send("Asistente de WhatsApp activo ✅"));
@@ -29,7 +73,11 @@ app.get("/", (_req, res) => res.send("Asistente de WhatsApp activo ✅"));
 // le pregunta a Meta si el token sirve. Responde 503 si algo está roto
 // para que un monitor externo pueda avisarte solo.
 app.get("/salud", async (req, res) => {
+  // Detalle completo solo con clave (SALUD_KEY); sin ella, solo estado.
   const r = await reporte();
+  const clave = process.env.SALUD_KEY || "";
+  const autorizado = clave && req.query.key === clave;
+  if (!autorizado) return res.status(r.sano ? 200 : 503).type("text/plain").send(r.sano ? "OK" : "FALLA");
   res.status(r.sano ? 200 : 503);
   if ("json" in req.query) return res.json(r);
   res.type("text/plain; charset=utf-8").send(aTexto(r));
@@ -45,7 +93,7 @@ app.get("/webhook", (req, res) => {
   const token = req.query["hub.verify_token"];
   const challenge = req.query["hub.challenge"];
 
-  if (mode === "subscribe" && token === VERIFY_TOKEN) {
+  if (mode === "subscribe" && VERIFY_TOKEN !== "cambia-esto" && token === VERIFY_TOKEN) {
     console.log("[webhook] Verificado correctamente ✅");
     return res.status(200).send(challenge);
   }
@@ -59,6 +107,10 @@ app.get("/webhook", (req, res) => {
 // respuesta, así que cualquier código async posterior a res.send()
 // podría no llegar a ejecutarse nunca.
 app.post("/webhook", async (req, res) => {
+  if (APP_SECRET && !firmaValida(req)) {
+    console.warn("[seguridad] POST /webhook con firma inválida: rechazado.");
+    return res.sendStatus(401);
+  }
   try {
     const entradas = req.body?.entry || [];
     for (const entrada of entradas) {
@@ -75,8 +127,12 @@ app.post("/webhook", async (req, res) => {
           }
 
           const usuario = msg.from; // número del cliente
-          const texto = msg.text?.body?.trim();
+          const texto = String(msg.text?.body || "").trim().slice(0, 1500);
           if (!texto) continue;
+          if (excedeLimite(usuario)) {
+            console.warn(`[seguridad] Límite excedido para ${String(usuario).slice(-4)}`);
+            continue;
+          }
 
           const negocio = elegirNegocio(phoneNumberId);
           if (!negocio) {
