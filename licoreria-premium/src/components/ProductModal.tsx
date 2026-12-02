@@ -54,7 +54,7 @@ export function ProductModal({ product, onClose, onView3D }: { product: Product 
                 {product.presentation && <Row k="Presentación">{product.presentation}</Row>}
               </dl>
               <p className="mt-6 text-xs leading-relaxed text-white/40">
-                Precio en pesos mexicanos. Existencias sujetas a confirmación por WhatsApp. Venta exclusiva a mayores de 18 años con identificación oficial.
+                Precio en pesos mexicanos. Existencias sujetas a confirmación por WhatsApp. Venta exclusiva a mayores de 18 años.
               </p>
               <div className="mt-auto flex flex-wrap gap-2 pt-6">
                 <a href={productWhatsappLink(product)} target="_blank" rel="noopener noreferrer" className="btn-gold flex-1 justify-center whitespace-nowrap">

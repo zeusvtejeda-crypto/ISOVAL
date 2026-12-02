@@ -69,9 +69,8 @@ export function Responsible() {
           <p className="eyebrow">Consumo responsable</p>
           <h2 className="font-display mt-3 text-3xl text-white md:text-4xl">Disfrutar con medida.</h2>
         </div>
-        <ul className="grid gap-5 text-sm text-white/60 sm:grid-cols-3 md:col-span-2">
+        <ul className="grid gap-5 text-sm text-white/60 sm:grid-cols-2 md:col-span-2">
           <li><strong className="block font-medium text-white/90">Solo mayores de 18</strong>Prohibida la venta de bebidas alcohólicas a menores de edad.</li>
-          <li><strong className="block font-medium text-white/90">Identificación oficial</strong>Se solicita al momento de la venta o entrega, sin excepción.</li>
           <li><strong className="block font-medium text-white/90">Si tomas, no manejes</strong>Evita el exceso. El abuso en el consumo de alcohol es nocivo para la salud.</li>
         </ul>
       </motion.div>
