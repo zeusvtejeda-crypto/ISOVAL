@@ -194,15 +194,19 @@ export function Cursor() {
 
 /* ---------------- Revelado con cortina al hacer scroll ---------------- */
 export function CurtainReveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  // El observador vive en el contenedor SIN recorte: un elemento con clip-path al 100%
+  // cuenta como "fuera de pantalla" y nunca dispararía la animación ni la carga de la imagen.
   return (
-    <motion.div
-      className={className}
-      initial={{ clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 1.2, delay, ease }}
-    >
-      {children}
+    <motion.div className={className} initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.15 }}>
+      <motion.div
+        className="h-full w-full"
+        variants={{
+          hidden: { clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 },
+          shown: { clipPath: "inset(0% 0% 0% 0%)", scale: 1, transition: { duration: 1.2, delay, ease } },
+        }}
+      >
+        {children}
+      </motion.div>
     </motion.div>
   );
 }

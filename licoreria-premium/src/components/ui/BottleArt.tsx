@@ -5,7 +5,7 @@ import type { Product } from "@/config/products";
  * Fotografía oficial del producto, o una silueta genérica marcada como pendiente.
  * Coloca la foto en /public/products y define `image` en src/config/products.ts.
  */
-export function BottleArt({ product, sizes, priority }: { product: Product; sizes: string; priority?: boolean }) {
+export function BottleArt({ product, sizes, priority, eager }: { product: Product; sizes: string; priority?: boolean; eager?: boolean }) {
   if (product.image) {
     return (
       <Image
@@ -14,6 +14,7 @@ export function BottleArt({ product, sizes, priority }: { product: Product; size
         fill
         sizes={sizes}
         priority={priority}
+        loading={priority ? undefined : eager ? "eager" : "lazy"}
         className="object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.65)]"
       />
     );

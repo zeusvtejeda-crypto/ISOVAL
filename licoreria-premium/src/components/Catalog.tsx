@@ -61,7 +61,7 @@ function Card({ product: p, index, onDetails }: { product: Product; index: numbe
           <div className="absolute inset-x-10 bottom-2 h-6 rounded-[50%] bg-[var(--accent)] opacity-20 blur-xl" />
           <CurtainReveal className="relative h-full w-full" delay={(index % 3) * 0.12}>
             <div className="relative h-full w-full transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-[1.03]">
-              <BottleArt product={p} sizes="(max-width: 640px) 80vw, 320px" />
+              <BottleArt product={p} sizes="(max-width: 640px) 80vw, 320px" eager />
             </div>
           </CurtainReveal>
         </button>
