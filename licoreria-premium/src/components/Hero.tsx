@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { ChevronLeft, ChevronRight, Hand, Pause, Play, ZoomIn, ZoomOut } from "lucide-react";
 import { useRef } from "react";
 import type { Product } from "@/config/products";
@@ -11,6 +11,7 @@ import type { StageControls } from "./three/Scene";
 import { AvailabilityBadge } from "./ui/AvailabilityBadge";
 import { Price } from "./ui/Price";
 import { WhatsAppIcon } from "./ui/icons";
+import { ScrollCue, SplitText } from "./motion";
 
 interface Props {
   products: Product[];
@@ -20,11 +21,13 @@ interface Props {
   toggleRotate: () => void;
   controls: React.MutableRefObject<StageControls>;
   tier: DeviceTier;
+  /** La intro terminó: dispara la entrada del titular. */
+  ready: boolean;
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function Hero({ products, active, setActive, autoRotate, toggleRotate, controls, tier }: Props) {
+export function Hero({ products, active, setActive, autoRotate, toggleRotate, controls, tier, ready }: Props) {
   const p = products[active];
   const n = products.length;
   const prev = () => setActive((active - 1 + n) % n);
@@ -34,51 +37,59 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
   const webgl = tier === "high" || tier === "low";
   const flat = !p.model3d && !!p.image;
 
+  // Parallax al hacer scroll: el visor se aleja y los textos suben y se desvanecen.
+  const section = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -160]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
+  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.86]);
+  const stageOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
+  const show = (d = 0) => ({ opacity: ready ? 1 : 0, y: ready ? 0 : 18, transition: { duration: 1, delay: ready ? d : 0, ease } });
+
   return (
-    <section id="inicio" className="relative h-[100svh] min-h-[600px] w-full overflow-hidden" aria-label="Producto destacado">
+    <section ref={section} id="inicio" className="relative h-[100svh] min-h-[600px] w-full overflow-hidden" aria-label="Producto destacado">
       <div className="ambient-bg absolute inset-0" />
-      <Stage products={products} active={active} onSelect={setActive} controls={controls} tier={tier} />
+      <motion.div className="absolute inset-0" style={{ scale: stageScale, opacity: stageOpacity }}>
+        <Stage products={products} active={active} onSelect={setActive} controls={controls} tier={tier} />
+      </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,.75)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 hidden md:block bg-[linear-gradient(90deg,rgba(5,5,5,.88)_0%,rgba(5,5,5,.55)_22%,transparent_40%,transparent_62%,rgba(5,5,5,.6)_82%,rgba(5,5,5,.85)_100%)]" />
 
       {/* Titular */}
-      <div className="pointer-events-none absolute inset-x-0 top-[calc(max(0.75rem,env(safe-area-inset-top))+4.25rem)] px-5 text-center md:top-28 md:left-10 md:right-auto md:max-w-sm md:px-0 md:text-left lg:left-16">
-        <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease }} className="eyebrow">
+      <motion.div style={{ y: textY, opacity: textOpacity }} className="pointer-events-none absolute inset-x-0 top-[calc(max(0.75rem,env(safe-area-inset-top))+4.25rem)] px-5 text-center md:top-28 md:left-10 md:right-auto md:max-w-sm md:px-0 md:text-left lg:left-16">
+        <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0)} className="eyebrow">
           Colección de tequilas
         </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 0.1, ease }}
-          className="font-display mt-3 text-[2rem] leading-[1.05] text-white md:text-5xl"
-        >
-          Una selección <span className="italic text-gold">extraordinaria.</span>
-        </motion.h1>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }} className="mt-3 hidden text-sm text-white/55 md:block">
+        <h1 className="font-display mt-3 text-[2rem] leading-[1.05] text-white md:text-5xl">
+          <SplitText text="Una selección" show={ready} delay={0.1} />{" "}
+          <SplitText text="extraordinaria." show={ready} delay={0.3} wordClassName="italic text-gold" />
+        </h1>
+        <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0.55)} className="mt-3 hidden text-sm text-white/55 md:block">
           Descubre nuestro catálogo de tequilas.
         </motion.p>
-        <motion.a
-          href="#catalogo"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.45 }}
-          className="btn-glass pointer-events-auto mt-6 hidden md:inline-flex"
-        >
+        <motion.a href="#catalogo" initial={{ opacity: 0, y: 18 }} animate={show(0.7)} className="btn-glass pointer-events-auto mt-6 hidden md:inline-flex">
           Explorar catálogo
         </motion.a>
-      </div>
+      </motion.div>
+
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: ready ? 1 : 0, transition: { delay: 1.2, duration: 1 } }} className="absolute bottom-8 left-10 hidden md:block lg:left-16">
+        <ScrollCue />
+      </motion.div>
 
       {/* Nombre del producto (izquierda, escritorio) */}
-      <div className="pointer-events-none absolute bottom-28 left-10 hidden max-w-md md:block lg:left-16">
+      <motion.div style={{ opacity: textOpacity }} className="pointer-events-none absolute bottom-28 left-10 hidden max-w-md md:block lg:left-16">
         <AnimatePresence mode="wait">
           <motion.div key={p.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.7, ease }}>
             <p className="eyebrow">{String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")} · {p.note}</p>
-            <h2 className="font-display mt-2 text-6xl leading-none text-white lg:text-7xl">{p.name}</h2>
+            <h2 className="font-display mt-2 text-6xl leading-none text-white lg:text-7xl">
+              <SplitText text={p.name} show={ready} stagger={0.07} />
+            </h2>
           </motion.div>
         </AnimatePresence>
-      </div>
+      </motion.div>
 
       {/* Ficha (derecha, escritorio) */}
-      <div className="absolute bottom-28 right-10 hidden w-64 md:block lg:right-16">
+      <motion.div style={{ opacity: textOpacity }} className="absolute bottom-28 right-10 hidden w-64 md:block lg:right-16">
         <AnimatePresence mode="wait">
           <motion.dl key={p.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 8 }} transition={{ duration: 0.6, ease }} className="space-y-4 text-right">
             <div>
@@ -102,10 +113,12 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
             </dd>
           </motion.dl>
         </AnimatePresence>
-      </div>
+      </motion.div>
 
       {/* Panel móvil (deslizable) */}
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={show(0.6)}
         className="absolute inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
         onPointerDown={(e) => (swipe.current = e.clientX)}
         onPointerUp={(e) => {
@@ -134,7 +147,7 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
             </a>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Controles escritorio */}
       <div className="absolute inset-x-0 bottom-8 hidden justify-center md:flex">

@@ -119,6 +119,25 @@ body {
 
 :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
 
+/* Cinta de marcas */
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.text-outline { color: transparent; -webkit-text-stroke: 1px rgba(216, 192, 138, 0.75); }
+
+/* Indicador de scroll */
+.scroll-cue-dot { animation: cueDrop 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes cueDrop { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(200%); } }
+
+/* Pulso del botón de WhatsApp */
+.pulse-gold { position: relative; }
+.pulse-gold::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(216, 192, 138, 0.55);
+  animation: pulseGold 2.4s ease-out infinite;
+}
+@keyframes pulseGold { 0% { box-shadow: 0 0 0 0 rgba(216, 192, 138, 0.5); } 100% { box-shadow: 0 0 0 22px rgba(216, 192, 138, 0); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

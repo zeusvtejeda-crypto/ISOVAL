@@ -8,13 +8,14 @@ import { AvailabilityBadge } from "./ui/AvailabilityBadge";
 import { BottleArt } from "./ui/BottleArt";
 import { Price } from "./ui/Price";
 import { WhatsAppIcon } from "./ui/icons";
+import { CurtainReveal, SplitText } from "./motion";
 
 export function Catalog({ products, onDetails }: { products: Product[]; onDetails: (i: number) => void }) {
   return (
     <section id="catalogo" className="relative mx-auto max-w-6xl px-4 py-24 md:px-8 md:py-32">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.9 }} className="mb-12 text-center md:mb-16">
         <p className="eyebrow">Catálogo</p>
-        <h2 className="font-display mt-3 text-4xl text-white md:text-6xl">La colección</h2>
+        <h2 className="font-display mt-3 text-4xl text-white md:text-6xl"><SplitText text="La colección" inView /></h2>
         <div className="mx-auto mt-5 h-px w-16 bg-gradient-to-r from-transparent via-[#d8c08a] to-transparent" />
       </motion.div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -58,9 +59,11 @@ function Card({ product: p, index, onDetails }: { product: Product; index: numbe
         <motion.div aria-hidden className="pointer-events-none absolute -top-1/2 h-full w-1/2 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-20" style={{ left: glowX, background: "var(--accent)", x: "-50%", filter: "blur(60px)" }} />
         <button type="button" onClick={onDetails} className="relative block h-80 w-full" style={{ transform: "translateZ(40px)" }} aria-label={`Ver detalles de ${p.name}`}>
           <div className="absolute inset-x-10 bottom-2 h-6 rounded-[50%] bg-[var(--accent)] opacity-20 blur-xl" />
-          <div className="relative h-full w-full transition-transform duration-700 group-hover:-translate-y-2">
-            <BottleArt product={p} sizes="(max-width: 640px) 80vw, 320px" />
-          </div>
+          <CurtainReveal className="relative h-full w-full" delay={(index % 3) * 0.12}>
+            <div className="relative h-full w-full transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-[1.03]">
+              <BottleArt product={p} sizes="(max-width: 640px) 80vw, 320px" />
+            </div>
+          </CurtainReveal>
         </button>
         <div className="relative mt-5 flex items-start justify-between gap-3" style={{ transform: "translateZ(24px)" }}>
           <div className="min-w-0">

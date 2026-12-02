@@ -5,7 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { visibleProducts } from "@/config/products";
 import { useDeviceTier } from "@/lib/useDeviceTier";
 import { Catalog } from "./Catalog";
-import { Footer, Header, Responsible, WhatsAppFloat } from "./Chrome";
+import { Contact, Footer, Header, Responsible, WhatsAppFloat } from "./Chrome";
+import { Cursor, Intro, Marquee, ScrollProgress } from "./motion";
+import { siteConfig } from "@/config/site";
 import { Hero } from "./Hero";
 import { ProductModal } from "./ProductModal";
 import type { StageControls } from "./three/Scene";
@@ -18,6 +20,7 @@ export function Experience() {
   const [autoRotate, setAutoRotate] = useState(true);
   const [detail, setDetail] = useState<number | null>(null);
   const [heroVisible, setHeroVisible] = useState(true);
+  const [ready, setReady] = useState(false);
   const controls = useRef<StageControls>({ rotVel: 0, dragging: false, zoom: 1, autoRotate: true, reduced: false });
 
   // En móvil el panel del visor ya trae WhatsApp: el botón flotante aparece al salir del visor.
@@ -63,7 +66,10 @@ export function Experience() {
 
   return (
     <>
-      <Header />
+      <Intro brand={siteConfig.brand} onDone={() => setReady(true)} />
+      <ScrollProgress />
+      <Cursor />
+      <Header ready={ready} />
       <main>
         <Hero
           products={products}
@@ -73,8 +79,11 @@ export function Experience() {
           toggleRotate={() => setAutoRotate((v) => !v)}
           controls={controls}
           tier={tier}
+          ready={ready}
         />
+        <Marquee items={["1800", "Don Julio", "Herradura", "Maestro Dobel", "Gran Centenario"]} />
         <Catalog products={products} onDetails={setDetail} />
+        <Contact />
         <Responsible />
       </main>
       <Footer />

@@ -1,25 +1,41 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { siteConfig, isPlaceholderWhatsApp } from "@/config/site";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { useState } from "react";
+import { MapPin } from "lucide-react";
+import { siteConfig, isPlaceholderWhatsApp, whatsappDisplay } from "@/config/site";
+import { SplitText } from "./motion";
 import type { Product } from "@/config/products";
 import { productWhatsappLink, whatsappLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./ui/icons";
 
-export function Header() {
+export function Header({ ready = true }: { ready?: boolean }) {
+  // Al bajar, la barra se compacta y se oscurece (como en ISOVAL).
+  const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 40));
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:px-6">
-      <nav className="glass mx-auto flex h-12 max-w-6xl items-center justify-between rounded-full pl-5 pr-2">
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={ready ? { y: 0, opacity: 1 } : { y: -80, opacity: 0 }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-x-0 top-0 z-40 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:px-6"
+    >
+      <nav
+        className={`glass mx-auto flex h-12 items-center justify-between rounded-full pl-5 pr-2 transition-all duration-700 ${
+          scrolled ? "max-w-3xl !bg-black/70" : "max-w-6xl"
+        }`}
+      >
         <a href="#inicio" className="font-display text-lg tracking-wide text-white">
           {siteConfig.brand}
         </a>
         <div className="flex items-center gap-1 text-[13px] text-white/65">
           <a href="#catalogo" className="hidden rounded-full px-3 py-1.5 hover:text-white sm:block">Catálogo</a>
-          <a href="#responsable" className="hidden rounded-full px-3 py-1.5 hover:text-white sm:block">Consumo responsable</a>
+          <a href="#contacto" className="hidden rounded-full px-3 py-1.5 hover:text-white sm:block">Contacto</a>
           <a href="#catalogo" className="rounded-full bg-white/10 px-4 py-1.5 text-white hover:bg-white/15 sm:hidden">Catálogo</a>
         </div>
       </nav>
-    </header>
+    </motion.header>
   );
 }
 
@@ -58,6 +74,31 @@ export function Responsible() {
           <li><strong className="block font-medium text-white/90">Identificación oficial</strong>Se solicita al momento de la venta o entrega, sin excepción.</li>
           <li><strong className="block font-medium text-white/90">Si tomas, no manejes</strong>Evita el exceso. El abuso en el consumo de alcohol es nocivo para la salud.</li>
         </ul>
+      </motion.div>
+    </section>
+  );
+}
+
+export function Contact() {
+  const href = whatsappLink(siteConfig.whatsappGreeting);
+  return (
+    <section id="contacto" className="relative mx-auto max-w-6xl overflow-hidden px-4 py-24 text-center md:px-8 md:py-36">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(216,192,138,.16),transparent_65%)] blur-2xl" />
+      <motion.p initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="eyebrow relative">
+        Pedidos y disponibilidad
+      </motion.p>
+      <h2 className="font-display relative mt-4 text-5xl leading-[1.02] text-white md:text-8xl">
+        <SplitText text="Haz tu pedido" inView />
+        <br />
+        <SplitText text="por WhatsApp." inView delay={0.2} wordClassName="italic text-gold" />
+      </h2>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.4 }} className="relative mt-10 flex flex-col items-center gap-4">
+        <a href={href} target="_blank" rel="noopener noreferrer" className="btn-gold pulse-gold !h-14 !px-8 !text-base">
+          <WhatsAppIcon className="h-5 w-5" /> Escríbenos · {whatsappDisplay}
+        </a>
+        <p className="flex items-center gap-1.5 text-xs text-white/40">
+          <MapPin className="h-3.5 w-3.5 text-gold" /> {siteConfig.city} · Respuesta en horario comercial
+        </p>
       </motion.div>
     </section>
   );

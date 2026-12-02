@@ -64,7 +64,7 @@ function Carousel({ products, active, onSelect, controls, hq }: Omit<SceneProps,
   const inner = useRef<(THREE.Group | null)[]>([]);
   const { size } = useThree();
   const narrow = size.width / size.height < 0.8;
-  const spacing = narrow ? 1.85 : 2.7;
+  const spacing = narrow ? 1.85 : 3.2;
   const n = products.length;
 
   useFrame((state, dt) => {
