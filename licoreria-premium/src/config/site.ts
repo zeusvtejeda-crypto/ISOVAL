@@ -11,10 +11,6 @@ export const siteConfig = {
   whatsappGreeting: "Hola, me gustaría recibir información sobre su catálogo de tequilas.",
   currency: "MXN",
   locale: "es-MX",
-  /** Clave de localStorage para recordar la confirmación de edad (solo comodidad, no verificación). */
-  ageGateKey: "ra-age-ok-v1",
-  /** Días que se recuerda la confirmación de mayoría de edad en este navegador. */
-  ageGateDays: 30,
 } as const;
 
 export const isPlaceholderWhatsApp = siteConfig.whatsappNumber === "5210000000000";

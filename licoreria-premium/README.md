@@ -1,6 +1,6 @@
 # Reserva Agave · Licorería digital premium 3D
 
-Catálogo cinematográfico de tequilas con visor 3D (una sola escena WebGL), catálogo de tarjetas, consulta por WhatsApp y confirmación de mayoría de edad.
+Catálogo cinematográfico de tequilas con visor 3D (una sola escena WebGL), catálogo de tarjetas, consulta por WhatsApp y avisos de consumo responsable.
 
 **Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Three.js · React Three Fiber 9 · Drei 10 · Framer Motion · Lucide.
 
@@ -51,7 +51,7 @@ Todo vive en **`src/config/products.ts`**:
 
 ⚠️ Este archivo llega al navegador: no agregues costos, márgenes ni notas internas.
 
-Marca y datos generales (nombre del negocio, saludo de WhatsApp, días que se recuerda la verificación de edad): `src/config/site.ts`.
+Marca y datos generales (nombre del negocio, saludo de WhatsApp): `src/config/site.ts`.
 
 ## Sustituir fotografías
 
@@ -90,14 +90,13 @@ src/
     three/Bottle.tsx   GLB oficial o render referencial (con fallback ante errores)
     Catalog.tsx        tarjetas con aparición al scroll y profundidad 3D
     ProductModal.tsx   detalle + WhatsApp + "ver en el visor"
-    AgeGate.tsx        +18 (se recuerda 30 días en el navegador)
     Chrome.tsx         header, WhatsApp flotante, consumo responsable, footer
 ```
 
 ## Rendimiento y accesibilidad
 
 - Una sola escena WebGL para todas las botellas; se pausa fuera de pantalla o con la pestaña oculta.
-- El 3D se monta solo tras confirmar la edad; carga diferida (`next/dynamic`).
+- Carga diferida del 3D (`next/dynamic`).
 - Detección de gama baja (núcleos, memoria, ahorro de datos) → menos partículas, sin sombras de contacto, menor DPR; `PerformanceMonitor` baja la resolución si caen los FPS.
 - Sin WebGL → fotografía con flotación sutil (sin simular 360°).
 - `prefers-reduced-motion`: sin autorrotación, flotación ni parallax; transiciones instantáneas.

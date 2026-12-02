@@ -4,7 +4,6 @@ import { useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { visibleProducts } from "@/config/products";
 import { useDeviceTier } from "@/lib/useDeviceTier";
-import { AgeGate, readAgeOk } from "./AgeGate";
 import { Catalog } from "./Catalog";
 import { Footer, Header, Responsible, WhatsAppFloat } from "./Chrome";
 import { Hero } from "./Hero";
@@ -15,13 +14,11 @@ export function Experience() {
   const products = visibleProducts;
   const reduced = useReducedMotion() ?? false;
   const tier = useDeviceTier();
-  const [ageOk, setAgeOk] = useState<boolean | null>(null);
   const [active, setActive] = useState(0);
   const [autoRotate, setAutoRotate] = useState(true);
   const [detail, setDetail] = useState<number | null>(null);
   const controls = useRef<StageControls>({ rotVel: 0, dragging: false, zoom: 1, autoRotate: true, reduced: false });
 
-  useEffect(() => setAgeOk(readAgeOk()), []);
   useEffect(() => {
     if (reduced) setAutoRotate(false);
   }, [reduced]);
@@ -42,7 +39,7 @@ export function Experience() {
   // Teclado: ← → para cambiar de botella.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (detail !== null || !ageOk) return;
+      if (detail !== null) return;
       const t = e.target as HTMLElement;
       if (t.closest("input,textarea")) return;
       if (e.key === "ArrowRight") setActive((i) => (i + 1) % products.length);
@@ -50,17 +47,15 @@ export function Experience() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [detail, ageOk, products.length]);
+  }, [detail, products.length]);
 
   const closeDetail = useCallback(() => setDetail(null), []);
   const select = useCallback((i: number) => setActive(i), []);
 
   return (
     <>
-      <AgeGate open={ageOk !== true} onConfirm={() => setAgeOk(true)} />
       <Header />
       <main>
-        {/* El visor 3D sólo se monta tras confirmar la edad (ahorra recursos). */}
         <Hero
           products={products}
           active={active}
@@ -68,13 +63,13 @@ export function Experience() {
           autoRotate={autoRotate}
           toggleRotate={() => setAutoRotate((v) => !v)}
           controls={controls}
-          tier={ageOk ? tier : "pending"}
+          tier={tier}
         />
         <Catalog products={products} onDetails={setDetail} />
         <Responsible />
       </main>
       <Footer />
-      {ageOk && <WhatsAppFloat product={products[active]} />}
+      <WhatsAppFloat product={products[active]} />
       <ProductModal
         product={detail === null ? null : products[detail]}
         onClose={closeDetail}
