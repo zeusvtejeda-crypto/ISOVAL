@@ -1,0 +1,199 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Hand, Pause, Play, ZoomIn, ZoomOut } from "lucide-react";
+import { useRef } from "react";
+import type { Product } from "@/config/products";
+import { productWhatsappLink } from "@/lib/whatsapp";
+import type { DeviceTier } from "@/lib/useDeviceTier";
+import { Stage, clampZoom } from "./Stage";
+import type { StageControls } from "./three/Scene";
+import { AvailabilityBadge } from "./ui/AvailabilityBadge";
+import { Price } from "./ui/Price";
+import { WhatsAppIcon } from "./ui/icons";
+
+interface Props {
+  products: Product[];
+  active: number;
+  setActive: (i: number) => void;
+  autoRotate: boolean;
+  toggleRotate: () => void;
+  controls: React.MutableRefObject<StageControls>;
+  tier: DeviceTier;
+}
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+export function Hero({ products, active, setActive, autoRotate, toggleRotate, controls, tier }: Props) {
+  const p = products[active];
+  const n = products.length;
+  const prev = () => setActive((active - 1 + n) % n);
+  const next = () => setActive((active + 1) % n);
+  const swipe = useRef<number | null>(null);
+  const zoom = (f: number) => (controls.current.zoom = clampZoom(controls.current.zoom * f));
+  const webgl = tier === "high" || tier === "low";
+
+  return (
+    <section id="inicio" className="relative h-[100svh] min-h-[600px] w-full overflow-hidden" aria-label="Producto destacado">
+      <div className="ambient-bg absolute inset-0" />
+      <Stage products={products} active={active} onSelect={setActive} controls={controls} tier={tier} />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,.75)_100%)]" />
+
+      {/* Titular */}
+      <div className="pointer-events-none absolute inset-x-0 top-20 px-5 text-center md:top-28 md:left-10 md:right-auto md:max-w-sm md:px-0 md:text-left lg:left-16">
+        <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease }} className="eyebrow">
+          Colección de tequilas
+        </motion.p>
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, delay: 0.1, ease }}
+          className="font-display mt-3 text-[2rem] leading-[1.05] text-white md:text-5xl"
+        >
+          Una selección <span className="italic text-gold">extraordinaria.</span>
+        </motion.h1>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }} className="mt-3 hidden text-sm text-white/55 md:block">
+          Descubre nuestro catálogo de tequilas.
+        </motion.p>
+        <motion.a
+          href="#catalogo"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, delay: 0.45 }}
+          className="btn-glass pointer-events-auto mt-6 hidden md:inline-flex"
+        >
+          Explorar catálogo
+        </motion.a>
+      </div>
+
+      {/* Nombre del producto (izquierda, escritorio) */}
+      <div className="pointer-events-none absolute bottom-28 left-10 hidden max-w-md md:block lg:left-16">
+        <AnimatePresence mode="wait">
+          <motion.div key={p.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.7, ease }}>
+            <p className="eyebrow">{String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")} · {p.note}</p>
+            <h2 className="font-display mt-2 text-6xl leading-none text-white lg:text-7xl">{p.name}</h2>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Ficha (derecha, escritorio) */}
+      <div className="absolute bottom-28 right-10 hidden w-64 md:block lg:right-16">
+        <AnimatePresence mode="wait">
+          <motion.dl key={p.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 8 }} transition={{ duration: 0.6, ease }} className="space-y-4 text-right">
+            <div>
+              <dt className="eyebrow">Precio</dt>
+              <dd className="mt-1"><Price product={p} size="xl" /></dd>
+            </div>
+            {p.presentation && (
+              <div>
+                <dt className="eyebrow">Presentación</dt>
+                <dd className="mt-1 text-white/80">{p.presentation}</dd>
+              </div>
+            )}
+            <div>
+              <dt className="eyebrow">Disponibilidad</dt>
+              <dd className="mt-2 flex justify-end"><AvailabilityBadge product={p} /></dd>
+            </div>
+            <dd>
+              <a href={productWhatsappLink(p)} target="_blank" rel="noopener noreferrer" className="btn-gold mt-2 inline-flex">
+                <WhatsAppIcon className="h-4 w-4" /> Consultar
+              </a>
+            </dd>
+          </motion.dl>
+        </AnimatePresence>
+      </div>
+
+      {/* Panel móvil (deslizable) */}
+      <div
+        className="absolute inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
+        onPointerDown={(e) => (swipe.current = e.clientX)}
+        onPointerUp={(e) => {
+          if (swipe.current == null) return;
+          const dx = e.clientX - swipe.current;
+          swipe.current = null;
+          if (Math.abs(dx) > 45) (dx < 0 ? next : prev)();
+        }}
+        style={{ touchAction: "pan-y" }}
+      >
+        <div className="glass rounded-3xl p-4">
+          <AnimatePresence mode="wait">
+            <motion.div key={p.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.45, ease }} className="flex items-end justify-between gap-3">
+              <div className="min-w-0">
+                <p className="eyebrow">{p.note}</p>
+                <h2 className="font-display truncate text-[1.7rem] leading-tight text-white">{p.name}</h2>
+                <div className="mt-1.5"><AvailabilityBadge product={p} /></div>
+              </div>
+              <Price product={p} size="lg" />
+            </motion.div>
+          </AnimatePresence>
+          <div className="mt-4 flex items-center justify-between gap-2">
+            <CarouselNav products={products} active={active} setActive={setActive} prev={prev} next={next} />
+            <a href={productWhatsappLink(p)} target="_blank" rel="noopener noreferrer" className="btn-gold !px-4" aria-label={`Consultar ${p.name} por WhatsApp`}>
+              <WhatsAppIcon className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Controles escritorio */}
+      <div className="absolute inset-x-0 bottom-8 hidden justify-center md:flex">
+        <div className="glass flex items-center gap-2 rounded-full px-2 py-1.5">
+          <CarouselNav products={products} active={active} setActive={setActive} prev={prev} next={next} />
+        </div>
+      </div>
+
+      {/* Herramientas de visor */}
+      {webgl && (
+        <div className="absolute right-3 top-1/2 flex -translate-y-1/2 flex-col gap-2 md:right-6">
+          <IconBtn label={autoRotate ? "Detener rotación" : "Reanudar rotación"} onClick={toggleRotate}>
+            {autoRotate ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          </IconBtn>
+          <IconBtn label="Acercar" onClick={() => zoom(1.15)}><ZoomIn className="h-4 w-4" /></IconBtn>
+          <IconBtn label="Alejar" onClick={() => zoom(1 / 1.15)}><ZoomOut className="h-4 w-4" /></IconBtn>
+        </div>
+      )}
+
+      <p className="pointer-events-none absolute inset-x-0 bottom-[5.25rem] hidden items-center justify-center gap-2 text-[9px] uppercase tracking-[0.25em] text-white/30 md:flex">
+        {webgl && (<><Hand className="h-3 w-3" /> Arrastra para girar · </>)}
+        {p.model3d ? "Modelo 3D" : "Render referencial, no representa el envase oficial"}
+      </p>
+    </section>
+  );
+}
+
+function CarouselNav({ products, active, setActive, prev, next }: { products: Product[]; active: number; setActive: (i: number) => void; prev: () => void; next: () => void }) {
+  return (
+    <div className="flex items-center gap-1">
+      <IconBtn label="Botella anterior" onClick={prev} bare><ChevronLeft className="h-4 w-4" /></IconBtn>
+      <div className="flex items-center gap-1.5 px-1" role="tablist" aria-label="Seleccionar botella">
+        {products.map((q, i) => (
+          <button
+            key={q.id}
+            role="tab"
+            aria-selected={i === active}
+            aria-label={q.name}
+            onClick={() => setActive(i)}
+            className="group grid h-6 place-items-center"
+          >
+            <span className={`block h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-[var(--amb-key)]" : "w-1.5 bg-white/30 group-hover:bg-white/60"}`} />
+          </button>
+        ))}
+      </div>
+      <IconBtn label="Botella siguiente" onClick={next} bare><ChevronRight className="h-4 w-4" /></IconBtn>
+    </div>
+  );
+}
+
+function IconBtn({ label, onClick, children, bare }: { label: string; onClick: () => void; children: React.ReactNode; bare?: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className={`grid h-10 w-10 place-items-center rounded-full text-white/80 transition hover:text-white active:scale-95 ${bare ? "hover:bg-white/10" : "glass"}`}
+    >
+      {children}
+    </button>
+  );
+}

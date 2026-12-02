@@ -1,7 +1,8 @@
 # GitHub Pages (Jekyll): carpetas que NO se publican en *.github.io.
-# beautyskin/ vive en Vercel (beautyskin-tepic.vercel.app); aquí solo se guarda el código.
+# beautyskin/ y licoreria-premium/ viven en Vercel (beautyskin-tepic.vercel.app); aquí solo se guarda el código.
 exclude:
   - beautyskin/
+  - licoreria-premium/
   - Gemfile
   - Gemfile.lock
   - node_modules/

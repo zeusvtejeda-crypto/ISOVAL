@@ -1,0 +1,144 @@
+/**
+ * CATÁLOGO CENTRALIZADO
+ * ---------------------------------------------------------------
+ * Edita este archivo para cambiar precios, disponibilidad, fotos, modelos 3D o
+ * para agregar botellas. No se requiere tocar ningún componente.
+ *
+ * ⚠️  Este archivo se envía al navegador. NO agregues costos de proveedor,
+ *     márgenes, notas internas ni datos administrativos.
+ */
+
+export type Availability =
+  | "disponible"
+  | "agotado"
+  | "proximamente"
+  | "consultar";
+
+/** Silueta del render 3D referencial usado mientras no exista un modelo GLB oficial. */
+export type BottleShape = "tall" | "slim" | "classic" | "squat" | "facet";
+
+export interface Ambience {
+  /** Color principal de la luz y del halo de la interfaz. */
+  key: string;
+  /** Color secundario (reflejos). */
+  rim: string;
+  /** Fondo profundo de la escena. */
+  bg: string;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  /** Precio en MXN. `null` = "Consultar precio". */
+  price: number | null;
+  /** Presentación confirmada (p. ej. "750 ml"). `null` = no se muestra. */
+  presentation: string | null;
+  availability: Availability;
+  /**
+   * Existencias internas. `0` fuerza el estado "agotado".
+   * `null` = no se controla aquí. El número nunca se muestra al público.
+   */
+  stock: number | null;
+  /** Fotografía oficial en /public/products (PNG/WebP con fondo transparente recomendado). */
+  image: string | null;
+  /** Modelo 3D oficial (.glb/.gltf) en /public/models. Si existe, sustituye al render referencial. */
+  model3d: string | null;
+  /** Escala opcional para el modelo GLB (se normaliza a la altura de la escena). */
+  modelScale?: number;
+  ambience: Ambience;
+  /** Forma del render referencial (solo se usa si `model3d` es null). */
+  shape: BottleShape;
+  /** Línea corta de presentación en la UI. Evita afirmaciones no confirmadas. */
+  note: string;
+  visible: boolean;
+  /** Número de WhatsApp específico para este producto (opcional). */
+  contactNumber?: string;
+}
+
+export const products: Product[] = [
+  {
+    id: "1800-cristalino",
+    name: "1800 Cristalino",
+    price: 900,
+    presentation: null,
+    availability: "consultar",
+    stock: null,
+    image: null, // p. ej. "/products/1800-cristalino.webp"
+    model3d: null, // p. ej. "/models/1800-cristalino.glb"
+    ambience: { key: "#e8ecf2", rim: "#ffffff", bg: "#0b0d11" },
+    shape: "facet",
+    note: "Tequila cristalino",
+    visible: true,
+  },
+  {
+    id: "don-julio-70",
+    name: "Don Julio 70",
+    price: 1000,
+    presentation: null,
+    availability: "consultar",
+    stock: null,
+    image: null,
+    model3d: null,
+    ambience: { key: "#fff6e6", rim: "#d9b46a", bg: "#100c07" },
+    shape: "squat",
+    note: "Añejo cristalino",
+    visible: true,
+  },
+  {
+    id: "don-julio-blanco",
+    name: "Don Julio Blanco",
+    price: 650,
+    presentation: null,
+    availability: "consultar",
+    stock: null,
+    image: null,
+    model3d: null,
+    ambience: { key: "#9fd4ff", rim: "#e6f5ff", bg: "#060b12" },
+    shape: "squat",
+    note: "Tequila blanco",
+    visible: true,
+  },
+  {
+    id: "herradura-blanco",
+    name: "Herradura Blanco",
+    price: 750,
+    presentation: null,
+    availability: "consultar",
+    stock: null,
+    image: null,
+    model3d: null,
+    ambience: { key: "#3fd6a0", rim: "#f2fff9", bg: "#040d0a" },
+    shape: "tall",
+    note: "Tequila blanco",
+    visible: true,
+  },
+  {
+    id: "maestro-dobel",
+    name: "Maestro Dobel",
+    price: null,
+    presentation: null,
+    availability: "consultar",
+    stock: null,
+    image: null,
+    model3d: null,
+    ambience: { key: "#c9a86a", rim: "#f3e3c0", bg: "#050505" },
+    shape: "slim",
+    note: "Consulta la presentación disponible",
+    visible: true,
+  },
+];
+
+export const visibleProducts = products.filter((p) => p.visible);
+
+/** Estado efectivo: `stock === 0` siempre se muestra como agotado. */
+export function effectiveAvailability(p: Product): Availability {
+  if (p.stock === 0) return "agotado";
+  return p.availability;
+}
+
+export const availabilityLabel: Record<Availability, string> = {
+  disponible: "Disponible",
+  agotado: "Agotado",
+  proximamente: "Próximamente",
+  consultar: "Consultar disponibilidad",
+};
