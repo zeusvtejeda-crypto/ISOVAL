@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from "@react-three/drei";
 import type { Product } from "@/config/products";
-import { Bottle } from "./Bottle";
+import { Bottle, isFlat } from "./Bottle";
 
 /** Estado de interacción compartido con la capa DOM (arrastre, zoom, autorrotación). */
 export interface StageControls {
@@ -90,7 +90,18 @@ function Carousel({ products, active, onSelect, controls, hq }: Omit<SceneProps,
       const float = c.reduced ? 0 : Math.sin(t * 1.1 + i) * 0.05;
       g.position.y = damp(g.position.y, (off === 0 ? 0.12 : 0.45) + float, 6, dt);
 
-      if (off === 0) {
+      const flat = isFlat(products[i]);
+      if (flat) {
+        // Póster: inclinación limitada (±35°) y vaivén suave; nunca simula un giro completo.
+        if (off === 0 && c.dragging) {
+          b.rotation.y = THREE.MathUtils.clamp(b.rotation.y + c.rotVel, -0.6, 0.6);
+        } else {
+          const sway = off === 0 && c.autoRotate && !c.reduced ? Math.sin(t * 0.6) * 0.22 : -off * 0.3;
+          b.rotation.y = damp(b.rotation.y, sway, 3, dt);
+          if (off === 0) c.rotVel = damp(c.rotVel, 0, 3, dt);
+        }
+        b.rotation.z = damp(b.rotation.z, 0, 6, dt);
+      } else if (off === 0) {
         const auto = c.autoRotate && !c.dragging ? 0.55 * dt : 0;
         b.rotation.y += auto + c.rotVel;
         if (!c.dragging) c.rotVel = damp(c.rotVel, 0, 3, dt);
@@ -282,7 +293,7 @@ function CameraRig({ controls }: { controls: MutableRefObject<StageControls> }) 
 
 export default function Scene(props: SceneProps) {
   const { hq, running, products, active } = props;
-  const [dpr, setDpr] = useState<number>(hq ? 1.75 : 1.25);
+  const [dpr, setDpr] = useState<number>(hq ? 2 : 1.5);
   return (
     <Canvas
       frameloop={running ? "always" : "never"}

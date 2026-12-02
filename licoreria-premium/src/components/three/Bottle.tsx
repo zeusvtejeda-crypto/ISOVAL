@@ -2,7 +2,7 @@
 
 import { Component, Suspense, useMemo, type ReactNode } from "react";
 import * as THREE from "three";
-import { useGLTF } from "@react-three/drei";
+import { useGLTF, useTexture } from "@react-three/drei";
 import type { Product } from "@/config/products";
 import { SHAPES, bottleGeometries, totalHeight } from "./bottleGeometry";
 
@@ -103,8 +103,62 @@ class ModelBoundary extends Component<{ fallback: ReactNode; children: ReactNode
   }
 }
 
+/** El producto se muestra como póster plano (foto oficial sin modelo 3D): no gira 360°. */
+export function isFlat(p: Product) {
+  return !p.model3d && !!p.image;
+}
+
+function roundedAlpha(w: number, h: number, r: number) {
+  const c = document.createElement("canvas");
+  c.width = Math.round(w);
+  c.height = Math.round(h);
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#000";
+  g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = "#fff";
+  g.beginPath();
+  g.roundRect(0, 0, c.width, c.height, r);
+  g.fill();
+  return new THREE.CanvasTexture(c);
+}
+
+const POSTER_H = 2.75;
+
+/** Fotografía/póster como tarjeta flotante con esquinas redondeadas y canto oscuro. */
+function PosterCard({ url }: { url: string }) {
+  const tex = useTexture(url);
+  const { w, alpha } = useMemo(() => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    const img = tex.image as { width: number; height: number };
+    const aspect = img.width / img.height;
+    return { w: POSTER_H * aspect, alpha: roundedAlpha(400 * aspect, 400, 22) };
+  }, [tex]);
+  return (
+    <group position={[0, POSTER_H / 2 - 0.05, 0]}>
+      <mesh position={[0, 0, -0.012]}>
+        <planeGeometry args={[w, POSTER_H]} />
+        <meshStandardMaterial color="#0b0b0b" metalness={0.6} roughness={0.35} alphaMap={alpha} transparent side={THREE.BackSide} />
+      </mesh>
+      <mesh>
+        <planeGeometry args={[w, POSTER_H]} />
+        <meshBasicMaterial map={tex} alphaMap={alpha} transparent toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
 export function Bottle({ product, hq }: { product: Product; hq: boolean }) {
   const fallback = <ProceduralBottle product={product} hq={hq} />;
+  if (isFlat(product)) {
+    return (
+      <ModelBoundary fallback={fallback}>
+        <Suspense fallback={null}>
+          <PosterCard url={product.image!} />
+        </Suspense>
+      </ModelBoundary>
+    );
+  }
   if (!product.model3d) return fallback;
   return (
     <ModelBoundary fallback={fallback}>

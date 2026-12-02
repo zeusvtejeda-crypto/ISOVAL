@@ -23,9 +23,10 @@ export function Header() {
   );
 }
 
-export function WhatsAppFloat({ product }: { product: Product | null }) {
+export function WhatsAppFloat({ product, hideOnMobile }: { product: Product | null; hideOnMobile?: boolean }) {
   const href = product ? productWhatsappLink(product) : whatsappLink(siteConfig.whatsappGreeting);
   return (
+    <div className={hideOnMobile ? "max-md:hidden" : undefined}>
     <motion.a
       href={href}
       target="_blank"
@@ -33,13 +34,14 @@ export function WhatsAppFloat({ product }: { product: Product | null }) {
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 1.2, duration: 0.6 }}
-      className="group fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+12.5rem)] right-3 z-40 flex h-12 items-center gap-0 group-hover:gap-2 overflow-hidden rounded-full border border-[#d8c08a]/30 bg-black/60 px-3.5 text-[#d8c08a] shadow-[0_10px_40px_rgba(0,0,0,.5)] backdrop-blur-xl transition-colors hover:bg-black/80 md:bottom-8 md:right-6"
+      className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 z-40 flex h-12 items-center gap-0 group-hover:gap-2 overflow-hidden rounded-full border border-[#d8c08a]/30 bg-black/60 px-3.5 text-[#d8c08a] shadow-[0_10px_40px_rgba(0,0,0,.5)] backdrop-blur-xl transition-colors hover:bg-black/80 md:bottom-8 md:right-6"
       aria-label={product ? `Consultar ${product.name} por WhatsApp` : "Contactar por WhatsApp"}
       title={isPlaceholderWhatsApp ? "Número de WhatsApp pendiente de configurar" : undefined}
     >
       <WhatsAppIcon className="h-5 w-5" />
       <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm transition-[max-width] duration-500 group-hover:max-w-40">Consultar</span>
     </motion.a>
+    </div>
   );
 }
 

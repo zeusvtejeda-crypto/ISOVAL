@@ -56,7 +56,7 @@ function Card({ product: p, index, onDetails }: { product: Product; index: numbe
         className="card group relative overflow-hidden rounded-[28px] p-5"
       >
         <motion.div aria-hidden className="pointer-events-none absolute -top-1/2 h-full w-1/2 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-20" style={{ left: glowX, background: "var(--accent)", x: "-50%", filter: "blur(60px)" }} />
-        <button type="button" onClick={onDetails} className="relative block h-72 w-full" style={{ transform: "translateZ(40px)" }} aria-label={`Ver detalles de ${p.name}`}>
+        <button type="button" onClick={onDetails} className="relative block h-80 w-full" style={{ transform: "translateZ(40px)" }} aria-label={`Ver detalles de ${p.name}`}>
           <div className="absolute inset-x-10 bottom-2 h-6 rounded-[50%] bg-[var(--accent)] opacity-20 blur-xl" />
           <div className="relative h-full w-full transition-transform duration-700 group-hover:-translate-y-2">
             <BottleArt product={p} sizes="(max-width: 640px) 80vw, 320px" />

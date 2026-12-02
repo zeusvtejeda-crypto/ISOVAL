@@ -17,8 +17,17 @@ export function Experience() {
   const [active, setActive] = useState(0);
   const [autoRotate, setAutoRotate] = useState(true);
   const [detail, setDetail] = useState<number | null>(null);
+  const [heroVisible, setHeroVisible] = useState(true);
   const controls = useRef<StageControls>({ rotVel: 0, dragging: false, zoom: 1, autoRotate: true, reduced: false });
 
+  // En móvil el panel del visor ya trae WhatsApp: el botón flotante aparece al salir del visor.
+  useEffect(() => {
+    const el = document.getElementById("inicio");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setHeroVisible(e.intersectionRatio > 0.35), { threshold: [0, 0.35, 1] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     if (reduced) setAutoRotate(false);
   }, [reduced]);
@@ -69,7 +78,7 @@ export function Experience() {
         <Responsible />
       </main>
       <Footer />
-      <WhatsAppFloat product={products[active]} />
+      <WhatsAppFloat product={products[active]} hideOnMobile={heroVisible} />
       <ProductModal
         product={detail === null ? null : products[detail]}
         onClose={closeDetail}

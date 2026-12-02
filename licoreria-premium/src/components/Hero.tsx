@@ -32,6 +32,7 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
   const swipe = useRef<number | null>(null);
   const zoom = (f: number) => (controls.current.zoom = clampZoom(controls.current.zoom * f));
   const webgl = tier === "high" || tier === "low";
+  const flat = !p.model3d && !!p.image;
 
   return (
     <section id="inicio" className="relative h-[100svh] min-h-[600px] w-full overflow-hidden" aria-label="Producto destacado">
@@ -40,7 +41,7 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,.75)_100%)]" />
 
       {/* Titular */}
-      <div className="pointer-events-none absolute inset-x-0 top-20 px-5 text-center md:top-28 md:left-10 md:right-auto md:max-w-sm md:px-0 md:text-left lg:left-16">
+      <div className="pointer-events-none absolute inset-x-0 top-[calc(max(0.75rem,env(safe-area-inset-top))+4.25rem)] px-5 text-center md:top-28 md:left-10 md:right-auto md:max-w-sm md:px-0 md:text-left lg:left-16">
         <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease }} className="eyebrow">
           Colección de tequilas
         </motion.p>
@@ -154,8 +155,8 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
       )}
 
       <p className="pointer-events-none absolute inset-x-0 bottom-[5.25rem] hidden items-center justify-center gap-2 text-[9px] uppercase tracking-[0.25em] text-white/30 md:flex">
-        {webgl && (<><Hand className="h-3 w-3" /> Arrastra para girar · </>)}
-        {p.model3d ? "Modelo 3D" : "Render referencial, no representa el envase oficial"}
+        {webgl && (<><Hand className="h-3 w-3" /> {flat ? "Arrastra para inclinar" : "Arrastra para girar"} · </>)}
+        {p.model3d ? "Modelo 3D" : p.image ? "Imagen del producto" : "Render referencial, no representa el envase oficial"}
       </p>
     </section>
   );
