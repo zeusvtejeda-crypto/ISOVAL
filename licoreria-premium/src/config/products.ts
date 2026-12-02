@@ -91,7 +91,7 @@ export const products: Product[] = [
     presentation: "700 ml",
     availability: "consultar",
     stock: null,
-    image: null, // pendiente: "/products/1800-blanco.webp"
+    image: "/products/1800-blanco.webp",
     model3d: null,
     ambience: { key: "#cfe3ff", rim: "#ffffff", bg: "#070a10" },
     shape: "facet",
