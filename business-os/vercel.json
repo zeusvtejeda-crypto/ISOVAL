@@ -1,11 +1,122 @@
 {
-  "functions": { "api/ai.js": { "maxDuration": 60 } },
+  "functions": {
+    "api/ai.js": {
+      "maxDuration": 60
+    }
+  },
   "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "X-Frame-Options", "value": "DENY" }
-    ]},
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/wattper",
+      "destination": "/?rubro=solar&n=WATTPER+Paneles+Solares",
+      "permanent": false
+    },
+    {
+      "source": "/estacionsolar",
+      "destination": "/?rubro=solar&n=Estaci%C3%B3n+Solar+Tepic",
+      "permanent": false
+    },
+    {
+      "source": "/sepron",
+      "destination": "/?rubro=solar&n=Sepron",
+      "permanent": false
+    },
+    {
+      "source": "/ecosolar",
+      "destination": "/?rubro=solar&n=ECOSOLAR+Energ%C3%ADa+Inteligente",
+      "permanent": false
+    },
+    {
+      "source": "/sunsteel",
+      "destination": "/?rubro=solar&n=Sunsteel+Tepic",
+      "permanent": false
+    },
+    {
+      "source": "/ecotec",
+      "destination": "/?rubro=solar&n=Ecotec+de+M%C3%A9xico",
+      "permanent": false
+    },
+    {
+      "source": "/lumek",
+      "destination": "/?rubro=solar&n=Lumek+Energ%C3%ADa+Inteligente",
+      "permanent": false
+    },
+    {
+      "source": "/aranda",
+      "destination": "/?rubro=legal&n=Abogado+Mauricio+Aranda",
+      "permanent": false
+    },
+    {
+      "source": "/ladrondeguevara",
+      "destination": "/?rubro=legal&n=Ladr%C3%B3n+de+Guevara+y+Asociados",
+      "permanent": false
+    },
+    {
+      "source": "/tovar",
+      "destination": "/?rubro=legal&n=Tovar+y+Asociados",
+      "permanent": false
+    },
+    {
+      "source": "/gonzalezsandoval",
+      "destination": "/?rubro=legal&n=Corporativo+Jur%C3%ADdico+Gonz%C3%A1lez+Sandoval",
+      "permanent": false
+    },
+    {
+      "source": "/reyestorres",
+      "destination": "/?rubro=legal&n=Reyes+Torres+y+P%C3%A9rez+Gonz%C3%A1lez",
+      "permanent": false
+    },
+    {
+      "source": "/saestudiolegal",
+      "destination": "/?rubro=legal&n=SA+Estudio+Legal",
+      "permanent": false
+    },
+    {
+      "source": "/viguetayfierro",
+      "destination": "/?rubro=materiales&n=Vigueta+y+Fierro+del+Nayar",
+      "permanent": false
+    },
+    {
+      "source": "/cladimaco",
+      "destination": "/?rubro=materiales&n=Cladimaco",
+      "permanent": false
+    },
+    {
+      "source": "/khona",
+      "destination": "/?rubro=pilates&n=Kh%C5%8Dna+Pilates+Studio",
+      "permanent": false
+    },
+    {
+      "source": "/pilatesfit",
+      "destination": "/?rubro=pilates&n=Pilates+Fit+and+Wellness",
+      "permanent": false
+    }
   ]
 }
