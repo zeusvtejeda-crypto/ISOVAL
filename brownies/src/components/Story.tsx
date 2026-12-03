@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import "@/lib/ease";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site, productById } from "@/config/site";
 import { scrollToId } from "@/lib/scroll";
@@ -11,7 +12,7 @@ import Split from "./Split";
 gsap.registerPlugin(ScrollTrigger);
 
 const reveal = (scope: HTMLElement, sel = "[data-w]") =>
-  gsap.fromTo(scope.querySelectorAll(sel), { yPercent: 115 }, { yPercent: 0, duration: 1.2, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: scope, start: "top 70%" } });
+  gsap.fromTo(scope.querySelectorAll(sel), { yPercent: 115 }, { yPercent: 0, duration: 1.2, stagger: 0.07, ease: "fluid", scrollTrigger: { trigger: scope, start: "top 70%" } });
 
 /* ───────── Escena 1 · El brownie ───────── */
 export function SceneBrownie() {
@@ -100,10 +101,10 @@ export function ScenePresentations() {
       const dist = () => track.current!.scrollWidth - window.innerWidth;
       const tween = gsap.to(track.current, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: el, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 } });
       gsap.utils.toArray<HTMLElement>("[data-panel-img]").forEach((img) =>
-        gsap.fromTo(img, { clipPath: "inset(0 100% 0 0)", scale: 1.15 }, { clipPath: "inset(0 0% 0 0)", scale: 1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: img, containerAnimation: tween, start: "left 92%", toggleActions: "play none none reverse" } }));
+        gsap.fromTo(img, { clipPath: "inset(0 100% 0 0)", scale: 1.15 }, { clipPath: "inset(0 0% 0 0)", scale: 1, duration: 1.2, ease: "fluid", scrollTrigger: { trigger: img, containerAnimation: tween, start: "left 92%", toggleActions: "play none none reverse" } }));
     });
     mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.utils.toArray<HTMLElement>("[data-panel]").forEach((p) => gsap.from(p, { y: 80, opacity: 0, rotateX: 12, duration: 1, ease: "expo.out", scrollTrigger: { trigger: p, start: "top 85%" } }));
+      gsap.utils.toArray<HTMLElement>("[data-panel]").forEach((p) => gsap.from(p, { y: 80, opacity: 0, rotateX: 12, duration: 1, ease: "fluid", scrollTrigger: { trigger: p, start: "top 85%" } }));
     });
     return () => mm.revert();
   }, []);
@@ -117,7 +118,7 @@ export function ScenePresentations() {
         {items.map((p) => (
           <article key={p.id} data-panel className="relative shrink-0 md:flex md:w-[62vw] md:items-center md:gap-10 md:pr-16">
             <div className="display outline-text pointer-events-none absolute -top-10 right-0 text-[28vw] leading-none md:-top-24 md:text-[22vw]" aria-hidden>{p.big}</div>
-            <div data-panel-img className="relative z-10 w-full md:w-[26vw]"><ImageSlot src={p.image} alt={p.name} hint={`/fotos/${p.id}.jpg`} className="aspect-[4/5] w-full" sizes="(max-width:768px) 90vw, 30vw" /></div>
+            <div data-panel-img className="frame relative z-10 w-full md:w-[26vw]"><ImageSlot src={p.image} alt={p.name} hint={`/fotos/${p.id}.jpg`} className="aspect-[4/5] w-full" sizes="(max-width:768px) 90vw, 30vw" /></div>
             <div className="relative z-10 mt-6 md:mt-0 md:w-[24vw]">
               <p className="eyebrow">{p.kicker}</p>
               <h3 className="display my-3 text-4xl md:text-5xl">{p.name}</h3>

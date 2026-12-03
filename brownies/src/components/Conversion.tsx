@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import "@/lib/ease";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site } from "@/config/site";
 import { useCart } from "@/lib/cart";
@@ -17,7 +18,7 @@ export default function Conversion() {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo("[data-conv-img]", { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } });
-      gsap.from("[data-conv-title] [data-w]", { yPercent: 115, duration: 1.3, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ref.current, start: "top 60%" } });
+      gsap.from("[data-conv-title] [data-w]", { yPercent: 115, duration: 1.3, stagger: 0.08, ease: "fluid", scrollTrigger: { trigger: ref.current, start: "top 60%" } });
       gsap.from("[data-conv-cta]", { scale: 0.7, opacity: 0, duration: 1.2, ease: "elastic.out(1,.6)", scrollTrigger: { trigger: "[data-conv-cta]", start: "top 90%" } });
     });
     return () => mm.revert();

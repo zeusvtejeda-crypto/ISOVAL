@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import "@/lib/ease";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { site, type Product } from "@/config/site";
@@ -20,7 +21,7 @@ function Card({ p }: { p: Product }) {
   return (
     <div data-card>
       <Tilt className="glass glass-light group flex h-full flex-col overflow-hidden rounded-[32px] p-3 [transform-style:preserve-3d]">
-        <div className="relative overflow-hidden rounded-[24px] [transform:translateZ(30px)]">
+        <div className="frame relative overflow-hidden rounded-[24px] [transform:translateZ(30px)]">
           <ImageSlot src={p.image} alt={p.name} hint={`/fotos/${p.id}.jpg`} className="aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-105" sizes="(max-width:768px) 90vw, 33vw" rounded="rounded-[24px]" />
         </div>
         <div className="flex flex-1 flex-col gap-3 p-4 [transform:translateZ(50px)]">
@@ -51,8 +52,8 @@ export default function Catalog() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-cat-title] [data-w]", { yPercent: 115, duration: 1.2, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: ref.current, start: "top 70%" } });
-      ScrollTrigger.batch("[data-card]", { start: "top 88%", onEnter: (b) => gsap.fromTo(b, { y: 90, opacity: 0, rotateX: 14, transformPerspective: 900 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.1, stagger: 0.12, ease: "expo.out" }) });
+      gsap.from("[data-cat-title] [data-w]", { yPercent: 115, duration: 1.2, stagger: 0.07, ease: "fluid", scrollTrigger: { trigger: ref.current, start: "top 70%" } });
+      ScrollTrigger.batch("[data-card]", { start: "top 88%", onEnter: (b) => gsap.fromTo(b, { y: 90, opacity: 0, rotateX: 14, transformPerspective: 900 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.1, stagger: 0.12, ease: "fluid" }) });
       gsap.set("[data-card]", { opacity: 0 });
     });
     return () => mm.revert();

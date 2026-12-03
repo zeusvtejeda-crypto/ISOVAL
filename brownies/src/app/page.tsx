@@ -9,6 +9,7 @@ import { SceneBrownie, SceneGift, ScenePresentations } from "@/components/Story"
 import Catalog from "@/components/Catalog";
 import Corporate from "@/components/Corporate";
 import Conversion from "@/components/Conversion";
+import Marquee from "@/components/Marquee";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import FloatingCTA from "@/components/FloatingCTA";
@@ -23,6 +24,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <Marquee />
         <SceneBrownie />
         <SceneGift />
         <ScenePresentations />

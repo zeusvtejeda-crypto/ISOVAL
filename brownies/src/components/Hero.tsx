@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import "@/lib/ease";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown } from "lucide-react";
 import { site } from "@/config/site";
 import { onIntro } from "@/lib/intro";
 import { scrollToId } from "@/lib/scroll";
@@ -27,7 +27,7 @@ export default function Hero() {
       gsap.set("[data-bg]", { scale: 1.25, opacity: 0 });
       gsap.set("[data-float]", { opacity: 0, scale: 0.6 });
       const off = onIntro(() => {
-        gsap.timeline({ defaults: { ease: "expo.out" } })
+        gsap.timeline({ defaults: { ease: "fluid" } })
           .to("[data-bg]", { scale: 1.05, opacity: 1, duration: 2.2 }, 0)
           .to("[data-title] [data-w]", { yPercent: 0, duration: 1.4, stagger: 0.09 }, 0.15)
           .to("[data-sub] [data-w]", { yPercent: 0, duration: 1.2, stagger: 0.08 }, 0.7)
@@ -75,12 +75,12 @@ export default function Hero() {
         </h2>
         <p data-sub className="display mt-6 text-[clamp(1.6rem,4.6vw,4rem)] font-normal italic text-cream/90"><Split text="ES UNA EXPERIENCIA." /></p>
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <div data-cta><Magnetic><button onClick={() => scrollToId("catalogo")} className="btn btn-gold w-full sm:w-auto" data-cursor>Descubrir nuestras cajas</button></Magnetic></div>
+          <div data-cta><Magnetic><button onClick={() => scrollToId("catalogo")} className="btn btn-gold pulse-gold w-full sm:w-auto" data-cursor>Descubrir nuestras cajas</button></Magnetic></div>
           <div data-cta><Magnetic><button onClick={() => setOpen(true)} className="btn btn-ghost glass w-full sm:w-auto" data-cursor>Hacer mi pedido</button></Magnetic></div>
         </div>
       </div>
       <div data-hint className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 opacity-0 md:flex" aria-hidden>
-        <span className="eyebrow !text-[.6rem]">Desliza</span><ArrowDown size={16} className="text-gold" style={{ animation: "drift 2s ease-in-out infinite" }} />
+        <span className="eyebrow !text-[.6rem]">Desliza</span><span className="relative block h-12 w-px overflow-hidden bg-gold/20"><span className="absolute inset-0 bg-gold" style={{ animation: "cueDrop 2.2s cubic-bezier(.65,0,.35,1) infinite" }} /></span>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-espresso" />
     </section>
