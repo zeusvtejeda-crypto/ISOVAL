@@ -2,9 +2,12 @@
 
 Uso interno (no se publica en GitHub Pages).
 
-**Links de demo** (cuando la rama esté publicada en GitHub Pages):
-- Hub: `https://zeusvtejeda-crypto.github.io/ISOVAL/villeda-hospitality/`
-- Villa: `.../villa.html` · Inmobiliaria: `.../inmobiliaria.html` · Tours: `.../tours.html` · Restaurante: `.../restaurante.html`
+**Links de demo** (Vercel, en línea):
+- Hub: https://villeda-hospitality.vercel.app
+- Villa: https://villeda-hospitality.vercel.app/villa.html
+- Inmobiliaria: https://villeda-hospitality.vercel.app/inmobiliaria.html
+- Tours: https://villeda-hospitality.vercel.app/tours.html
+- Restaurante: https://villeda-hospitality.vercel.app/restaurante.html
 - Para abrir una demo en inglés, agrega `?lang=en` al final del link.
 
 **Reglas**
