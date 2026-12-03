@@ -11,6 +11,7 @@ export type Product = {
   price: number | null;
   image: string | null;
   kind: "cart" | "quote";
+  emblem?: "gift" | "pen" | "building"; // diseño dorado cuando aún no hay foto real
   customizable?: boolean;
   big?: string; // numeral decorativo
 };
@@ -35,11 +36,11 @@ export const site = {
   images: {
     hero: "/fotos/hero.jpg" as string | null,
     brownie: "/fotos/brownie.jpg" as string | null,
-    textures: ["/fotos/textura-1.jpg", "/fotos/textura-2.jpg", "/fotos/textura-3.jpg"] as (string | null)[],
+    textures: [] as string[] as (string | null)[],
     giftClosed: "/fotos/caja-cerrada.jpg" as string | null,
     giftOpen: "/fotos/caja-abierta.jpg" as string | null,
-    corporate: "/fotos/corporativo.jpg" as string | null,
-    conversion: "/fotos/conversion.jpg" as string | null,
+    corporate: null as string | null,
+    conversion: null as string | null,
     preloader: null as string | null,
   },
   products: [
@@ -69,27 +70,30 @@ export const site = {
       kicker: "El regalo definitivo",
       description: "Nuestra presentación de lujo: caja de madera con moño.",
       price: null,
-      image: "/fotos/caja-madera.jpg",
+      image: null,
       kind: "cart",
       big: "★",
+      emblem: "gift",
     },
     {
       id: "regalo-personalizado",
+      emblem: "pen",
       name: "Regalo personalizado",
       kicker: "Hecho para ellos",
       description: "Cuéntanos la ocasión y lo personalizamos contigo. Sujeto a confirmación.",
       price: null,
-      image: "/fotos/regalo-personalizado.jpg",
+      image: null,
       kind: "cart",
       customizable: true,
     },
     {
       id: "pedido-empresarial",
+      emblem: "building",
       name: "Pedido empresarial por volumen",
       kicker: "Para empresas",
       description: "Cotización a la medida para pedidos por volumen.",
       price: null,
-      image: "/fotos/pedido-empresarial.jpg",
+      image: null,
       kind: "quote",
     },
   ] as Product[],

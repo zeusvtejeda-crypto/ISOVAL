@@ -118,7 +118,7 @@ export function ScenePresentations() {
         {items.map((p) => (
           <article key={p.id} data-panel className="relative shrink-0 md:flex md:w-[62vw] md:items-center md:gap-10 md:pr-16">
             <div className="display outline-text pointer-events-none absolute -top-10 right-0 text-[28vw] leading-none md:-top-24 md:text-[22vw]" aria-hidden>{p.big}</div>
-            <div data-panel-img className="frame relative z-10 w-full md:w-[26vw]"><ImageSlot src={p.image} alt={p.name} hint={`/fotos/${p.id}.jpg`} className="aspect-[4/5] w-full" sizes="(max-width:768px) 90vw, 30vw" /></div>
+            <div data-panel-img className="frame relative z-10 grid aspect-[4/5] w-full place-items-center overflow-hidden rounded-[28px] border border-gold/25 md:w-[26vw]" style={{ background: "radial-gradient(120% 90% at 30% 10%, #2a2318, #0c0b09)" }} aria-hidden><span className="display outline-text text-[40vw] leading-none md:text-[14vw]">{p.big}</span></div>
             <div className="relative z-10 mt-6 md:mt-0 md:w-[24vw]">
               <p className="eyebrow">{p.kicker}</p>
               <h3 className="display my-3 text-4xl md:text-5xl">{p.name}</h3>

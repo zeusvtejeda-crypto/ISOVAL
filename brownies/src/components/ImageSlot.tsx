@@ -1,14 +1,20 @@
 import Image from "next/image";
-import { Camera } from "lucide-react";
+import { Camera, Building2, Gift, PenLine } from "lucide-react";
 import { site } from "@/config/site";
 
 /** Foto real si hay `src`; si no, espacio preparado (no se fabrican fotos). */
-export default function ImageSlot({ src, alt, hint, className = "", priority = false, sizes = "(max-width:768px) 100vw, 50vw", rounded = "rounded-[28px]" }:
-  { src: string | null; alt: string; hint: string; className?: string; priority?: boolean; sizes?: string; rounded?: string }) {
+export const emblems = { gift: Gift, pen: PenLine, building: Building2 };
+export default function ImageSlot({ emblem, src, alt, hint, className = "", priority = false, sizes = "(max-width:768px) 100vw, 50vw", rounded = "rounded-[28px]" }:
+  { emblem?: keyof typeof emblems; src: string | null; alt: string; hint: string; className?: string; priority?: boolean; sizes?: string; rounded?: string }) {
   return (
     <div className={`relative overflow-hidden ${rounded} ${src ? "" : "slot"} ${className}`} role={src ? undefined : "img"} aria-label={src ? undefined : `Espacio para fotografía: ${alt}`}>
       {src ? (
         <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className="object-cover" />
+      ) : emblem ? (
+        <div className="absolute inset-0 grid place-items-center" aria-hidden>
+          <div className="absolute h-[70%] w-[70%] rounded-full" style={{ background: "radial-gradient(circle, rgba(197,164,119,.22), transparent 65%)" }} />
+          <div className="relative grid h-28 w-28 place-items-center rounded-full border border-gold/40 text-gold">{(() => { const I = emblems[emblem]; return <I strokeWidth={1} className="h-12 w-12" />; })()}</div>
+        </div>
       ) : (
         <div className="absolute inset-0 grid place-items-center text-center p-6">
           <div className="flex flex-col items-center gap-3 text-gold/70">

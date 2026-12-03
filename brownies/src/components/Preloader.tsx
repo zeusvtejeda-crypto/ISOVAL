@@ -4,7 +4,6 @@ import gsap from "gsap";
 import "@/lib/ease";
 import { site } from "@/config/site";
 import { finishIntro, introDone } from "@/lib/intro";
-import ImageSlot from "./ImageSlot";
 
 const assets = [...Object.values(site.images).flat()].filter((s): s is string => typeof s === "string");
 
@@ -74,7 +73,7 @@ export default function Preloader() {
       <div data-content className="absolute inset-0 grid place-items-center">
         <div data-light className="absolute h-[70vmin] w-[70vmin] rounded-full opacity-0" style={{ background: "radial-gradient(circle, rgba(197,164,119,.28), transparent 65%)" }} />
         <div data-product className="absolute h-[44vmin] w-[34vmin] max-md:h-[40vh] max-md:w-[62vw]" style={{ clipPath: "inset(50% 50% 50% 50% round 28px)", transform: "scale(.9)" }}>
-          <div data-product-inner className="h-full w-full"><ImageSlot src={site.images.preloader ?? site.images.hero} alt={name} hint="/fotos/hero.jpg" className="h-full w-full" sizes="40vw" priority /></div>
+          <div data-product-inner className="h-full w-full rounded-[28px] border border-gold/50" style={{ background: "radial-gradient(120% 90% at 30% 10%, #3a3022, #0c0b09)" }} />
         </div>
         <div className="relative flex flex-col items-center gap-6 px-4 mix-blend-normal">
           <h1 data-word className="display flex text-[clamp(2.6rem,11vw,9rem)] tracking-[.12em] [perspective:800px]" aria-label={name}>

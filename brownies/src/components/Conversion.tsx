@@ -3,9 +3,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import "@/lib/ease";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { site } from "@/config/site";
 import { useCart } from "@/lib/cart";
-import ImageSlot from "./ImageSlot";
 import Magnetic from "./Magnetic";
 import Split from "./Split";
 
@@ -25,7 +23,7 @@ export default function Conversion() {
   }, []);
   return (
     <section id="ordenar" ref={ref} data-theme="dark" className="relative grid min-h-[100svh] place-items-center overflow-hidden px-5 py-32 text-center">
-      <div data-conv-img className="absolute inset-0 opacity-60"><ImageSlot src={site.images.conversion} alt="Brownies para regalar" hint="/fotos/conversion.jpg" rounded="rounded-none" className="h-full w-full" sizes="100vw" /></div>
+      <div data-conv-img className="absolute inset-0" style={{ background: "radial-gradient(60% 50% at 50% 45%, rgba(197,164,119,.28), transparent 70%)" }} />
       <div className="absolute inset-0 bg-gradient-to-b from-espresso via-espresso/60 to-espresso" />
       <div className="relative z-10 max-w-5xl">
         <p className="eyebrow mb-6">Escena V</p>
