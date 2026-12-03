@@ -417,6 +417,16 @@ tbody tr:last-child td{border-bottom:0}
 .box h4{font-size:13px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .box ul{padding-left:18px;font-size:13px;color:var(--text-2)}
 .box li{margin:3px 0}
+.chat{display:flex;flex-direction:column;gap:10px;margin:4px 0 12px}
+.msg{max-width:92%;padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere;animation:rise var(--d-ctl) var(--e-out) both}
+.msg p+p,.msg ul+p,.msg p+ul{margin-top:6px}
+.msg.u{align-self:flex-end;background:var(--accent-btn);color:#fff;border-bottom-right-radius:5px}
+.msg.a{align-self:flex-start;background:var(--field);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.a ul{padding-left:18px}.msg.a li{margin:2px 0}
+.msg.err{color:var(--bad);background:var(--bad-soft);border-color:transparent}
+.msg.typing:empty::after,.msg.typing>:last-child::after{content:"";display:inline-block;width:7px;height:14px;margin-left:2px;vertical-align:-2px;background:currentColor;opacity:.5;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.pill-demo.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}.pill-demo.bad{color:var(--bad);background:var(--bad-soft);border-color:transparent}
 .dd{position:fixed;z-index:80;min-width:250px;padding:6px;border-radius:16px;background:var(--mat-4);border:1px solid var(--line-2);box-shadow:var(--sh-3);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);animation:pop var(--d-ctl) var(--e-spring) both}
 .dd button{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:10px;border:0;background:transparent;text-align:left;font-size:13.5px}
 .dd button:hover,.dd button:focus-visible{background:var(--hover);outline:none}
@@ -537,7 +547,7 @@ var ic=function(n,c){return '<svg class="ico'+(c?' '+c:'')+'" viewBox="0 0 24 24
 var RK=ls('vos:rubro');if(!P[RK])RK='barberia';
 var DB;
 function key(){return 'vos:'+RK+':db'}
-function persist(){if(!ls(key(),JSON.stringify(DB)))toast('No se pudo guardar en este dispositivo','bad')}
+function persist(){if(!ls(key(),JSON.stringify(DB)))toast('No se pudo guardar en este dispositivo','bad');cloudPush()}
 function loadDB(){var raw=ls(key());try{DB=raw?JSON.parse(raw):null}catch(e){DB=null}if(!DB||DB.v!==1){DB=seed(RK);persist()}}
 function T(){return P[RK].t}
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -648,7 +658,7 @@ function updNav(anim){
   $$('#nav button[data-t],#dock button[data-t]').forEach(function(b){if(b.dataset.t===S.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   place($('#ind'),$('#nav button[aria-current]'),'y',anim);
   place($('#dock .ind'),$('#dock button[aria-current]')||$('#dock [data-more]'),'x',anim);
-  $('#crumb').innerHTML='<span>'+esc(DB.cfg.nombre)+'</span><span class="sep" aria-hidden="true">/</span><b class="mod">'+esc(label(S.tab))+'</b>'+(DB.demo?' <span class="pill-demo" title="Datos de ejemplo">DEMO</span>':'');
+  $('#crumb').innerHTML='<span>'+esc(DB.cfg.nombre)+'</span><span class="sep" aria-hidden="true">/</span><b class="mod">'+esc(label(S.tab))+'</b>'+pillHTML();
   var al=alertas().filter(function(x){return x.lv!=='ok'}).length;
   $('#bell').innerHTML=ic('bell')+(al?'<span class="dot"></span>':'');$('#bell').setAttribute('aria-label','Alertas'+(al?' ('+al+' activas)':''));
 }
@@ -663,7 +673,7 @@ function render(o){
   if(prev)flipPlay(prev);
   updNav(true);
 }
-function cambiarRubro(k){RK=k;ls('vos:rubro',k);loadDB();S.cart=[];S.cartCli='';S.citaCobro=null;S.dia=today();S.mes=today().slice(0,7);S.dt={};shell();render({enter:true,count:true});toast(P[k].rubro,'info')}
+function cambiarRubro(k){cloudFlush();RK=k;ls('vos:rubro',k);loadDB();S.cart=[];S.cartCli='';S.citaCobro=null;S.dia=today();S.mes=today().slice(0,7);S.dt={};shell();render({enter:true,count:true});toast(P[k].rubro,'info');if(CLOUD.user)cloudPull(k)}
 function vh(h,p,acts){return '<div class="vh"><div><h1>'+h+'</h1>'+(p?'<p>'+p+'</p>':'')+'</div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</div>'}
 function card(title,icon,body,right,cls){return '<section class="card glass'+(cls?' '+cls:'')+'"><div class="card-h"><h3>'+(icon?ic(icon):'')+esc(title)+'</h3>'+(right||'')+'</div>'+body+'</section>'}
 function emptyS(icon,t,d){return '<div class="empty">'+ic(icon)+'<b>'+t+'</b>'+(d?'<span>'+d+'</span>':'')+'</div>'}
@@ -1102,6 +1112,7 @@ V.ajustes=function(){
   return vh('Ajustes','Personaliza el sistema para el negocio')+
   '<div class="bento">'+
    '<div class="w">'+card('Apariencia','sun','<label class="f">Tema</label>'+seg('theme',[['dark','Oscuro'],['light','Claro'],['auto','Automático']],th)+'<p class="note" style="margin-top:10px">Automático sigue la configuración de tu Mac, iPad o iPhone.</p><label class="f">Centro de operaciones</label><button class="btn" id="lreset2">'+ic('grid','s')+'Restablecer widgets</button>')+'</div>'+
+   '<div class="w">'+cloudCard()+'</div>'+
    '<div class="w l">'+card('Negocio','building','<div class="row"><div><label class="f" for="an">Nombre</label><input id="an" value="'+esc(DB.cfg.nombre)+'"/></div><div><label class="f" for="am">Meta mensual ($)</label><input id="am" inputmode="numeric" value="'+DB.cfg.meta+'"/></div><div style="max-width:120px"><label class="f" for="ac">Color de marca</label><input type="color" id="ac" value="'+esc(bizColor())+'"/></div></div>'+
     '<label class="f" for="as">'+esc(x.staff)+' (separados por coma)</label><input id="as" value="'+esc(DB.cfg.staff.join(', '))+'"/>'+
     '<label class="f" for="ag">Categorías de gasto (separadas por coma)</label><input id="ag" value="'+esc(DB.cfg.gastosCat.join(', '))+'"/>'+
@@ -1110,10 +1121,11 @@ V.ajustes=function(){
     DB.cat.map(function(k){return '<tr><td style="min-width:180px"><input data-cn="'+k.id+'" value="'+esc(k.nombre)+'" aria-label="Nombre del concepto"/></td><td style="min-width:130px"><select data-ct="'+k.id+'" aria-label="Tipo"><option value="servicio"'+(k.tipo==='servicio'?' selected':'')+'>Servicio</option><option value="producto"'+(k.tipo==='producto'?' selected':'')+'>Producto</option></select></td><td class="n"><input data-cp="'+k.id+'" inputmode="numeric" value="'+k.precio+'" style="width:100px;text-align:right" aria-label="Precio"/></td><td><button class="btn s i d" data-cd="'+k.id+'" aria-label="Eliminar concepto">'+ic('x','s')+'</button></td></tr>'}).join('')+
     '</tbody></table></div><div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap"><button class="btn" id="cadd">'+ic('plus','s')+'Agregar concepto</button><button class="btn p" id="aok2">Guardar catálogo</button></div>','<small>'+DB.cat.length+' conceptos</small>')+'</div>'+
    '<div class="w stackw">'+card('Respaldo','dl','<p class="note" style="margin-bottom:12px">Descarga o restaura toda la información de este rubro.</p><div class="chips"><button class="btn" id="bexp">'+ic('dl','s')+'Descargar</button><label class="btn" style="cursor:pointer">Restaurar<input type="file" id="bimp" accept="application/json" class="sr"/></label></div>')+
-    card('Datos','info','<p class="note" style="margin-bottom:12px">Esta demo guarda la información solo en este dispositivo. La versión contratada se instala con base de datos en la nube, usuarios con contraseña y respaldo automático.</p><div class="chips"><button class="btn" id="rdemo">Recargar ejemplo</button><button class="btn d" id="rblank">Empezar en blanco</button></div>')+'</div>'+
+    card('Datos','info','<p class="note" style="margin-bottom:12px">'+(CLOUD.user?'Los datos de '+esc(P[RK].rubro)+' se guardan en este dispositivo y en tu cuenta en la nube. Los botones de abajo también cambian la copia en la nube.':'Sin cuenta, la información se guarda solo en este dispositivo. Inicia sesión en "Cuenta en la nube" para guardarla en la base de datos.')+'</p><div class="chips"><button class="btn" id="rdemo">Recargar ejemplo</button><button class="btn d" id="rblank">Empezar en blanco</button></div>')+'</div>'+
   '</div>';
 };
 A.ajustes=function(m){
+  bindCloud(m);
   var list=function(v){return v.split(',').map(function(s){return s.trim()}).filter(Boolean)};
   $$('[data-seg="theme"] button',m).forEach(function(b){b.onclick=function(){setTheme(b.dataset.v);$$('[data-seg="theme"] button',m).forEach(function(z){z.setAttribute('aria-pressed',z===b)});segs(m)}});
   $('#lreset2',m).onclick=function(){ls('vos:layout','{}');toast('Widgets restablecidos')};
@@ -1156,16 +1168,124 @@ function sheetMas(){modal('<h2>Más</h2><p class="sub">'+esc(DB.cfg.nombre)+'</p
 /* ═════════ centro de notificaciones ═════════ */
 function notifPanel(){var al=alertas();drawer('Alertas','<span class="ic warn" style="width:34px;height:34px;border-radius:11px">'+ic('bell')+'</span>',al.length?al.map(alertLi).join(''):emptyS('check','Sin alertas','Todo en orden por ahora.'),'<p class="note">Calculadas en este momento con tus ventas, '+plural(T().unidad)+', '+T().clientes.toLowerCase()+' y gastos.</p>',function(d){bindAl(d,function(){closeOv(d)})})}
 
-/* ═════════ VILLEDA AI (interfaz lista, sin backend conectado) ═════════ */
+/* ═════════ nube: cuenta y sincronización (Postgres vía /api) ═════════ */
+var CLOUD={api:false,db:false,ai:false,user:null,rev:{},st:'off',timer:null,busy:false,q:{},retry:null};
+var HTTP=/^https?:$/.test(location.protocol);
+function api(path,opt){opt=opt||{};var o={method:opt.method||'GET',credentials:'same-origin',headers:{}};if(opt.body!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(opt.body)}
+  return fetch('api/'+path,o).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._s=r.status;return j})})}
+function pillHTML(){
+  if(CLOUD.user){var m={ok:['Nube','ok','Guardado en la nube'],sync:['Guardando…','','Sincronizando con la nube'],err:['Sin sincronizar','bad','No se pudo guardar en la nube; se reintentará']}[CLOUD.st]||['Nube','','Cuenta en la nube'];return ' <span class="pill-demo '+m[1]+'" title="'+m[2]+'">'+m[0]+'</span>'}
+  return DB.demo?' <span class="pill-demo" title="Datos de ejemplo">DEMO</span>':''}
+function setSt(s){CLOUD.st=s;var c=$('#crumb .pill-demo'),tmp=document.createElement('div');tmp.innerHTML=pillHTML();var n=tmp.firstElementChild;if(c&&n)c.replaceWith(n);else if(n)$('#crumb').appendChild(n);else if(c)c.remove()}
+function dirtyKey(rk){return 'vos:dirty:'+rk}
+function cloudInit(){if(!HTTP)return;api('session').then(function(j){if(j._s!==200)return;CLOUD.api=true;CLOUD.db=!!j.db;CLOUD.ai=!!j.ai;CLOUD.user=j.user||null;
+  if(CLOUD.user)cloudPull(RK);if(S.tab==='ajustes')render()}).catch(function(){})}
+function cloudPush(){if(!CLOUD.user)return;CLOUD.q[RK]=DB;ls(dirtyKey(RK),'1');clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(doPush,700)}
+function cloudFlush(){if(CLOUD.timer){clearTimeout(CLOUD.timer);CLOUD.timer=null;doPush()}}
+function doPush(){
+  CLOUD.timer=null;if(CLOUD.busy||!CLOUD.user)return;var rk=Object.keys(CLOUD.q)[0];if(!rk)return;var data=CLOUD.q[rk];delete CLOUD.q[rk];
+  CLOUD.busy=true;setSt('sync');
+  api('data',{method:'PUT',body:{rubro:rk,rev:CLOUD.rev[rk]||0,data:data}}).then(function(j){
+    if(j._s===200){CLOUD.rev[rk]=j.rev;if(!CLOUD.q[rk])try{localStorage.removeItem(dirtyKey(rk))}catch(e){}setSt('ok')}
+    else if(j._s===409){CLOUD.rev[rk]=j.rev;if(j.data){ls('vos:'+rk+':db',JSON.stringify(j.data));try{localStorage.removeItem(dirtyKey(rk))}catch(e){}if(rk===RK){DB=j.data;shell();render()}toast('Había cambios más nuevos desde otro dispositivo; se cargaron esos.','info')}setSt('ok')}
+    else if(j._s===401){CLOUD.user=null;setSt('off');toast('Tu sesión terminó. Vuelve a iniciar sesión para sincronizar.','bad')}
+    else{CLOUD.q[rk]=CLOUD.q[rk]||data;setSt('err');if(j._s!==413)retryLater();toast(j.error||'No se pudo guardar en la nube','bad')}
+  }).catch(function(){CLOUD.q[rk]=CLOUD.q[rk]||data;setSt('err');retryLater()}).then(function(){CLOUD.busy=false;if(CLOUD.st!=='err'&&Object.keys(CLOUD.q).length)doPush()})}
+function retryLater(){clearTimeout(CLOUD.retry);CLOUD.retry=setTimeout(doPush,15000)}
+window.addEventListener('online',function(){if(Object.keys(CLOUD.q).length)doPush()});
+window.addEventListener('beforeunload',function(e){if(CLOUD.user&&(CLOUD.busy||Object.keys(CLOUD.q).length)){e.preventDefault();e.returnValue=''}});
+/* fresh=true justo después de iniciar sesión: si este dispositivo tiene datos propios distintos, se pregunta cuáles conservar */
+function cloudPull(rk,fresh){setSt('sync');return api('data?rubro='+encodeURIComponent(rk)).then(function(j){
+  if(rk!==RK)return;
+  if(j._s===200&&j.data){CLOUD.rev[rk]=j.rev;var same=JSON.stringify(DB)===JSON.stringify(j.data),useServer=true;
+    if(!same&&ls(dirtyKey(rk))==='1')useServer=false;
+    else if(!same&&fresh&&!DB.demo)useServer=confirm('Ya tienes datos de '+P[rk].rubro+' en la nube.\n\nAceptar: usar los de la nube en este dispositivo.\nCancelar: subir los de este dispositivo y reemplazar los de la nube.');
+    if(useServer){if(!same){DB=j.data;ls(key(),JSON.stringify(DB));shell();render()}setSt('ok')}else cloudPush()}
+  else if(j._s===404){CLOUD.rev[rk]=0;cloudPush()}
+  else if(j._s===401){CLOUD.user=null;setSt('off')}
+  else setSt('err')}).catch(function(){setSt('err')})}
+function cloudCard(){
+  var t='Cuenta en la nube';
+  if(!CLOUD.api)return card(t,'plug','<p class="note">La cuenta y la base de datos funcionan en la versión publicada en Vercel. Aquí los datos se guardan solo en este dispositivo.</p>');
+  if(!CLOUD.db)return card(t,'plug','<p class="note">La base de datos del servidor no está configurada todavía.</p>');
+  if(CLOUD.user)return card(t,'check','<div class="li" style="padding-top:0"><span class="ic ok">'+ic('check','s')+'</span><div class="mm"><b>'+esc(CLOUD.user.name||CLOUD.user.email)+'</b><span>'+esc(CLOUD.user.email)+'</span></div></div><p class="note" style="margin:6px 0 12px">Tus datos se guardan en la base de datos (Postgres) y se sincronizan cada vez que guardas. Cada rubro tiene su propia copia.</p><div class="chips"><button class="btn" id="csync">Sincronizar</button><button class="btn" id="cout">Cerrar sesión</button><button class="btn d" id="cdel">Eliminar cuenta</button></div>');
+  var su=S.cmode==='signup';
+  return card(t,'plug','<p class="note" style="margin-bottom:12px">Guarda la información en la base de datos y úsala desde cualquier dispositivo.</p>'+seg('cmode',[['login','Iniciar sesión'],['signup','Crear cuenta']],su?'signup':'login')+
+    '<form id="cform">'+(su?'<label class="f" for="cnm">Nombre</label><input id="cnm" autocomplete="name" maxlength="80"/>':'')+'<label class="f" for="cem">Correo</label><input id="cem" type="email" autocomplete="email" required/><label class="f" for="cpw">Contraseña'+(su?' (mínimo 8 caracteres)':'')+'</label><input id="cpw" type="password" autocomplete="'+(su?'new-password':'current-password')+'" minlength="8" required/><button class="btn p full" style="margin-top:14px" type="submit">'+(su?'Crear cuenta':'Iniciar sesión')+'</button></form>');
+}
+function bindCloud(m){
+  $$('[data-seg="cmode"] button',m).forEach(function(b){b.onclick=function(){S.cmode=b.dataset.v;render()}});
+  var f=$('#cform',m);if(f)f.onsubmit=function(e){e.preventDefault();var btn=$('button[type=submit]',f);btn.disabled=true;
+    api('session',{method:'POST',body:{action:S.cmode==='signup'?'signup':'login',email:$('#cem',f).value,password:$('#cpw',f).value,name:$('#cnm',f)?$('#cnm',f).value:''}}).then(function(j){
+      if(j._s===200&&j.user){CLOUD.user=j.user;CLOUD.ai=!!j.ai;CLOUD.rev={};toast(S.cmode==='signup'?'Cuenta creada':'Sesión iniciada');render();cloudPull(RK,true)}
+      else{btn.disabled=false;toast(j.error||'No se pudo completar','bad')}}).catch(function(){btn.disabled=false;toast('Sin conexión con el servidor','bad')})};
+  var c;
+  if(c=$('#csync',m))c.onclick=function(){if(Object.keys(CLOUD.q).length)doPush();else cloudPull(RK)};
+  if(c=$('#cout',m))c.onclick=function(){cloudFlush();api('session',{method:'POST',body:{action:'logout'}}).then(function(){CLOUD.user=null;CLOUD.rev={};CLOUD.q={};setSt('off');render();toast('Sesión cerrada. Los datos siguen en este dispositivo.','info')})};
+  if(c=$('#cdel',m))c.onclick=function(){var pw=prompt('Para eliminar tu cuenta y todos sus datos en la nube, escribe tu contraseña. Los datos de este dispositivo se conservan.');if(!pw)return;
+    api('session',{method:'POST',body:{action:'delete',password:pw}}).then(function(j){if(j._s===200){CLOUD.user=null;CLOUD.rev={};CLOUD.q={};setSt('off');render();toast('Cuenta eliminada','info')}else toast(j.error||'No se pudo eliminar','bad')})};
+}
+
+/* ═════════ VILLEDA AI (Claude vía /api/ai; la clave vive solo en el servidor) ═════════ */
+var AIH=[];
+function resumenReglas(){var t=today(),x=T(),vt=ventasDe(t,t),pend=DB.citas.filter(function(c){return c.fecha===t&&c.estado==='pendiente'}).length,mk=t.slice(0,7),vm=ventasDe(mk+'-01',t),top=groupSum([].concat.apply([],vm.map(function(v){return v.lineas})),function(l){return l.nombre},function(l){return l.precio*l.q})[0];
+  return '<ul><li>Hoy: <b>'+money(suma(vt))+'</b> en '+vt.length+' ventas.</li><li>'+pend+' '+(pend===1?x.unidad:plural(x.unidad))+' de hoy por confirmar.</li><li>Mes: '+money(suma(vm))+(DB.cfg.meta?' ('+Math.round(suma(vm)/DB.cfg.meta*100)+'% de la meta)':'')+'.</li>'+(top?'<li>Lo más vendido del mes: '+esc(top[0])+'.</li>':'')+'<li>'+inactivos().length+' '+x.clientes.toLowerCase()+' frecuentes sin venir en 30 días.</li></ul>'}
+/* resumen de datos que se envía al modelo: totales y listas cortas, no la base completa */
+function aiCtx(){
+  var t=today(),x=T(),mk=t.slice(0,7),pm=prevMonth(mk),vm=ventasDe(mk+'-01',t),R=function(n){return Math.round(n)};
+  var per=function(a,b,cut){var vs=ventasDe(a,b);if(cut)vs=vs.filter(function(v){return v.hora<=cut});var i=suma(vs),e=sumG(gastosDe(a,b));return {ingresos:R(i),gastos:R(e),utilidad:R(i-e),ventas:vs.length,ticket_promedio:vs.length?R(i/vs.length):0}};
+  var est=function(f){var o={};DB.citas.filter(function(c){return c.fecha===f}).forEach(function(c){o[c.estado]=(o[c.estado]||0)+1});return o};
+  var gs=function(a){return a.map(function(r){return [r[0],R(r[1])]})};
+  var topCli=groupSum(vm.filter(function(v){return v.cliente}),function(v){return v.cliente},function(v){return v.total}).slice(0,5).map(function(r){var c=cli(r[0]);return [c?c.nombre:'—',R(r[1])]});
+  return {negocio:DB.cfg.nombre,rubro:P[RK].rubro,hoy:t,hora:nowHM(),datos_de_ejemplo:!!DB.demo,terminos:{agenda:x.agenda,unidad:x.unidad,clientes:x.clientes,staff:x.staff},meta_mensual:DB.cfg.meta||0,
+    dias_del_mes:{transcurridos:+t.slice(8),total:daysIn(mk)},
+    periodos:{hoy:per(t,t),ayer_a_esta_hora:per(addDays(t,-1),addDays(t,-1),nowHM()),ultimos_7_dias:per(addDays(t,-6),t),siete_dias_previos:per(addDays(t,-13),addDays(t,-7)),ultimos_30_dias:per(addDays(t,-29),t),treinta_dias_previos:per(addDays(t,-59),addDays(t,-30)),mes_actual:per(mk+'-01',t),mes_anterior_completo:per(pm+'-01',pm+'-31')},
+    ingresos_por_dia_ultimos_14:serieDias(addDays(t,-13),t,function(a){return R(suma(ventasDe(a,a)))}),
+    top_conceptos_mes:gs(groupSum([].concat.apply([],vm.map(function(v){return v.lineas})),function(l){return l.nombre},function(l){return l.precio*l.q}).slice(0,8)),
+    gastos_por_categoria_mes:gs(groupSum(gastosDe(mk+'-01',t),function(g){return g.cat},function(g){return g.monto})),
+    formas_de_pago_mes:gs(groupSum(vm,function(v){return v.metodo},function(v){return v.total})),
+    ventas_por_staff_mes:gs(groupSum(vm,function(v){return v.staff||'Sin asignar'},function(v){return v.total})),
+    agenda:{hoy:est(t),manana:est(addDays(t,1))},
+    clientes:{registrados:DB.clientes.length,top_del_mes:topCli,frecuentes_sin_venir_30_dias:inactivos().slice(0,10).map(function(o){return {nombre:o.c.nombre,visitas:o.s.n,total:R(o.s.total),dias_sin_venir:diasDesde(o.s.ultima)}})},
+    alertas:alertas().map(function(a){return a.t+'. '+a.d}),
+    catalogo:DB.cat.map(function(k){return [k.nombre,k.precio,k.tipo]})};
+}
+function mdLite(s){var out='',list=false;esc(s).split('\n').forEach(function(l){var b=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)_(.+?)_(?=\s|$)/g,'$1<i>$2</i>');var m=b.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
+  if(m){if(!list){out+='<ul>';list=true}out+='<li>'+m[1]+'</li>'}else{if(list){out+='</ul>';list=false}out+=b.trim()?'<p>'+b+'</p>':''}});return out+(list?'</ul>':'')}
 function aiPanel(){
-  var t=today(),x=T(),vt=ventasDe(t,t),pend=DB.citas.filter(function(c){return c.fecha===t&&c.estado==='pendiente'}).length,mk=t.slice(0,7),vm=ventasDe(mk+'-01',t),top=groupSum([].concat.apply([],vm.map(function(v){return v.lineas})),function(l){return l.nombre},function(l){return l.precio*l.q})[0];
-  var resumen='<ul><li>Hoy: <b>'+money(suma(vt))+'</b> en '+vt.length+' ventas.</li><li>'+pend+' '+(pend===1?x.unidad:plural(x.unidad))+' de hoy por confirmar.</li><li>Mes: '+money(suma(vm))+(DB.cfg.meta?' ('+Math.round(suma(vm)/DB.cfg.meta*100)+'% de la meta)':'')+'.</li>'+(top?'<li>Lo más vendido del mes: '+esc(top[0])+'.</li>':'')+'<li>'+inactivos().length+' '+x.clientes.toLowerCase()+' frecuentes sin venir en 30 días.</li></ul>';
+  var x=T(),ok=CLOUD.api&&CLOUD.ai;
+  if(!ok){
+    var why=!CLOUD.api?'El asistente funciona en la versión publicada en Vercel, donde está el servidor. Aquí no hay servidor, así que no genera respuestas.':'El servidor no tiene configurada la clave de Anthropic (ANTHROPIC_API_KEY). Mientras tanto el asistente no genera respuestas.';
+    drawer('VILLEDA AI','<span class="ai-badge">'+ic('ai')+'</span>','<div class="box" style="border-color:transparent;background:var(--warn-soft)"><h4 style="color:var(--warn)">'+ic('plug','s')+'Sin conectar</h4><p class="note" style="color:var(--text-2)">'+why+'</p></div><div class="box"><h4>'+ic('activity','s')+'Resumen calculado <span class="tag" style="margin-left:auto">Reglas, no IA</span></h4>'+resumenReglas()+'</div>',
+      '<div style="display:flex;gap:8px"><input disabled placeholder="VILLEDA AI no está conectado" aria-label="Pregunta para VILLEDA AI (no disponible)"/><button class="btn p i" style="height:40px;width:40px" disabled aria-label="Enviar">'+ic('send','s')+'</button></div>');
+    return;
+  }
+  var sug=['Resumen ejecutivo de hoy','¿Cómo voy contra la meta del mes?','¿En qué estoy gastando más?','¿A qué '+x.clientes.toLowerCase()+' debo contactar esta semana?'];
   drawer('VILLEDA AI','<span class="ai-badge">'+ic('ai')+'</span>',
-   '<div class="box" style="border-color:transparent;background:var(--warn-soft)"><h4 style="color:var(--warn)">'+ic('plug','s')+'Sin conectar</h4><p class="note" style="color:var(--text-2)">El asistente todavía no tiene un servicio de IA conectado. No genera respuestas ni ejecuta acciones.</p></div>'+
-   '<div class="box"><h4>'+ic('activity','s')+'Resumen calculado <span class="tag" style="margin-left:auto">Reglas, no IA</span></h4>'+resumen+'</div>'+
-   '<div class="box"><h4>'+ic('ai','s')+'Qué podrá hacer al conectarse</h4><ul><li>Resúmenes ejecutivos del día y del mes</li><li>Análisis de ingresos, gastos y márgenes</li><li>Detección de pendientes y '+x.clientes.toLowerCase()+' en riesgo</li><li>Recomendaciones comerciales y mensajes de seguimiento</li><li>Consultas en lenguaje natural sobre el negocio</li></ul></div>'+
-   '<div class="box"><h4>'+ic('plug','s')+'Integración prevista</h4><p class="note">Un endpoint de servidor (por ejemplo, una función en Vercel) que reciba la pregunta y un resumen de los datos, y llame al modelo con la clave guardada en el servidor, nunca en el navegador. Esta demo no tiene servidor, así que el panel queda listo para conectarse.</p></div>',
-   '<div style="display:flex;gap:8px"><input disabled placeholder="Pregúntale a VILLEDA AI… (no conectado)" aria-label="Pregunta para VILLEDA AI (no disponible)"/><button class="btn p i" style="height:40px;width:40px" disabled aria-label="Enviar">'+ic('send','s')+'</button></div>');
+    '<div class="chat" id="chat" aria-live="polite"></div><div class="chips" id="sugs">'+sug.map(function(q){return '<button class="chip" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div>'+
+    '<p class="note" style="margin-top:14px">Responde Claude (Anthropic) con un resumen de los datos de '+esc(P[RK].rubro)+': totales, conceptos, gastos, agenda, '+esc(x.clientes.toLowerCase())+' frecuentes y alertas. No ejecuta acciones. Verifica las cifras importantes.'+(CLOUD.user?'':' Sin cuenta: 10 consultas al día.')+'</p>',
+    '<form id="aif" style="display:flex;gap:8px"><input id="aiq" placeholder="Pregúntale a VILLEDA AI…" aria-label="Pregunta para VILLEDA AI" maxlength="1500" autocomplete="off"/><button class="btn p i" style="height:40px;width:40px;flex:none" aria-label="Enviar">'+ic('send','s')+'</button></form>',
+    function(d){
+      var chat=$('#chat',d),body=$('.body',d),inp=$('#aiq',d),busy=false;
+      var bubble=function(role,html,cls){var el=document.createElement('div');el.className='msg '+(role==='user'?'u':'a')+(cls?' '+cls:'');el.innerHTML=html;chat.appendChild(el);body.scrollTop=body.scrollHeight;return el};
+      AIH.forEach(function(m){bubble(m.role,m.role==='user'?esc(m.content):mdLite(m.content))});
+      $('#sugs',d).hidden=AIH.length>0;
+      var ask=function(q){q=q.trim();if(!q||busy)return;busy=true;inp.value='';$('#sugs',d).hidden=true;
+        var hist=AIH.slice();bubble('user',esc(q));var el=bubble('assistant','','typing'),txt='';
+        var fin=function(errMsg){busy=false;el.classList.remove('typing');if(errMsg){if(!txt)el.remove();bubble('assistant',esc(errMsg),'err')}else{AIH.push({role:'user',content:q},{role:'assistant',content:txt})}inp.focus()};
+        fetch('api/ai',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q,history:hist,ctx:aiCtx()})}).then(function(r){
+          if(!r.ok||!r.body)return r.json().catch(function(){return {}}).then(function(j){fin(j.error||'No se pudo consultar al asistente.')});
+          var rd=r.body.getReader(),dec=new TextDecoder(),buf='',err=null;
+          var pump=function(){return rd.read().then(function(o){if(o.done){fin(err||(txt?null:'El asistente no devolvió respuesta.'));return}
+            buf+=dec.decode(o.value,{stream:true});var parts=buf.split('\n\n');buf=parts.pop();
+            parts.forEach(function(p){if(p.indexOf('data: ')!==0)return;try{var e=JSON.parse(p.slice(6))}catch(_){return}if(e.t){txt+=e.t;el.innerHTML=mdLite(txt);body.scrollTop=body.scrollHeight}if(e.error)err=e.error});
+            return pump()})};
+          return pump();
+        }).catch(function(){fin('Sin conexión con el servidor.')})};
+      $('#aif',d).onsubmit=function(e){e.preventDefault();ask(inp.value)};
+      $$('[data-q]',d).forEach(function(b){b.onclick=function(){ask(b.dataset.q)}});
+      setTimeout(function(){inp.focus()},50);
+    });
 }
 
 /* ═════════ Command Center (⌘K / Ctrl+K) ═════════ */
@@ -1208,7 +1328,7 @@ function palette(){
 }
 
 /* ═════════ arranque ═════════ */
-loadDB();shell();thBtn();render({enter:true,count:true});
+loadDB();shell();thBtn();render({enter:true,count:true});cloudInit();
 $('#biz').onclick=function(){bizMenu(this)};
 $('#qa').onclick=function(){go('vender')};
 $('#kbtn').innerHTML=ic('search','s')+'<span>Buscar o ejecutar…</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'⌘':'Ctrl ')+'K</kbd>';
