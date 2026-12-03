@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "@/lib/ease";
 gsap.registerPlugin(ScrollTrigger);
 
-const themes: Record<string, { bg: string; fg: string }> = { dark: { bg: "#0A0A0A", fg: "#FFFDF9" }, choc: { bg: "#141210", fg: "#FFFDF9" }, light: { bg: "#F8F3EA", fg: "#0A0A0A" } };
+const themes: Record<string, { bg: string; fg: string }> = { dark: { bg: "#0A0A0A", fg: "#FFFDF9" }, choc: { bg: "#141210", fg: "#FFFDF9" }, light: { bg: "#100F0D", fg: "#F4EBDD" } };
 
 /** Cambia el fondo del sitio según la sección visible (data-theme). */
 export default function ThemeShift() {

@@ -36,7 +36,7 @@ export default function Corporate() {
         <h2 data-corp-title className="display mt-6 text-[clamp(2.6rem,7.5vw,7rem)] uppercase" aria-label="Los grandes detalles crean grandes relaciones.">
           <Split text="LOS GRANDES DETALLES" as="span" className="block" /><Split text="CREAN GRANDES" as="span" className="block" /><Split text="RELACIONES." as="span" className="block italic text-[#C5A477]" />
         </h2>
-        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
             <div data-corp-img className="frame"><ImageSlot src={site.images.corporate} alt="Regalos corporativos" hint="/fotos/corporativo.jpg" className="aspect-[4/5] w-full max-md:aspect-[4/3]" sizes="(max-width:1024px) 90vw, 45vw" /></div>
             <ul data-chips className="mt-8 flex flex-wrap gap-2">{site.sectors.map((s) => <li data-chip key={s} className="glass glass-light rounded-full px-5 py-3 text-xs uppercase tracking-[.18em]">{s}</li>)}</ul>
