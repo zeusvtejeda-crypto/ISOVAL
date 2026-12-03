@@ -32,9 +32,9 @@ export default function Corporate() {
   return (
     <section id="empresas" ref={ref} data-theme="light" className="relative px-5 py-28 md:px-12 md:py-40">
       <div className="mx-auto max-w-[1400px]">
-        <p className="eyebrow flex items-center gap-2 !text-[#8a6a3c]"><Building2 size={14} aria-hidden />Escena IV — Regalos empresariales</p>
+        <p className="eyebrow flex items-center gap-2 !text-[#C5A477]"><Building2 size={14} aria-hidden />Escena IV — Regalos empresariales</p>
         <h2 data-corp-title className="display mt-6 text-[clamp(2.6rem,7.5vw,7rem)] uppercase" aria-label="Los grandes detalles crean grandes relaciones.">
-          <Split text="LOS GRANDES DETALLES" as="span" className="block" /><Split text="CREAN GRANDES" as="span" className="block" /><Split text="RELACIONES." as="span" className="block italic text-[#a8803f]" />
+          <Split text="LOS GRANDES DETALLES" as="span" className="block" /><Split text="CREAN GRANDES" as="span" className="block" /><Split text="RELACIONES." as="span" className="block italic text-[#C5A477]" />
         </h2>
         <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
@@ -56,7 +56,7 @@ export default function Corporate() {
             <div><label className="lbl" htmlFor="q-com">Comentarios</label><textarea id="q-com" rows={3} className="field field-light" value={q.comments} onChange={set("comments")} /></div>
             {!hasPhone() && <p className="rounded-xl bg-[#C5A477]/25 p-3 text-xs">Configura <code>NEXT_PUBLIC_WHATSAPP</code> para activar el envío.</p>}
             <button type="submit" disabled={!hasPhone()} className="btn btn-dark w-full justify-center disabled:opacity-40" data-cursor><Send size={15} aria-hidden />Enviar cotización por WhatsApp</button>
-            {sent && <p role="status" className="text-center text-sm text-[#8a6a3c]">Se abrió WhatsApp con tu solicitud. ¡Gracias!</p>}
+            {sent && <p role="status" className="text-center text-sm text-[#C5A477]">Se abrió WhatsApp con tu solicitud. ¡Gracias!</p>}
           </form>
         </div>
       </div>
