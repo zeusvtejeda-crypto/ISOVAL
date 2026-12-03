@@ -22,7 +22,7 @@ function Card({ p }: { p: Product }) {
     <div data-card>
       <Tilt className="glass glass-light group flex h-full flex-col overflow-hidden rounded-[32px] p-3 [transform-style:preserve-3d]">
         <div className="frame relative overflow-hidden rounded-[24px] [transform:translateZ(30px)]">
-          <ImageSlot emblem={p.emblem} src={p.image} alt={p.name} hint={`/fotos/${p.id}.jpg`} className={`${p.image ? "aspect-[4/3]" : "aspect-[16/7]"} w-full transition-transform duration-700 group-hover:scale-105`} sizes="(max-width:768px) 90vw, 33vw" rounded="rounded-[24px]" />
+          <ImageSlot pos={p.imagePos} emblem={p.emblem} src={p.image} alt={p.name} hint={`/fotos/${p.id}.jpg`} className={`${p.image ? "aspect-[4/3]" : "aspect-[16/7]"} w-full transition-transform duration-700 group-hover:scale-105`} sizes="(max-width:768px) 90vw, 33vw" rounded="rounded-[24px]" />
         </div>
         <div className="flex flex-1 flex-col gap-3 p-4 [transform:translateZ(50px)]">
           <p className="eyebrow !text-[#C5A477]">{p.kicker}</p>

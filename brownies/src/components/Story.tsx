@@ -8,83 +8,70 @@ import { site } from "@/config/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Secuencia cinematográfica con la fotografía REAL de la caja.
- * Solo se mueve la cámara sobre la foto original (zoom, máscara, profundidad); no se genera ni se sustituye nada.
- * fx/fy: punto focal en % de la foto · s: zoom (limitado para no perder nitidez).
- */
-const beats = [
-  { fx: 0.5, fy: 0.62, s: 1.35, kicker: "I · La caja", text: "Madera clara con tapa abatible." },
-  { fx: 0.5, fy: 0.46, s: 1.85, kicker: "II · El brownie", text: "Cuadrado, con cobertura brillante de chocolate." },
-  { fx: 0.3, fy: 0.54, s: 2.0, kicker: "III · Acabado", text: "Cobertura con pequeños trocitos." },
-  { fx: 0.5, fy: 0.45, s: 2.0, kicker: "IV · Acabado", text: "Decoración de líneas blancas." },
-  { fx: 0.62, fy: 0.8, s: 1.6, kicker: "V · El detalle", text: "Papel natural. Apariencia artesanal." },
-  { fx: 0.5, fy: 0.5, s: 1, kicker: "VI · La presentación", text: "Un regalo cuidadosamente presentado." },
+/** Cada escena entra con una máscara distinta (todas sobre fotografías reales, sin generar nada). */
+const masks = [
+  "inset(0 0 100% 0)",                       // cortina desde arriba
+  "circle(0% at 50% 55%)",                   // iris
+  "inset(0 100% 0 0)",                       // barrido lateral
+  "polygon(0 0, 0 0, 0 100%, 0 100%)",       // diagonal
+  "inset(50% 0 50% 0)",                      // apertura horizontal
+  "circle(0% at 20% 80%)",                   // iris desde la esquina
 ];
+const shown = (m: string) => m.startsWith("circle") ? "circle(150% at 50% 50%)" : m.startsWith("polygon") ? "polygon(0 0, 150% 0, 150% 100%, 0 100%)" : "inset(0 0 0 0)";
 
 export function SceneCine() {
   const ref = useRef<HTMLElement>(null);
-  const src = site.images.cine, last = site.images.final;
+  const seq = site.images.sequence;
 
   useEffect(() => {
+    if (!seq.length) return;
     const el = ref.current!, mm = gsap.matchMedia(el);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const mobile = window.innerWidth < 768;
-      const img = el.querySelector<HTMLElement>("[data-cam]")!;
-      const place = (b: (typeof beats)[number]) => ({ xPercent: (0.5 - b.fx) * 100 * b.s, yPercent: (0.5 - b.fy) * 100 * b.s, scale: b.s });
-      gsap.set(img, { transformOrigin: "50% 50%", ...place(beats[0]) });
-      gsap.set("[data-cap]", { opacity: 0, y: 30 });
-      gsap.set("[data-cap='0']", { opacity: 1, y: 0 });
-      gsap.set("[data-final]", { clipPath: "circle(0% at 50% 50%)", scale: 1.15 });
-      const tl = gsap.timeline({ defaults: { ease: "inout" }, scrollTrigger: { trigger: el, start: "top top", end: mobile ? "+=260%" : "+=340%", pin: true, scrub: 0.9, anticipatePin: 1 } });
-      beats.forEach((b, i) => {
+      const layers = gsap.utils.toArray<HTMLElement>("[data-layer]");
+      const caps = gsap.utils.toArray<HTMLElement>("[data-cap]");
+      layers.forEach((l, i) => { gsap.set(l, i === 0 ? { clipPath: "inset(0 0 0 0)" } : { clipPath: masks[(i - 1) % masks.length] }); gsap.set(l.querySelector("[data-ph]"), { scale: i === 0 ? 1.18 : 1.3 }); });
+      gsap.set(caps, { opacity: 0, y: 30 }); gsap.set(caps[0], { opacity: 1, y: 0 });
+      const step = 1;
+      const tl = gsap.timeline({ defaults: { ease: "inout" }, scrollTrigger: { trigger: el, start: "top top", end: `+=${seq.length * (mobile ? 55 : 70)}%`, pin: true, scrub: 0.9, anticipatePin: 1 } });
+      tl.to(layers[0].querySelector("[data-ph]"), { scale: 1.02, duration: step, ease: "none" }, 0);   // empuje continuo de cámara
+      layers.forEach((l, i) => {
         if (i === 0) return;
-        const t = (i - 1) * 1;
-        tl.to(img, { ...place(b), duration: 1 }, t)
-          .to(`[data-cap='${i - 1}']`, { opacity: 0, y: -30, duration: 0.35 }, t)
-          .fromTo(`[data-cap='${i}']`, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, t + 0.5);
-        // máscara de profundidad: el vignette se cierra en los acercamientos
-        tl.to("[data-vig]", { opacity: b.s > 1.5 ? 0.85 : 0.35, duration: 1 }, t);
+        const t = (i - 1) * step + 0.35;
+        tl.to(l, { clipPath: shown(masks[(i - 1) % masks.length]), duration: 0.9 }, t)
+          .to(l.querySelector("[data-ph]"), { scale: 1.02, duration: step + 0.9, ease: "none" }, t)   // profundidad: la foto nueva se asienta
+          .to(layers[i - 1].querySelector("[data-ph]"), { scale: "+=0.08", duration: 0.9, ease: "none" }, t)
+          .to(caps[i - 1], { opacity: 0, y: -30, duration: 0.3 }, t)
+          .fromTo(caps[i], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, t + 0.55);
       });
-      if (last) {
-        const t = beats.length - 1;
-        // transición cinematográfica entre dos fotografías auténticas: máscara circular
-        tl.to("[data-final]", { clipPath: "circle(75% at 50% 50%)", scale: 1, duration: 1.2 }, t)
-          .to("[data-cap]", { opacity: 0, duration: 0.3 }, t)
-          .fromTo("[data-cap-final]", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, t + 0.8)
-          .to({}, { duration: 0.4 });
-      }
-      gsap.fromTo("[data-frame]", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.4, ease: "fluid", scrollTrigger: { trigger: el, start: "top 75%", end: "bottom top" } });
+      tl.to({}, { duration: 0.5 });
+      gsap.fromTo("[data-frame]", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "fluid", scrollTrigger: { trigger: el, start: "top 75%", end: "bottom top" } });
     });
     return () => mm.revert();
-  }, [last]);
+  }, [seq]);
 
-  if (!src) return null;
+  if (!seq.length) return null;
   return (
-    <section id="historia" ref={ref} data-theme="dark" className="cine relative h-[100svh] overflow-hidden">
-      <div className="absolute inset-0 grid place-items-center">
-        <div data-frame className="relative aspect-square h-[min(100svh,100vw)] w-[min(100svh,100vw)] overflow-hidden md:h-[92svh] md:w-[92svh] md:rounded-[28px]">
-          <div data-cam className="absolute inset-0 will-change-transform">
-            <Image src={src} alt="Caja de madera natural con brownies artesanales" fill sizes="(max-width:768px) 100vw, 92vh" className="object-cover" />
-          </div>
-          {last && (
-            <div data-final className="absolute inset-0 will-change-transform">
-              <Image src={last} alt="Caja con brownies artesanales" fill sizes="(max-width:768px) 100vw, 92vh" className="object-cover" />
+    <section id="historia" ref={ref} data-theme="dark" className="cine relative h-[100svh] overflow-hidden bg-black">
+      <div className="absolute inset-0">
+        {seq.map((s, i) => (
+          <div key={s.src} data-layer className="absolute inset-0" style={{ zIndex: i }}>
+            <div data-ph className="absolute inset-0 will-change-transform">
+              <Image src={s.src} alt={`${s.text} Fotografía real de la caja de brownies`} fill sizes="100vw" priority={i === 0} className="object-cover" style={{ objectPosition: s.pos }} />
             </div>
-          )}
-          <div data-vig aria-hidden className="pointer-events-none absolute inset-0 opacity-35" style={{ background: "radial-gradient(70% 70% at 50% 50%, transparent 40%, rgba(10,10,10,.9) 100%)" }} />
-          <div aria-hidden className="frame pointer-events-none absolute inset-0" />
-        </div>
+          </div>
+        ))}
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black via-black/70 to-transparent px-5 pb-28 pt-24 md:inset-y-0 md:left-0 md:right-auto md:flex md:w-[34vw] md:items-center md:bg-gradient-to-r md:px-12 md:pb-0 md:pt-0">
-        <div className="relative h-28 w-full md:h-44">
-          {beats.map((b, i) => (
-            <div key={i} data-cap={i} className="cine-cap absolute inset-0">
-              <p className="eyebrow mb-3">{b.kicker}</p>
-              <p className="display text-[clamp(1.9rem,4.4vw,3.6rem)] leading-[1.02]">{b.text}</p>
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-20" style={{ background: "linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.35) 38%, transparent 62%), radial-gradient(90% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%)" }} />
+      <div data-frame aria-hidden className="frame pointer-events-none absolute inset-3 z-20 md:inset-6" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-5 pb-28 md:px-14 md:pb-16">
+        <div className="relative h-32 w-full max-w-3xl md:h-40">
+          {seq.map((s, i) => (
+            <div key={i} data-cap className="cine-cap absolute inset-0">
+              <p className="eyebrow mb-3">{s.kicker}</p>
+              <p className="display text-[clamp(2rem,5vw,4.2rem)] leading-[1.02]">{s.text}</p>
             </div>
           ))}
-          {last && <div data-cap-final className="cine-cap absolute inset-0 opacity-0"><p className="eyebrow mb-3">VII · Listo para regalar</p><p className="display text-[clamp(1.9rem,4.4vw,3.6rem)] leading-[1.02]">Hecho a mano, en Tepic.</p></div>}
         </div>
       </div>
     </section>

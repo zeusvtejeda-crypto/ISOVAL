@@ -10,6 +10,7 @@ export type Product = {
   description: string;
   price: number | null;
   image: string | null;
+  imagePos?: string; // encuadre de la foto en la tarjeta (object-position)
   kind: "cart" | "quote";
   emblem?: "gift" | "pen" | "building"; // diseño dorado cuando aún no hay foto real
   customizable?: boolean;
@@ -33,20 +34,29 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   currency: "MXN",
   showSlotHints: true, // muestra la ruta sugerida en los espacios vacíos de foto; pon false al tener todas las fotos
-  // Solo fotografías reales del producto (ver /public/fotos). No se generan ni se sustituyen productos.
+  // Solo fotografías reales del producto (/public/fotos). Nunca se sustituyen ni se generan productos.
   images: {
-    hero: "/fotos/caja-madera-abierta.webp" as string | null,
-    cine: "/fotos/caja-madera-abierta.webp" as string | null,
-    final: "/fotos/caja-kraft.webp" as string | null, // segunda foto real; pon null para ocultar el cierre
+    hero: "/fotos/caja-6.webp" as string | null,
+    // Secuencia cinematográfica del scroll: una foto real por escena (pos = encuadre al recortar con object-fit).
+    sequence: [
+      { src: "/fotos/caja-7.webp", pos: "50% 55%", kicker: "I · La caja", text: "Madera clara con tapa abatible." },
+      { src: "/fotos/caja-3.webp", pos: "55% 55%", kicker: "II · El gesto", text: "Se abre para mostrar su contenido." },
+      { src: "/fotos/caja-9.webp", pos: "50% 60%", kicker: "III · El brownie", text: "Cuadrado, con cobertura brillante de chocolate." },
+      { src: "/fotos/caja-5.webp", pos: "50% 75%", kicker: "IV · Acabado", text: "Pequeños trocitos sobre el chocolate." },
+      { src: "/fotos/caja-2.webp", pos: "50% 62%", kicker: "V · Acabado", text: "Decoración de líneas blancas." },
+      { src: "/fotos/caja-8.webp", pos: "50% 55%", kicker: "VI · El detalle", text: "Papel natural. Apariencia artesanal." },
+      { src: "/fotos/caja-4.webp", pos: "50% 62%", kicker: "VII · Listo para regalar", text: "Hecho a mano, en Tepic." },
+    ],
   },
   products: [
     {
       id: "caja-6",
+      emblem: "gift",
       name: "Caja de 6 brownies",
       kicker: "Para compartir",
       description: "Seis brownies artesanales en caja de presentación.",
       price: null,
-      image: "/fotos/producto-caja-6.webp",
+      image: null,
       kind: "cart",
       big: "6",
     },
@@ -63,11 +73,12 @@ export const site = {
     },
     {
       id: "caja-madera",
-      name: "Presentación premium en caja de madera",
+      name: "Caja de madera · 18 brownies",
       kicker: "El regalo definitivo",
-      description: "Nuestra presentación de lujo: caja de madera con moño.",
+      description: "Presentación premium en caja de madera natural con tapa abatible. 18 brownies, con dos acabados: líneas blancas y trocitos.",
       price: null,
-      image: "/fotos/producto-madera.webp",
+      image: "/fotos/caja-1.webp",
+      imagePos: "50% 72%",
       kind: "cart",
       big: "★",
     },
