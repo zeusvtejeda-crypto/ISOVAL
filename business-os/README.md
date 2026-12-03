@@ -16,7 +16,7 @@ Sistema administrativo demo (agenda, ventas, clientes, gastos y reportes) para m
 - Temas oscuro, claro y automático, con `prefers-reduced-motion` respetado.
 - PWA: `manifest.webmanifest`, `sw.js` (red primero; caché solo como respaldo) e iconos.
 - **Cuenta en la nube** (Ajustes): registro e inicio de sesión con correo y contraseña (scrypt), cookie de sesión httpOnly firmada, datos por usuario y rubro con control de versión (`rev`) para no pisar cambios de otro dispositivo, eliminar cuenta.
-- **VILLEDA AI**: chat con Gemini (`gemini-2.5-flash`, respuesta en streaming). El navegador manda un resumen de los datos (totales, conceptos, gastos, agenda, clientes frecuentes y alertas), nunca la clave. Límite diario: 10 consultas sin cuenta, 100 con cuenta.
+- **VILLEDA AI**: chat con Google Gemini (`gemini-flash-latest`, configurable con `GEMINI_MODEL`; respuesta en streaming). El navegador manda un resumen de los datos (totales, conceptos, gastos, agenda, clientes frecuentes y alertas), nunca la clave. Límite diario: 10 consultas sin cuenta, 100 con cuenta.
 
 ## Backend (Vercel Functions, carpeta `api/`)
 | Endpoint | Qué hace |
@@ -27,7 +27,7 @@ Sistema administrativo demo (agenda, ventas, clientes, gastos y reportes) para m
 
 Tablas (se crean solas): `vos_users`, `vos_data`, `vos_limits`.
 
-Variables de entorno en Vercel: `DATABASE_URL` (la pone la integración de Neon), `SESSION_SECRET` (aleatoria) y `GEMINI_API_KEY` (la agregas tú).
+Variables de entorno en Vercel: `DATABASE_URL` (la pone la integración de Neon), `SESSION_SECRET` (aleatoria), `GEMINI_API_KEY` y opcional `GEMINI_API_KEY2` de respaldo y `GEMINI_MODEL`.
 
 ## No incluye
 Varios usuarios por negocio con roles, recuperación de contraseña por correo, 2FA, cuentas por cobrar o pagar, inventario ni contabilidad.
