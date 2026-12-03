@@ -4,7 +4,7 @@ import { sql, ensureSchema, send, jsonOnly, ip, hashPass, checkPass, setSession,
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
 export default async function handler(req, res) {
-  const services = { db: !!sql && !!process.env.SESSION_SECRET, ai: !!process.env.ANTHROPIC_API_KEY };
+  const services = { db: !!sql && !!process.env.SESSION_SECRET, ai: !!(process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY2) };
   try {
     if (req.method === 'GET') {
       const uid = session(req);
