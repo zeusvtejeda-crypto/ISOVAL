@@ -38,6 +38,7 @@ Cada carpeta tiene (o debe tener) su `README.md`: léelo antes de tocarla.
 - `node --check archivo.js` en JS modificado.
 - `cd whatsapp-assistant && npm install && npm run chat` si tocaste el bot.
 - Abrir el HTML con Playwright/navegador y revisar consola sin errores.
+- Business OS: `node scripts/qa-respaldo.cjs business-os` y `node scripts/qa-sin-scroll-lateral.cjs business-os`.
 
 ## Agentes y comandos (OpenCode)
 - Agentes: `.opencode/agents/` → arquitecto, disenador, desarrollador, seguridad, qa, marketing.

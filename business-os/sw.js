@@ -1,5 +1,5 @@
 /* VILLEDA Business OS · service worker: red primero para la app, caché como respaldo sin conexión */
-const C = 'vos-v2.0.0';
+const C = 'vos-v2.0.1';
 const CORE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
