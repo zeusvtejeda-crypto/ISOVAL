@@ -122,6 +122,19 @@ h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1}
   .hero-gallery .solo-movil{display:block}
 }
 
+
+/* ── Anillo 3D de trabajos (se activa con JS; sin JS o con movimiento reducido queda la galería normal) ── */
+.hero-gallery.ring3d{display:block;position:relative;max-width:none;height:clamp(330px,42vw,520px);padding:0;overflow:hidden;perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.hero-gallery.ring3d:active{cursor:grabbing}
+.hero-gallery.ring3d::before,.hero-gallery.ring3d::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:3;pointer-events:none}
+.hero-gallery.ring3d::before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}
+.hero-gallery.ring3d::after{right:0;background:linear-gradient(-90deg,var(--ink),transparent)}
+.ring3d .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring3d figure{position:absolute;width:var(--cw);aspect-ratio:4/5;height:auto;left:calc(var(--cw)/-2);top:calc(var(--cw)*-.625);margin:0;border-radius:14px;border:1px solid rgba(242,237,227,.22);box-shadow:0 24px 50px -18px rgba(0,0,0,.8);backface-visibility:visible;display:block!important;flex:none}
+.ring3d figure.main::after{display:none}
+.ring3d img{pointer-events:none}
+.ring3d .ring-hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#C49A3C;z-index:4;pointer-events:none}
+
 /* ── Progreso ── */
 .progress{max-width:1100px;margin:0 auto;padding:16px 20px 0;display:flex;align-items:center;gap:10px}
 .segs{display:flex;gap:6px;flex:1}
@@ -1700,6 +1713,42 @@ route();
 }
 })();
 
+</script>
+<script>
+/* Anillo 3D de fotos que gira solo, con el scroll y al arrastrar. */
+(function(){
+  var g=document.querySelector('.hero-gallery'); if(!g) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!('transformStyle' in document.body.style)) return;
+  var figs=[].slice.call(g.querySelectorAll('figure')); if(figs.length<3) return;
+  var k=0; while(figs.length<8){var c=figs[k++].cloneNode(true);c.setAttribute('aria-hidden','true');c.classList.remove('main');var ci=c.querySelector('img');if(ci){ci.alt='';ci.removeAttribute('fetchpriority');}figs.push(c);}
+  var n=figs.length;
+  var ring=document.createElement('div'); ring.className='ring';
+  figs.forEach(function(f){ring.appendChild(f); var im=f.querySelector('img'); if(im){im.loading='eager';}});
+  g.appendChild(ring); g.classList.add('ring3d');
+  var hint=document.createElement('span'); hint.className='ring-hint'; hint.setAttribute('aria-hidden','true'); hint.textContent='Desliza para girar'; g.appendChild(hint);
+  var step=360/n, R=0, cw=0;
+  function layout(){
+    var w=g.clientWidth; cw=Math.max(150,Math.min(300,w*(w<720?.4:.24)));
+    g.style.setProperty('--cw',cw+'px');
+    R=(cw/2)/Math.tan(Math.PI/n)*1.12;
+    figs.forEach(function(f,i){f.style.transform='rotateY('+(i*step)+'deg) translateZ('+R+'px)';});
+  }
+  layout(); addEventListener('resize',layout);
+  var rot=0, vel=0, drag=null, auto=10, lastScroll=scrollY, vis=true, raf=0, last=performance.now();
+  g.addEventListener('pointerdown',function(e){drag={x:e.clientX,r:rot,t:performance.now()};g.setPointerCapture(e.pointerId);});
+  g.addEventListener('pointermove',function(e){if(!drag)return;var nr=drag.r+(e.clientX-drag.x)*.35;vel=(nr-rot);rot=nr;});
+  function up(){drag=null;} g.addEventListener('pointerup',up); g.addEventListener('pointercancel',up);
+  addEventListener('scroll',function(){var d=scrollY-lastScroll;lastScroll=scrollY;vel+=d*.06;},{passive:true});
+  function frame(now){raf=0;var dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!drag){rot+=vel;vel*=.93;rot+=auto*dt;}
+    ring.style.transform='translateZ('+(-R*1.9)+'px) rotateX(-7deg) rotateY('+(-rot)+'deg)';
+    for(var i=0;i<n;i++){var a=(i*step-rot)*Math.PI/180;var c=Math.cos(a);figs[i].style.filter='brightness('+(.22+.78*Math.pow((c+1)/2,1.6)).toFixed(3)+')';}
+    if(vis&&!document.hidden) raf=requestAnimationFrame(frame);}
+  function go(){if(!raf&&vis&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame);}}
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){vis=es[0].isIntersecting;go();}).observe(g);
+  document.addEventListener('visibilitychange',go); go();
+})();
 </script>
 </body>
 </html>

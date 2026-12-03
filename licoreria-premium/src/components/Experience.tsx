@@ -6,6 +6,7 @@ import { visibleProducts } from "@/config/products";
 import { useDeviceTier } from "@/lib/useDeviceTier";
 import { Catalog } from "./Catalog";
 import { Promos } from "./Promos";
+import { Aging } from "./Aging";
 import { Contact, Footer, Header, Responsible, WhatsAppFloat } from "./Chrome";
 import { Cursor, Intro, Marquee, ScrollProgress } from "./motion";
 import { siteConfig } from "@/config/site";
@@ -85,6 +86,7 @@ export function Experience() {
         <Marquee items={["1800", "Don Julio", "Herradura", "Maestro Dobel", "Gran Centenario"]} />
         <Promos products={products} />
         <Catalog products={products} onDetails={setDetail} />
+        <Aging products={products} onDetails={setDetail} />
         <Contact />
         <Responsible />
       </main>

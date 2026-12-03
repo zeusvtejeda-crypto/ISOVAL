@@ -186,6 +186,12 @@ body.hov #cur .dot{background:var(--ink)}
 @keyframes lineGrow{to{transform:scaleY(1)}}
 /* arco: slideshow Ken Burns */
 .arch .sl{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.arch .breath{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1.2s ease}
+.arch .breath.on{opacity:1}
+.arch .sl{z-index:1}
+.breath-txt{position:absolute;left:0;right:0;top:46%;text-align:center;font:italic 500 26px 'Cormorant Garamond',serif;color:#FBF6F2;letter-spacing:.04em;z-index:2;opacity:0;transition:opacity 1.6s ease;text-shadow:0 2px 18px rgba(10,38,56,.45);pointer-events:none}
+.breath-txt.on{opacity:.9}
+
 .arch .sl:nth-child(1){animation:kb1 18s ease-in-out infinite 0s}
 .arch .sl:nth-child(2){animation:kb2 18s ease-in-out infinite -6s}
 .arch .sl:nth-child(3){animation:kb3 18s ease-in-out infinite -12s}
@@ -362,6 +368,7 @@ input:invalid:not(:placeholder-shown)+.err-msg{display:block}
     </div>
     <div class="hero-art fade-up" style="animation-delay:.5s">
       <div class="arch">
+        <canvas class="breath" aria-hidden="true"></canvas><span class="breath-txt" aria-hidden="true">Inhala</span>
         <div class="sl draw"><svg viewBox="0 0 400 500" aria-hidden="true"><defs><radialGradient id="g" cx="50%" cy="35%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="500" fill="url(#g)"/><g fill="none" stroke="#F3E6CF" stroke-width="2.2" stroke-linecap="round"><path d="M228 120c-46 0-80 38-80 92 0 30 8 50 8 66 0 12-10 20-10 28 0 6 8 8 12 10-2 6-4 12 0 16 4 3 8 2 8 6 0 6-6 10-2 18 4 6 16 6 28 4 18-3 26 10 28 30"/><path d="M196 196c8-6 18-6 26 0"/><path d="M236 128c40 8 64 46 64 92 0 70-40 110-40 170"/><path d="M80 440c30-40 60-60 100-60M90 460c40-30 80-40 130-36"/></g></svg><span class="sl-cap">Medicina estética</span></div>
         <div class="sl draw"><svg viewBox="0 0 400 500" aria-hidden="true"><rect width="400" height="500" fill="url(#g)"/><g fill="none" stroke="#E7C77A" stroke-width="2.2" stroke-linecap="round"><path d="M90 250c40-36 80-44 110-20 30-24 70-16 110 20-40 40-70 58-110 58S130 290 90 250z"/><path d="M90 250c50 8 170 8 220 0"/><path d="M200 230v-6"/><circle cx="300" cy="140" r="4"/><circle cx="110" cy="150" r="3"/><path d="M140 380c40 20 80 20 120 0"/></g></svg><span class="sl-cap">Labios · ácido hialurónico</span></div>
         <div class="sl draw"><svg viewBox="0 0 400 500" aria-hidden="true"><rect width="400" height="500" fill="url(#g)"/><g fill="none" stroke="#F3E6CF" stroke-width="2.2" stroke-linecap="round"><path d="M200 110c38 52 62 88 62 124a62 62 0 0 1-124 0c0-36 24-72 62-124z"/><path d="M170 240a34 34 0 0 0 30 30"/><path d="M110 360c30 30 150 30 180 0M90 400c40 40 180 40 220 0"/><circle cx="300" cy="150" r="3"/><circle cx="96" cy="200" r="2.5"/></g></svg><span class="sl-cap">Faciales · piel radiante</span></div>
@@ -697,6 +704,62 @@ document.querySelectorAll('.grid,.ba,.steps,.rv,.contact').forEach(function(g){g
 document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
 setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},1500);
 })();
+</script>
+<script type="module">
+/* Forma que respira (inspirada en estudios de yoga): blob iridiscente con ruido 3D, ciclo 4 s inhala / 4 s exhala. */
+const cv=document.querySelector('.arch .breath'), txt=document.querySelector('.breath-txt');
+if(cv){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let THREE; try{ THREE=await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js'); }catch(e){}
+  let r=null; if(THREE){ try{ r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'low-power'}); }catch(e){} }
+  if(!r){ cv.remove(); txt&&txt.remove(); }
+  else{
+    r.setPixelRatio(Math.min(devicePixelRatio,1.75));
+    const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.1,50); cam.position.set(0,0,6);
+    const NOISE=`vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=m289(i);vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);vec4 norm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
+    const mat=new THREE.ShaderMaterial({
+      transparent:true,
+      uniforms:{uT:{value:0},uB:{value:0}},
+      vertexShader:NOISE+`uniform float uT;uniform float uB;varying vec3 vN;varying vec3 vV;varying float vNz;
+        float disp(vec3 q){return (snoise(q*1.25+vec3(uT*.18,uT*.12,0.))+snoise(q*1.9-uT*.2)*.15)*(.17+uB*.07);}
+        vec3 P(vec3 q){q=normalize(q);return q*(1.+disp(q));}
+        void main(){vec3 q=normalize(position);vec3 p=P(q);
+        vec3 t1=normalize(cross(q,abs(q.y)<.99?vec3(0.,1.,0.):vec3(1.,0.,0.)));vec3 t2=cross(q,t1);
+        vec3 n=normalize(cross(P(q+t1*.01)-p,P(q+t2*.01)-p));if(dot(n,q)<0.)n=-n;
+        vNz=snoise(q*1.25+vec3(uT*.18,uT*.12,0.));vN=normalize(normalMatrix*n);
+        vec4 mv=modelViewMatrix*vec4(p,1.);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`,
+      fragmentShader:`uniform float uT;varying vec3 vN;varying vec3 vV;varying float vNz;
+        void main(){vec3 n=normalize(vN),v=normalize(vV);float f=pow(1.-max(dot(n,v),0.),2.);
+        vec3 L=normalize(vec3(-.45,.75,.55));float dif=max(dot(n,L),0.);float sp=pow(max(dot(reflect(-L,n),v),0.),36.);
+        vec3 rose=vec3(.93,.70,.72),lilac=vec3(.72,.66,.93),teal=vec3(.24,.60,.68),gold=vec3(.91,.71,.40);
+        vec3 c=mix(rose,lilac,smoothstep(-.6,.6,vNz));c=mix(c,teal,f*.8);c=mix(c,gold,smoothstep(.4,.95,vNz)*.45);
+        vec3 ir=.5+.5*cos(6.2831*(f*.8+vNz*.3+uT*.02+vec3(0.,.33,.67)));
+        c=c*(.42+.68*dif)+ir*.14*f+sp*.55+pow(f,4.)*.25;
+        gl_FragColor=vec4(c,.96);}`
+    });
+    const blob=new THREE.Mesh(new THREE.IcosahedronGeometry(1,40),mat); blob.position.y=-.15; scene.add(blob);
+    let baseS=1;const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+      baseS=Math.min(.95,w/h*1.05);};
+    new ResizeObserver(size).observe(cv); size();
+    let px=0,py=0,tx=0,ty=0;
+    cv.parentElement.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();tx=((e.clientX-b.left)/b.width-.5);ty=((e.clientY-b.top)/b.height-.5);});
+    cv.parentElement.addEventListener('pointerleave',()=>{tx=ty=0;});
+    let vis=false,raf=0,last=performance.now(),t=0,phase='';
+    const frame=now=>{raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+      const cyc=(t%8)/8, b=Math.sin(cyc*Math.PI*2-Math.PI/2)*.5+.5;   /* 0→1 inhala (4 s), 1→0 exhala */
+      mat.uniforms.uT.value=t;mat.uniforms.uB.value=b;
+      blob.scale.setScalar(baseS*(.9+b*.14));
+      px+=(tx-px)*.05;py+=(ty-py)*.05;blob.rotation.y=t*.12+px*.8;blob.rotation.x=py*.6;
+      const ph=cyc<.5?'Inhala':'Exhala'; if(txt&&ph!==phase){phase=ph;txt.textContent=ph;}
+      r.render(scene,cam); if(vis&&!RM&&!document.hidden) raf=requestAnimationFrame(frame);};
+    const go=()=>{if(!raf&&vis&&!RM){last=performance.now();raf=requestAnimationFrame(frame);}};
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;go();},{threshold:.05}).observe(cv);
+    document.addEventListener('visibilitychange',go);
+    mat.uniforms.uB.value=.5; blob.scale.setScalar(baseS); r.render(scene,cam);
+    requestAnimationFrame(()=>{cv.classList.add('on');txt&&txt.classList.add('on');});
+  }
+}
 </script>
 </body>
 </html>

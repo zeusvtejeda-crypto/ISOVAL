@@ -75,6 +75,19 @@ header{position:sticky;top:0;z-index:50;background:rgba(244,242,237,.92);backdro
 .hero-stats .l{font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:var(--muted)}
 .hero-art{display:flex;justify-content:center;align-items:center}
 .hero-art svg{filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));width:100%;max-width:360px}
+.hero-art{position:relative}
+.box3d{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;touch-action:pan-y;background:radial-gradient(closest-side at 50% 46%,rgba(244,242,237,.16),rgba(244,242,237,.04) 60%,transparent 75%)}
+.box3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.box3d canvas:active{cursor:grabbing}
+.box3d-ui{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.box3d-name{font-family:'Anton',sans-serif;font-size:30px;letter-spacing:1px;text-transform:uppercase;color:var(--paper);line-height:1}
+.mini-sw{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:center}
+.mini-sw button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.85);cursor:pointer;transition:transform .15s;padding:0}
+.mini-sw button:hover{transform:scale(1.15)}
+.mini-sw button[aria-pressed="true"]{outline:2px solid var(--orange);outline-offset:2px}
+.box3d-hint{font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:var(--muted)}
+.hero-art.is-3d > svg{display:none}
+
 
 /* section base */
 section{padding:96px 0}
@@ -200,6 +213,7 @@ footer{background:#0E0E0E;color:#b7b5af;padding:50px 0 30px}
 @media(max-width:900px){.bf-grid{grid-template-columns:1fr 1fr}.bf-perks{grid-template-columns:1fr}}
 @media(max-width:560px){.bf-grid{gap:10px}.bf{padding:16px 12px}.bf .name{font-size:22px}.bf .price{font-size:32px}.bf .price small{display:none}.bf .btn{font-size:13px;padding:10px 8px;letter-spacing:1px}.promo-bar{font-size:13px}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
 </head>
 <body>
 
@@ -257,6 +271,14 @@ footer{background:#0E0E0E;color:#b7b5af;padding:50px 0 30px}
       </div>
     </div>
     <div class="hero-art">
+      <div class="box3d" hidden>
+        <canvas aria-label="Base box en 3D. Arrastra para girarla." role="img"></canvas>
+        <div class="box3d-ui">
+          <span class="box3d-name" aria-live="polite">Morado</span>
+          <div class="mini-sw" role="group" aria-label="Cambiar tono de la base"></div>
+          <span class="box3d-hint">Arrastra para girar · toca un tono</span>
+        </div>
+      </div>
       <!-- big product icon -->
       <svg viewBox="-130 -30 260 320" xmlns="http://www.w3.org/2000/svg">
         <g fill="#F2591F">
@@ -509,7 +531,7 @@ footer{background:#0E0E0E;color:#b7b5af;padding:50px 0 30px}
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 // tone selector
-var tones = [
+window.BASE_TONES = [
   {name:'Azul',        c:'#2E4A72', d:'#223857'},
   {name:'Chocolate',   c:'#4A3020', d:'#352217'},
   {name:'Cocoa',       c:'#7A6056', d:'#5e4941'},
@@ -523,6 +545,7 @@ var tones = [
 var sw = document.getElementById('swatches');
 var root = document.documentElement;
 var toneName = document.getElementById('toneName');
+var tones = window.BASE_TONES;
 tones.forEach(function(t,i){
   var b = document.createElement('button');
   b.className='sw';
@@ -534,6 +557,7 @@ tones.forEach(function(t,i){
     root.style.setProperty('--tone',t.c);
     root.style.setProperty('--tone-dark',t.d);
     toneName.textContent=t.name;
+    if(window.__setTone && !b.__from3d) window.__setTone(i,true);
     Array.prototype.forEach.call(sw.children,function(x){x.setAttribute('aria-pressed','false')});
     b.setAttribute('aria-pressed','true');
   };
@@ -544,6 +568,91 @@ tones.forEach(function(t,i){
 Array.prototype.forEach.call(document.querySelectorAll('#navlinks a'),function(a){
   a.addEventListener('click',function(){document.getElementById('navlinks').classList.remove('open')});
 });
+</script>
+<script type="module">
+/* Base box en 3D que cambia de tono (estilo "lata que cambia de color"). Si no hay WebGL, queda el dibujo SVG. */
+const art=document.querySelector('.hero-art'), wrap=art&&art.querySelector('.box3d');
+const tones=window.BASE_TONES||[];
+if(wrap&&tones.length){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let THREE,RB,RE;
+  try{
+    THREE=await import('three');
+    ({RoundedBoxGeometry:RB}=await import('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/geometries/RoundedBoxGeometry.js'));
+  }catch(e){}
+  const cv=wrap.querySelector('canvas'); let r=null;
+  if(THREE&&RB){ try{ r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); }catch(e){} }
+  if(r){
+    wrap.hidden=false; art.classList.add('is-3d');
+    r.setPixelRatio(Math.min(devicePixelRatio,1.75)); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.05;
+    const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(30,1,.1,50); cam.position.set(4.2,2.6,4.6); cam.lookAt(0,.45,0);
+    // luces de estudio
+    scene.add(new THREE.HemisphereLight(0xffffff,0x332211,1.1));
+    const key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(3,5,3); scene.add(key);
+    const rim=new THREE.DirectionalLight(0xffb48a,1.4); rim.position.set(-4,2,-3); scene.add(rim);
+    // textura de tela (trama) generada en canvas
+    const tc=document.createElement('canvas'); tc.width=tc.height=256; const g=tc.getContext('2d');
+    g.fillStyle='#d8d8d8'; g.fillRect(0,0,256,256);
+    for(let y=0;y<256;y+=2){ for(let x=0;x<256;x+=2){ const v=200+Math.random()*55|0; g.fillStyle=`rgb(${v},${v},${v})`; g.fillRect(x,y,2,1); } }
+    for(let i=0;i<256;i+=4){ g.fillStyle='rgba(0,0,0,.05)'; g.fillRect(i,0,1,256); g.fillRect(0,i,256,1); }
+    const fab=new THREE.CanvasTexture(tc); fab.wrapS=fab.wrapT=THREE.RepeatWrapping; fab.repeat.set(6,2); fab.colorSpace=THREE.SRGBColorSpace;
+    const fabBump=new THREE.CanvasTexture(tc); fabBump.wrapS=fabBump.wrapT=THREE.RepeatWrapping; fabBump.repeat.set(6,2);
+    const fabric=new THREE.MeshStandardMaterial({color:tones[5].c,map:fab,bumpMap:fabBump,bumpScale:.6,roughness:.92,metalness:0});
+    const bed=new THREE.Group(); scene.add(bed);
+    const base=new THREE.Mesh(new RB(2.1,.62,1.5,4,.06),fabric); base.position.y=.31+.16; bed.add(base);
+    const pipe=new THREE.Mesh(new RB(2.12,.016,1.52,2,.006),new THREE.MeshStandardMaterial({color:0xd84812,roughness:.6})); pipe.position.y=.78; bed.add(pipe);
+    // colchón con acolchado
+    const mc=document.createElement('canvas'); mc.width=512; mc.height=256; const m=mc.getContext('2d');
+    m.fillStyle='#fbfaf7'; m.fillRect(0,0,512,256); m.strokeStyle='rgba(0,0,0,.07)'; m.lineWidth=3;
+    for(let x=-256;x<512;x+=48){ m.beginPath(); m.moveTo(x,0); m.lineTo(x+256,256); m.stroke(); m.beginPath(); m.moveTo(x+256,0); m.lineTo(x,256); m.stroke(); }
+    const mt=new THREE.CanvasTexture(mc); mt.colorSpace=THREE.SRGBColorSpace;
+    const matt=new THREE.Mesh(new RB(2.06,.34,1.46,5,.12),new THREE.MeshStandardMaterial({color:0xffffff,map:mt,roughness:.85})); matt.position.y=.79+.17; bed.add(matt);
+    // patas cromadas
+    const chrome=new THREE.MeshStandardMaterial({color:0xdfe3e8,metalness:1,roughness:.18});
+    const legG=new THREE.CylinderGeometry(.045,.035,.16,20);
+    [[-.95,-.65],[.95,-.65],[-.95,.65],[.95,.65],[0,-.65],[0,.65]].forEach(([x,z])=>{const l=new THREE.Mesh(legG,chrome);l.position.set(x,.08,z);bed.add(l);});
+    // reflejos para el cromo
+    const env=new THREE.Scene(); env.background=new THREE.Color(0x222222);
+    const panel=(w,h,x,y,z,c)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));p.position.set(x,y,z);p.lookAt(0,0,0);env.add(p);};
+    panel(6,2,0,5,0,0xffffff); panel(4,3,6,1,0,0xffffff); panel(4,3,-6,1,0,0xffa070); panel(5,2,0,1,6,0xdddddd);
+    const pm=new THREE.PMREMGenerator(r); scene.environment=pm.fromScene(env,.04).texture;
+    // sombra de contacto
+    const sc=document.createElement('canvas'); sc.width=sc.height=128; const s2=sc.getContext('2d');
+    const gr=s2.createRadialGradient(64,64,6,64,64,64); gr.addColorStop(0,'rgba(0,0,0,.55)'); gr.addColorStop(1,'rgba(0,0,0,0)'); s2.fillStyle=gr; s2.fillRect(0,0,128,128);
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(3.4,2.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
+    sh.rotation.x=-Math.PI/2; sh.position.y=.001; scene.add(sh);
+    // UI de tonos
+    const nameEl=wrap.querySelector('.box3d-name'), mini=wrap.querySelector('.mini-sw');
+    const target=new THREE.Color(tones[5].c); let cur=5, auto=!RM, touched=false;
+    const btns=tones.map((t,i)=>{const b=document.createElement('button');b.type='button';b.style.background=t.c;b.setAttribute('aria-label','Tono '+t.name);b.setAttribute('aria-pressed',i===cur);
+      b.onclick=()=>{touched=true;auto=false;setTone(i);};mini.appendChild(b);return b;});
+    function setTone(i,fromSection){cur=i;target.set(tones[i].c);nameEl.textContent=tones[i].name;btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+      if(fromSection){touched=true;auto=false;} else { const big=document.querySelectorAll('#swatches .sw')[i]; if(big){big.__from3d=true;big.click();big.__from3d=false;} }
+      kick();}
+    window.__setTone=setTone;
+    // tamaño
+    const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+    new ResizeObserver(()=>{size();kick();}).observe(cv); size();
+    // arrastrar para girar
+    let rotY=-.5, vel=0, drag=null;
+    cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,r:rotY};touched=true;cv.setPointerCapture(e.pointerId);});
+    cv.addEventListener('pointermove',e=>{if(!drag)return;const nr=drag.r+(e.clientX-drag.x)*.012;vel=nr-rotY;rotY=nr;kick();});
+    const up=()=>{drag=null;}; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+    // bucle
+    let vis=false, raf=0, last=performance.now(), cycleT=0;
+    const frame=now=>{raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;
+      if(!drag){ rotY+=vel; vel*=.92; if(!RM&&!touched) rotY+=dt*.35; }
+      if(auto){ cycleT+=dt; if(cycleT>2.6){cycleT=0;setTone((cur+1)%tones.length);} }
+      bed.rotation.y=rotY; fabric.color.lerp(target,RM?1:.08);
+      r.render(scene,cam);
+      const moving=!RM&&(!touched||Math.abs(vel)>.0005||drag||fabric.color.getHex()!==target.getHex());
+      if(vis&&!document.hidden&&(moving||auto)) raf=requestAnimationFrame(frame);};
+    function kick(){ if(!raf&&vis){last=performance.now();raf=requestAnimationFrame(frame);} }
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick();},{threshold:.05}).observe(cv);
+    document.addEventListener('visibilitychange',kick);
+    vis=true; kick();
+  }
+}
 </script>
 </body>
 </html>

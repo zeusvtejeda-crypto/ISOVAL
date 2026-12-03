@@ -179,3 +179,10 @@ body {
   0%, 100% { transform: rotate(-12deg) scale(1); }
   50% { transform: rotate(-6deg) scale(1.07); }
 }
+
+/* Botella del proceso */
+.ag-wave { animation: ag-wave 3.2s linear infinite; }
+@keyframes ag-wave { from { transform: translateX(0); } to { transform: translateX(100px); } }
+.ag-spark { animation: ag-spark 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ag-spark { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .ag-wave, .ag-spark { animation: none; } }

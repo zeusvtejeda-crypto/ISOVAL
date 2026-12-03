@@ -532,6 +532,19 @@ nav.scrolled{
   background:var(--cream-alt);
   border-top:1px solid var(--border);border-bottom:1px solid var(--border);
 }
+/* ── Mapa 3D de puntos de Nayarit ── */
+.nay-map{position:relative;margin-top:64px;height:clamp(380px,56vw,620px);background:radial-gradient(120% 90% at 50% 30%,#3a2e1c 0%,var(--warm-dark) 62%);border:1px solid var(--border-mid);overflow:hidden;touch-action:pan-y;cursor:grab}
+.nay-map:active{cursor:grabbing}
+.nay-map canvas{position:absolute;inset:0;width:100%;height:100%}
+.nay-labels{position:absolute;inset:0;pointer-events:none}
+.nay-lbl{position:absolute;left:0;top:0;transform:translate(-50%,-140%);font:500 11px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,237,224,.78);white-space:nowrap;padding:5px 8px;background:rgba(35,28,16,.72);border:1px solid rgba(243,237,224,.14);opacity:0;transition:opacity .6s,color .3s,border-color .3s}
+.nay-lbl.on{opacity:1}
+.nay-lbl.hi{color:#fff;border-color:var(--red)}
+.nay-lbl.sede{color:#fff;background:var(--red);border-color:var(--red);font-weight:700}
+.nay-map-cap{position:absolute;left:24px;right:24px;bottom:18px;display:flex;justify-content:space-between;gap:12px;font:500 11px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,237,224,.55);pointer-events:none}
+.nay-map-cap span:first-child::before{content:'';display:inline-block;width:22px;height:1px;background:var(--red);vertical-align:middle;margin-right:10px}
+.nay-item.hi .nay-place{color:var(--red)}
+@media(max-width:700px){.nay-map{margin-top:44px;height:440px}.nay-lbl{font-size:9.5px;padding:4px 6px}.nay-lbl.minor{display:none}.nay-map-cap{left:16px;right:16px}.nay-map-hint{display:none}}
 .nayarit-grid{
   margin-top:72px;display:grid;grid-template-columns:1fr 1fr;
   border:1px solid var(--border-mid);
@@ -1002,6 +1015,7 @@ footer{
   .hero-accent-line{animation:none;transform:scaleY(1);}
 }
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
 </head>
 <body>
 
@@ -1290,6 +1304,11 @@ footer{
   <div class="eyebrow">Raíces en Nayarit</div>
   <h2 class="s-title reveal">Diseñamos para<br><em>este territorio.</em></h2>
   <p class="pilares-intro reveal">Conocemos el clima, los materiales, los reglamentos y el mercado de Nayarit mejor que nadie. Esa ventaja se traduce en proyectos más inteligentes, más durables y con mayor valor a largo plazo.</p>
+  <div class="nay-map reveal" hidden>
+    <canvas aria-label="Mapa 3D de Nayarit con rutas desde Tepic a la zona de influencia" role="img"></canvas>
+    <div class="nay-labels" aria-hidden="true"></div>
+    <div class="nay-map-cap"><span>Rutas desde Tepic</span><span class="nay-map-hint">Arrastra para girar</span></div>
+  </div>
   <div class="nayarit-grid reveal">
     <div class="nay-col">
       <div class="nay-col-label">Zona de influencia</div>
@@ -1677,6 +1696,118 @@ function toggleFaq(el){
   var isOpen=item.classList.contains('open');
   document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});
   if(!isOpen){item.classList.add('open');}
+}
+</script>
+<script type="module">
+/* Mapa de puntos de Nayarit con relieve y rutas desde Tepic (se "levanta" al entrar en pantalla). */
+const box=document.querySelector('.nay-map');
+if(box){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let THREE=null; try{ THREE=await import('three'); }catch(e){}
+  const cv=box.querySelector('canvas'); let r=null;
+  if(THREE){ try{ r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); }catch(e){} }
+  if(r){
+    box.hidden=false;
+    const DPR=Math.min(devicePixelRatio,1.75); r.setPixelRatio(DPR);
+    const scene=new THREE.Scene(), FOV=34, cam=new THREE.PerspectiveCamera(FOV,1,.1,100);
+    const world=new THREE.Group(); scene.add(world);
+    const LON0=-105.05, LAT0=21.42, K=3.1, CL=Math.cos(21.4*Math.PI/180);
+    const X=lon=>(lon-LON0)*CL*K, Z=lat=>-(lat-LAT0)*K;
+    // costa aproximada (longitud de la costa por latitud): al oeste es mar
+    const COAST=[[22.60,-105.80],[22.35,-105.66],[22.00,-105.50],[21.75,-105.38],[21.54,-105.29],[21.36,-105.23],[21.17,-105.24],[21.02,-105.28],[20.90,-105.42],[20.80,-105.53],[20.77,-105.42],[20.74,-105.33],[20.68,-105.27],[20.62,-105.24],[20.50,-105.31],[20.30,-105.42]];
+    const coastLon=lat=>{for(let i=0;i<COAST.length-1;i++){const[a,la]=COAST[i],[b,lb]=COAST[i+1];if(lat<=a&&lat>=b){const t=(a-lat)/(a-b);return la+(lb-la)*t;}}return lat>22.6?-105.8:-105.42;};
+    // ruido de valor para el relieve
+    const hash=(x,y)=>{const h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h);};
+    const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+      const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;};
+    const fbm=(x,y)=>{let s=0,a=.5,f=1;for(let i=0;i<4;i++){s+=a*vn(x*f,y*f);a*=.5;f*=2.1;}return s;};
+    const bump=(lat,lon,la,lo,h,w)=>h*Math.exp(-((lat-la)**2+((lon-lo)*CL)**2)/w);
+    const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+    const TEPIC=[21.504,-104.894];
+    const pos=[],col=[],sz=[],delay=[]; const STEP=.018;
+    const cLow=new THREE.Color('#9C866E'),cMid=new THREE.Color('#C2AE96'),cHi=new THREE.Color('#F3EDE0'),cPeak=new THREE.Color('#E8C27A'),cSea=new THREE.Color('#4d5560');
+    for(let lat=20.36;lat<=22.46;lat+=STEP){ const cl=coastLon(lat); let row=0;
+      for(let lon=-105.86;lon<=-104.26;lon+=STEP){ row++;
+        const land=lon>cl; const dTep=Math.hypot(lat-TEPIC[0],(lon-TEPIC[1])*CL);
+        if(land){
+          const e=ss(-105.25,-104.45,lon);
+          let h=.03+fbm(lon*9,lat*9)*(.12+.55*e)+bump(lat,lon,21.44,-104.73,.55,.006)+bump(lat,lon,21.13,-104.51,.42,.006)+bump(lat,lon,21.06,-104.6,.25,.02)-bump(lat,lon,21.50,-104.89,.12,.01);
+          h=Math.max(.02,h)*.85;
+          pos.push(X(lon),h,Z(lat));
+          const c=h<.15?cLow.clone().lerp(cMid,h/.15):h<.4?cMid.clone().lerp(cHi,(h-.15)/.25):cHi.clone().lerp(cPeak,Math.min(1,(h-.4)/.3));
+          col.push(c.r,c.g,c.b); sz.push(.024+h*.012); delay.push(dTep*.55);
+        } else if(row%2===0 && Math.round((lat-20.36)/STEP)%2===0 && lon>cl-.75){
+          pos.push(X(lon),0,Z(lat)); col.push(cSea.r,cSea.g,cSea.b); sz.push(.018); delay.push(.2+dTep*.55);
+        }
+      }
+    }
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute('aCol',new THREE.Float32BufferAttribute(col,3));
+    g.setAttribute('aSize',new THREE.Float32BufferAttribute(sz,1));
+    g.setAttribute('aDelay',new THREE.Float32BufferAttribute(delay,1));
+    const dotMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+      uniforms:{uP:{value:RM?2:0},uS:{value:1}},
+      vertexShader:`attribute vec3 aCol;attribute float aSize;attribute float aDelay;uniform float uP;uniform float uS;varying vec3 vC;varying float vA;
+        void main(){float t=clamp(uP*1.4-aDelay,0.,1.);t=t*t*(3.-2.*t);vec3 p=position;p.y*=t;
+        vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aSize*uS/-mv.z;vC=aCol;vA=mix(.12,1.,t);}`,
+      fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=length(d);if(r>.5)discard;gl_FragColor=vec4(vC,vA*smoothstep(.5,.3,r));}`});
+    world.add(new THREE.Points(g,dotMat));
+    // lugares (grupo = renglón de la lista "Zona de influencia")
+    const P=[['Tepic',21.504,-104.894,0],['Xalisco',21.445,-104.900,1],['Compostela',21.236,-104.900,1],['Bahía de Banderas',20.755,-105.334,2],['Sayulita',20.869,-105.441,3],['Punta Mita',20.773,-105.519,3],['San Blas',21.540,-105.285,4],['Novillero',22.353,-105.655,4],['Puerto Vallarta',20.653,-105.225,5]];
+    const H=(la,lo)=>{const land=lo>coastLon(la);return land?.12:.03;};
+    const pts=P.map(([n,la,lo,gr])=>({n,gr,v:new THREE.Vector3(X(lo),H(la,lo),Z(la))}));
+    const red=new THREE.Color('#E8192C');
+    const routes=pts.slice(1).map(pl=>{
+      const a=pts[0].v,b=pl.v,d=a.distanceTo(b),m=a.clone().add(b).multiplyScalar(.5);m.y+=.35+d*.32;
+      const curve=new THREE.QuadraticBezierCurve3(a,m,b),geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(80));
+      const mat=new THREE.LineBasicMaterial({color:red,transparent:true,opacity:.9});const line=new THREE.Line(geo,mat);geo.setDrawRange(0,RM?81:0);world.add(line);
+      const dot=new THREE.Mesh(new THREE.SphereGeometry(.035,12,12),new THREE.MeshBasicMaterial({color:0xffffff}));dot.visible=false;world.add(dot);
+      const end=new THREE.Mesh(new THREE.SphereGeometry(.045,12,12),new THREE.MeshBasicMaterial({color:red}));end.position.copy(b);world.add(end);
+      return {pl,curve,geo,mat,dot,off:Math.random()};
+    });
+    const sede=new THREE.Mesh(new THREE.SphereGeometry(.07,16,16),new THREE.MeshBasicMaterial({color:red}));sede.position.copy(pts[0].v);world.add(sede);
+    const pulse=new THREE.Mesh(new THREE.RingGeometry(.09,.12,48),new THREE.MeshBasicMaterial({color:red,transparent:true,side:THREE.DoubleSide}));pulse.rotation.x=-Math.PI/2;pulse.position.copy(pts[0].v);world.add(pulse);
+    // etiquetas HTML
+    const lw=box.querySelector('.nay-labels');
+    const labels=pts.map((pl,i)=>{const e=document.createElement('span');e.className='nay-lbl'+(i===0?' sede':'')+(i===1||i===3?' minor':'');e.textContent=i===0?'Tepic · sede':pl.n;lw.appendChild(e);return e;});
+    // resaltar ruta al pasar por la lista
+    const items=[...document.querySelectorAll('#nayarit .nay-item')]; let hi=-1;
+    const setHi=gr=>{hi=gr;routes.forEach(rt=>{rt.mat.opacity=gr<0||rt.pl.gr===gr?.95:.18;});
+      pts.forEach((pl,i)=>labels[i].classList.toggle('hi',gr>0&&pl.gr===gr));items.forEach((it,k)=>it.classList.toggle('hi',k===gr));kick();};
+    items.forEach((it,k)=>{it.addEventListener('mouseenter',()=>setHi(k));it.addEventListener('mouseleave',()=>setHi(-1));});
+    // cámara y tamaño
+    const tgt=new THREE.Vector3(0,0,.35);
+    const size=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
+      const narrow=w/h<1.1; cam.position.set(0,narrow?9.2:6.6,narrow?6.4:5.4);cam.fov=narrow?40:FOV;cam.updateProjectionMatrix();cam.lookAt(tgt);
+      dotMat.uniforms.uS.value=(h*DPR/2)/Math.tan(cam.fov*Math.PI/360);kick();};
+    new ResizeObserver(size).observe(box);
+    // arrastrar para girar
+    let rot=0,vel=0,drag=null;
+    box.addEventListener('pointerdown',e=>{drag={x:e.clientX,r:rot};box.setPointerCapture(e.pointerId);kick();});
+    box.addEventListener('pointermove',e=>{if(!drag)return;const nr=Math.max(-.7,Math.min(.7,drag.r+(e.clientX-drag.x)*.006));vel=nr-rot;rot=nr;kick();});
+    const up=()=>{drag=null;};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+    // bucle
+    let vis=false,raf=0,last=performance.now(),t=0,prog=RM?2:0;const v3=new THREE.Vector3();
+    const frame=now=>{raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+      if(!RM){prog=Math.min(2,prog+dt*.55);}dotMat.uniforms.uP.value=prog;
+      const rp=Math.max(0,Math.min(1,(prog-.9)/.8));
+      routes.forEach((rt,i)=>{const k=Math.max(0,Math.min(1,rp*1.4-i*.05));rt.geo.setDrawRange(0,Math.round(k*81));
+        rt.dot.visible=!RM&&k>=1;if(rt.dot.visible){rt.curve.getPoint(((t*.22+rt.off)%1),rt.dot.position);}});
+      const ps=(t%2.2)/2.2;pulse.scale.setScalar(1+ps*4);pulse.material.opacity=RM?.5:(1-ps)*.8;
+      if(!drag){rot+=vel;vel*=.9;if(!RM)rot+=(Math.sin(t*.25)*.28-rot)*.01;}
+      world.rotation.y=rot;
+      r.render(scene,cam);
+      const w=box.clientWidth,h=box.clientHeight;
+      pts.forEach((pl,i)=>{v3.copy(pl.v);v3.y+=.05;world.localToWorld(v3);v3.project(cam);
+        labels[i].style.transform=`translate(${(v3.x*.5+.5)*w}px,${(-v3.y*.5+.5)*h}px) translate(-50%,-140%)`;
+        labels[i].classList.toggle('on',rp>=1||RM);});
+      if(vis&&!document.hidden&&(!RM||drag||Math.abs(vel)>.0005)) raf=requestAnimationFrame(frame);};
+    function kick(){if(!raf&&vis){last=performance.now();raf=requestAnimationFrame(frame);}}
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick();},{threshold:.15}).observe(box);
+    document.addEventListener('visibilitychange',kick);
+    size();
+  }
 }
 </script>
 </body>
