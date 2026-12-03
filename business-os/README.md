@@ -3,7 +3,7 @@
 Sistema administrativo demo (agenda, ventas, clientes, gastos y reportes) para mostrarlo a prospectos. Interfaz "VILLEDA Liquid UI".
 
 - **Sin dependencias ni build:** `index.html` + `config.js` (rubros). Se puede abrir directo o servir como estático.
-- **Datos:** solo en `localStorage` de este dispositivo (`vos:<rubro>:db`, esquema v1, compatible con v1). Son datos de ejemplo, no de un negocio real.
+- **Datos:** en `localStorage` (`vos:<rubro>:db`, esquema v1). Con cuenta, además en Postgres (Neon) y sincronizados entre dispositivos.
 - **Rubros:** barbería, pilates, clínica dental, taller, restaurante, gimnasio y tienda. Para un cliente, copia un preset en `config.js`.
 
 ## Qué incluye
@@ -15,10 +15,23 @@ Sistema administrativo demo (agenda, ventas, clientes, gastos y reportes) para m
 - Command Center (⌘K / Ctrl+K): navegación, acciones, búsqueda de clientes, vender un concepto, folios, tema y rubro.
 - Temas oscuro, claro y automático, con `prefers-reduced-motion` respetado.
 - PWA: `manifest.webmanifest`, `sw.js` (red primero; caché solo como respaldo) e iconos.
-- Panel VILLEDA AI: **no está conectado a ninguna IA**. Muestra un resumen calculado con reglas y el plan de integración (endpoint en servidor, con la clave fuera del navegador).
+- **Cuenta en la nube** (Ajustes): registro e inicio de sesión con correo y contraseña (scrypt), cookie de sesión httpOnly firmada, datos por usuario y rubro con control de versión (`rev`) para no pisar cambios de otro dispositivo, eliminar cuenta.
+- **VILLEDA AI**: chat con Claude (`claude-opus-5-5`, respuesta en streaming). El navegador manda un resumen de los datos (totales, conceptos, gastos, agenda, clientes frecuentes y alertas), nunca la clave. Límite diario: 10 consultas sin cuenta, 100 con cuenta.
 
-## No incluye (versión contratada)
-Base de datos en la nube, usuarios y contraseñas, respaldo automático, IA real, cuentas por cobrar o pagar, inventario ni contabilidad.
+## Backend (Vercel Functions, carpeta `api/`)
+| Endpoint | Qué hace |
+|---|---|
+| `GET/POST api/session` | Estado de servicios, registro, login, logout, eliminar cuenta |
+| `GET/PUT api/data` | Leer y guardar los datos de un rubro (409 si hay una versión más nueva) |
+| `POST api/ai` | Pregunta a Claude, respuesta por SSE |
+
+Tablas (se crean solas): `vos_users`, `vos_data`, `vos_limits`.
+
+Variables de entorno en Vercel: `DATABASE_URL` (la pone la integración de Neon), `SESSION_SECRET` (aleatoria) y `ANTHROPIC_API_KEY` (la agregas tú).
+
+## No incluye
+Varios usuarios por negocio con roles, recuperación de contraseña por correo, 2FA, cuentas por cobrar o pagar, inventario ni contabilidad.
 
 ## Deploy
-Es un sitio estático: sube la carpeta tal cual (GitHub Pages en `/business-os/` o Vercel). El service worker solo se registra en HTTPS.
+- **Vercel** (completo): sube esta carpeta; Vercel instala `package.json` y publica `api/`.
+- **GitHub Pages** (solo frontend): funciona en modo local; la cuenta y la IA quedan desactivadas y se indica en pantalla.
