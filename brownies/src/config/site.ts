@@ -33,15 +33,11 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   currency: "MXN",
   showSlotHints: true, // muestra la ruta sugerida en los espacios vacíos de foto; pon false al tener todas las fotos
+  // Solo fotografías reales del producto (ver /public/fotos). No se generan ni se sustituyen productos.
   images: {
-    hero: "/fotos/hero.jpg" as string | null,
-    brownie: "/fotos/brownie.jpg" as string | null,
-    textures: [] as string[] as (string | null)[],
-    giftClosed: "/fotos/caja-cerrada.jpg" as string | null,
-    giftOpen: "/fotos/caja-abierta.jpg" as string | null,
-    corporate: null as string | null,
-    conversion: null as string | null,
-    preloader: null as string | null,
+    hero: "/fotos/caja-madera-abierta.webp" as string | null,
+    cine: "/fotos/caja-madera-abierta.webp" as string | null,
+    final: "/fotos/caja-kraft.webp" as string | null, // segunda foto real; pon null para ocultar el cierre
   },
   products: [
     {
@@ -50,17 +46,18 @@ export const site = {
       kicker: "Para compartir",
       description: "Seis brownies artesanales en caja de presentación.",
       price: null,
-      image: "/fotos/caja-6.jpg",
+      image: "/fotos/producto-caja-6.webp",
       kind: "cart",
       big: "6",
     },
     {
       id: "caja-12",
+      emblem: "gift",
       name: "Caja de 12 brownies",
       kicker: "Para celebrar",
       description: "Doce brownies artesanales en caja de presentación.",
       price: null,
-      image: "/fotos/caja-12.jpg",
+      image: null,
       kind: "cart",
       big: "12",
     },
@@ -70,10 +67,9 @@ export const site = {
       kicker: "El regalo definitivo",
       description: "Nuestra presentación de lujo: caja de madera con moño.",
       price: null,
-      image: null,
+      image: "/fotos/producto-madera.webp",
       kind: "cart",
       big: "★",
-      emblem: "gift",
     },
     {
       id: "regalo-personalizado",
@@ -99,8 +95,7 @@ export const site = {
   ] as Product[],
   sectors: ["Empresas", "Agencias inmobiliarias", "Florerías", "Organizadores de eventos", "Cafeterías", "Hoteles", "Despachos y oficinas"],
   nav: [
-    { id: "historia", label: "Historia" },
-    { id: "regalar", label: "Regalar" },
+    { id: "historia", label: "La caja" },
     { id: "catalogo", label: "Catálogo" },
     { id: "empresas", label: "Empresas" },
   ],
