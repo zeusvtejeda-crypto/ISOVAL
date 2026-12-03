@@ -27,7 +27,7 @@ export default function Nav() {
   return (
     <>
       <header ref={ref} style={{ opacity: 0 }} className={`fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 transition-transform duration-500 md:pt-5 ${hidden && !menu ? "-translate-y-[140%]" : ""}`}>
-        <nav aria-label="Principal" className="glass flex w-full max-w-5xl items-center justify-between rounded-full py-2 pl-6 pr-2 text-warm">
+        <nav aria-label="Principal" className="glass !bg-espresso/60 flex w-full max-w-5xl items-center justify-between rounded-full py-2 pl-6 pr-2 text-warm">
           <a href="#inicio" onClick={(e) => { e.preventDefault(); go("inicio"); }} className="display text-xl tracking-[.18em]">{site.brand.name}</a>
           <ul className="hidden items-center gap-8 md:flex">
             {site.nav.map((n) => (
