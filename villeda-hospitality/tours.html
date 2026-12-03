@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mar Abierto Experiences</title>
+<meta name="description" content="Demo de catálogo de tours y yates: filtros, cotizador por persona, paquetes y reservación por WhatsApp. ES/EN.">
+<meta property="og:title" content="Mar Abierto Experiences — Demo VILLEDA">
+<meta property="og:image" content="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=1200&q=70&auto=format&fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+:root{--ac:#FF6B4A;--ink:#06283D;--bg:#F4FAFC;--card:#fff;--line:#D7E7EE;--muted:#4E6878;--serif:'Archivo',Inter,sans-serif;--r:22px}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em}
+h1{font-size:clamp(2.8rem,8.5vw,6rem);line-height:.95;text-transform:uppercase}
+.hero::after{background:linear-gradient(180deg,rgba(6,40,61,.45),rgba(6,40,61,.1) 40%,rgba(6,40,61,.8))}
+.season{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px;font-size:.85rem;margin-bottom:18px}
+.season i{width:8px;height:8px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 4px rgba(61,220,151,.3)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-46px;position:relative;z-index:2}
+.trust div{background:#fff;border-radius:18px;padding:18px;box-shadow:0 12px 30px rgba(6,40,61,.1);font-size:.88rem}
+.trust b{display:block;font:800 1.5rem/1.1 var(--serif);color:var(--ink)}
+@media(max-width:760px){.trust{grid-template-columns:1fr 1fr;margin-top:24px}}
+.tours{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+@media(max-width:360px){.tours{grid-template-columns:1fr}}
+.tour{display:flex;flex-direction:column}
+.tour .ph{aspect-ratio:16/11;position:relative;overflow:hidden}
+.tour .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.tour:hover .ph img{transform:scale(1.06)}
+.tour .badge{position:absolute;left:14px;top:14px;background:var(--ac);color:#fff;font:700 .72rem/1 Inter;padding:7px 10px;border-radius:8px;letter-spacing:.05em;text-transform:uppercase}
+.tour .dur{position:absolute;right:14px;bottom:14px;background:rgba(6,40,61,.82);color:#fff;font-size:.8rem;padding:6px 10px;border-radius:8px}
+.tour .bd{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tour .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.tour .pr{font:800 1.35rem/1 var(--serif)}
+.tour .pr small{font:500 .75rem Inter;color:var(--muted)}
+.inc{display:flex;flex-wrap:wrap;gap:6px}
+.inc span{font-size:.75rem;background:#EAF4F8;padding:5px 9px;border-radius:6px;color:var(--muted)}
+.bk{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+@media(max-width:900px){.bk{grid-template-columns:1fr}}
+.bk .card{padding:26px}
+.cnt{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.cnt .ctl{display:flex;align-items:center;gap:14px}
+.cnt button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--ink)}
+.cnt b{min-width:20px;text-align:center}
+.sum{background:var(--ink);color:#fff;--line:rgba(255,255,255,.15);--muted:#A9C2CF;position:sticky;top:90px}
+.sum .l{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.sum .l.t{font:800 1.5rem var(--serif);border:0;padding-top:16px}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.pk{grid-template-columns:1fr}}
+.pk .card{padding:28px;position:relative}
+.pk .card.hl{background:var(--ink);color:#fff;--muted:#A9C2CF;--line:rgba(255,255,255,.15)}
+.pk ul{padding-left:18px;margin:14px 0 20px;color:var(--muted)}
+.pk .off{position:absolute;top:18px;right:18px;background:var(--ac);color:#fff;font:700 .75rem Inter;padding:6px 10px;border-radius:999px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:10px 0 0;color:var(--muted)}
+.sw{display:inline-flex;background:#EAF4F8;border-radius:999px;padding:4px}
+.sw button{border:0;background:transparent;padding:9px 14px;border-radius:999px;cursor:pointer;font:600 .85rem Inter;color:var(--muted)}
+.sw button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+</style>
+</head>
+<body data-wa="">
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" style="font-weight:800">MAR ABIERTO</a>
+    <div class="nav-links">
+      <a class="hide-m" href="#tours">Tours</a>
+      <a class="hide-m" href="#paquetes"><span lang="es">Paquetes</span><span lang="en">Bundles</span></a>
+      <a class="hide-m" href="#faq">FAQ</a>
+      <div data-lang-switch></div>
+      <a class="btn btn-ac" href="#reservar" style="padding:10px 18px"><span lang="es">Reservar</span><span lang="en">Book</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=2000&q=72&auto=format&fit=crop" alt="Ballena jorobada saltando">
+  <div class="wrap">
+    <span class="season"><i></i><span lang="es">Temporada de ballenas · diciembre a marzo</span><span lang="en">Whale season · December to March</span></span>
+    <h1><span lang="es">Vive la Bahía<br>de Banderas</span><span lang="en">Live Banderas<br>Bay</span></h1>
+    <p class="lead"><span lang="es">Ballenas, Islas Marietas, yates privados y surf. Guías certificados y salidas desde Nuevo Vallarta, Bucerías y Sayulita.</span><span lang="en">Whales, Marietas Islands, private yachts and surf. Certified guides with departures from Nuevo Vallarta, Bucerías and Sayulita.</span></p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ac" href="#tours"><span lang="es">Ver experiencias</span><span lang="en">See experiences</span></a><a class="btn btn-ghost" href="#paquetes"><span lang="es">Paquetes con descuento</span><span lang="en">Discounted bundles</span></a></div>
+  </div>
+</header>
+
+<div class="wrap trust">
+  <div><b>4.9 ★</b><span lang="es">2,300+ reseñas</span><span lang="en">2,300+ reviews</span></div>
+  <div><b>CONANP</b><span lang="es">Permisos vigentes</span><span lang="en">Licensed operator</span></div>
+  <div><b>ES · EN</b><span lang="es">Guías bilingües</span><span lang="en">Bilingual guides</span></div>
+  <div><b>24 h</b><span lang="es">Cancelación gratis</span><span lang="en">Free cancellation</span></div>
+</div>
+
+<section id="tours">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:26px">
+      <div><span class="eyebrow"><span lang="es">Experiencias</span><span lang="en">Experiences</span></span><h2 style="margin:0"><span lang="es">Elige tu aventura</span><span lang="en">Choose your adventure</span></h2></div>
+      <div class="chips" id="cats"></div>
+    </div>
+    <div class="tours" id="grid"></div>
+  </div>
+</section>
+
+<section id="reservar" style="background:#E6F2F7">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Reservación</span><span lang="en">Booking</span></span>
+    <h2><span lang="es">Cotiza y aparta en un minuto</span><span lang="en">Quote and book in one minute</span></h2>
+    <div class="bk" style="margin-top:26px">
+      <form class="card" id="bf">
+        <div class="field"><label>Tour</label><select id="bt"></select></div>
+        <div class="row2">
+          <div class="field"><label><span lang="es">Fecha</span><span lang="en">Date</span></label><input type="date" id="bd" required></div>
+          <div class="field"><label><span lang="es">Horario</span><span lang="en">Time</span></label><select id="bh"></select></div>
+        </div>
+        <div class="field"><label><span lang="es">Modalidad</span><span lang="en">Type</span></label><div class="sw" id="mode"><button type="button" data-m="shared" class="on"><span lang="es">Compartido</span><span lang="en">Shared</span></button><button type="button" data-m="private"><span lang="es">Privado</span><span lang="en">Private</span></button></div></div>
+        <div class="cnt"><span><span lang="es">Adultos</span><span lang="en">Adults</span></span><div class="ctl"><button type="button" data-c="ad" data-d="-1">−</button><b id="ad">2</b><button type="button" data-c="ad" data-d="1">+</button></div></div>
+        <div class="cnt"><span><span lang="es">Niños (4–11)</span><span lang="en">Kids (4–11)</span></span><div class="ctl"><button type="button" data-c="ki" data-d="-1">−</button><b id="ki">0</b><button type="button" data-c="ki" data-d="1">+</button></div></div>
+        <div class="field" style="margin-top:16px"><label><span lang="es">Agrega</span><span lang="en">Add</span></label><div class="chips" id="adds"></div></div>
+        <div class="field"><label><span lang="es">Nombre y hotel</span><span lang="en">Name and hotel</span></label><input id="bn" data-ph-es="Ej. Ana López · Hotel en Nuevo Vallarta" data-ph-en="E.g. Ana López · Hotel in Nuevo Vallarta"></div>
+      </form>
+      <div class="card sum" id="sum"></div>
+    </div>
+  </div>
+</section>
+
+<section id="paquetes">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Paquetes</span><span lang="en">Bundles</span></span>
+    <h2><span lang="es">Más experiencias, mejor precio</span><span lang="en">More experiences, better price</span></h2>
+    <div class="pk" id="pk" style="margin-top:26px"></div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq" style="max-width:820px">
+    <span class="eyebrow"><span lang="es">Preguntas frecuentes</span><span lang="en">FAQ</span></span>
+    <h2><span lang="es">Antes de zarpar</span><span lang="en">Before you set sail</span></h2>
+    <div id="fq" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Mar Abierto Experiences · Bahía de Banderas</span><span><span lang="es">Negocio ficticio: demostración de</span><span lang="en">Fictional business: a demo by</span> VILLEDA Hospitality &amp; Tourism</span></div></footer>
+
+<script src="assets/demo.js"></script>
+<script>
+const U = (id, w = 800) => `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+const CATS = {all: {es: 'Todo', en: 'All'}, sea: {es: 'Mar', en: 'Sea'}, priv: {es: 'Privados', en: 'Private'}, adv: {es: 'Aventura', en: 'Adventure'}};
+// Precios MXN por persona (compartido) y por grupo (privado)
+const T = [
+  {id: 'whale', c: ['sea'], img: '1568430462989-44163eb1752f', h: ['08:00', '11:30'], dur: {es: '4 h', en: '4 hrs'}, p: 1590, kid: 1190, priv: 14500, badge: {es: 'Temporada', en: 'In season'}, n: {es: 'Avistamiento de ballenas', en: 'Whale watching'}, d: {es: 'Ballenas jorobadas con biólogo a bordo e hidrófono para escuchar su canto.', en: 'Humpback whales with an onboard biologist and a hydrophone to hear them sing.'}, inc: [{es: 'Biólogo', en: 'Biologist'}, {es: 'Snacks', en: 'Snacks'}, {es: 'Bebidas', en: 'Drinks'}]},
+  {id: 'marietas', c: ['sea'], img: '1559128010-7c1ad6e1b6a5', h: ['08:30', '09:30'], dur: {es: '6 h', en: '6 hrs'}, p: 1890, kid: 1390, priv: 16900, badge: {es: 'Más vendido', en: 'Best seller'}, n: {es: 'Islas Marietas y snorkel', en: 'Marietas Islands & snorkel'}, d: {es: 'Parque nacional, aves endémicas y snorkel en aguas cristalinas. Brazalete CONANP incluido.', en: 'National park, endemic birds and snorkeling in crystal-clear water. CONANP wristband included.'}, inc: [{es: 'Equipo de snorkel', en: 'Snorkel gear'}, {es: 'Comida', en: 'Lunch'}, {es: 'Barra libre', en: 'Open bar'}]},
+  {id: 'yacht', c: ['priv', 'sea'], img: '1567899378494-47b22a2ae96a', h: ['10:00', '15:00'], dur: {es: '5 h', en: '5 hrs'}, priv: 38000, privOnly: true, badge: {es: 'Premium', en: 'Premium'}, n: {es: 'Yate privado de 55 pies', en: 'Private 55-ft yacht'}, d: {es: 'Hasta 15 personas, capitán y tripulación, paddle board y chef a bordo.', en: 'Up to 15 guests, captain and crew, paddle boards and an onboard chef.'}, inc: [{es: 'Tripulación', en: 'Crew'}, {es: 'Chef', en: 'Chef'}, {es: 'Paddle board', en: 'Paddle board'}]},
+  {id: 'sunset', c: ['sea'], img: '1507525428034-b723cf961d3e', h: ['17:00'], dur: {es: '2.5 h', en: '2.5 hrs'}, p: 1290, kid: 890, priv: 11500, n: {es: 'Crucero al atardecer', en: 'Sunset cruise'}, d: {es: 'Velero por la bahía con música, canapés y cocteles mientras cae el sol.', en: 'Sailboat cruise with music, canapés and cocktails as the sun goes down.'}, inc: [{es: 'Canapés', en: 'Canapés'}, {es: 'Cocteles', en: 'Cocktails'}]},
+  {id: 'surf', c: ['adv'], img: '1502680390469-be75c86b636f', h: ['08:00', '10:00', '16:00'], dur: {es: '2 h', en: '2 hrs'}, p: 990, kid: 890, priv: 2400, n: {es: 'Clase de surf en Sayulita', en: 'Surf lesson in Sayulita'}, d: {es: 'Instructor certificado, tabla y lycra. Párate en tu primera ola o te repetimos la clase.', en: 'Certified instructor, board and rash guard. Stand up on your first wave or the next lesson is free.'}, inc: [{es: 'Tabla', en: 'Board'}, {es: 'Fotos', en: 'Photos'}]},
+  {id: 'dive', c: ['adv', 'sea'], img: '1544551763-46a013bb70d5', h: ['08:00'], dur: {es: '5 h', en: '5 hrs'}, p: 2490, kid: null, priv: 19800, n: {es: 'Buceo en Los Arcos', en: 'Scuba diving at Los Arcos'}, d: {es: 'Dos inmersiones guiadas. Opción "Discover Scuba" para principiantes.', en: 'Two guided dives. "Discover Scuba" option for beginners.'}, inc: [{es: 'Equipo', en: 'Gear'}, {es: '2 tanques', en: '2 tanks'}]}
+];
+const ADDS = [
+  {id: 'tr', es: 'Transporte hotel', en: 'Hotel pickup', p: 250, per: true},
+  {id: 'ph', es: 'Fotos y video', en: 'Photos & video', p: 900},
+  {id: 'gp', es: 'GoPro', en: 'GoPro', p: 600}
+];
+const PK = [
+  {ids: ['whale', 'sunset'], off: 10, n: {es: 'Bahía clásica', en: 'Classic bay'}},
+  {ids: ['marietas', 'whale', 'sunset'], off: 15, n: {es: 'Semana perfecta', en: 'Perfect week'}, hl: true},
+  {ids: ['surf', 'dive', 'marietas'], off: 12, n: {es: 'Aventura total', en: 'Full adventure'}}
+];
+const FAQ = [
+  [{es: '¿Cuándo se ven las ballenas?', en: 'When can you see whales?'}, {es: 'De mediados de diciembre a finales de marzo. En temporada el avistamiento es muy frecuente; si no hay avistamiento, te invitamos a otra salida.', en: 'From mid-December to late March. Sightings are very frequent in season; if there is none, we invite you on another trip.'}],
+  [{es: '¿Cómo pago?', en: 'How do I pay?'}, {es: 'Apartas con 30% por transferencia o tarjeta y liquidas el día del tour.', en: 'Reserve with a 30% deposit by bank transfer or card and pay the rest on the day.'}],
+  [{es: '¿Qué llevo?', en: 'What should I bring?'}, {es: 'Bloqueador biodegradable, traje de baño, toalla, lentes de sol e identificación.', en: 'Reef-safe sunscreen, swimsuit, towel, sunglasses and ID.'}],
+  [{es: '¿Puedo cancelar?', en: 'Can I cancel?'}, {es: 'Sí, sin costo hasta 24 horas antes. Por mal clima reprogramamos o devolvemos el 100%.', en: 'Yes, free up to 24 hours before. If weather cancels, we reschedule or refund 100%.'}]
+];
+let cat = 'all', mode = 'shared', cnt = {ad: 2, ki: 0};
+const adds = new Set();
+const $ = id => document.getElementById(id);
+const tour = () => T.find(t => t.id === $('bt').value);
+const from = t => t.privOnly ? t.priv : t.p;
+
+function renderGrid() {
+  $('cats').innerHTML = Object.entries(CATS).map(([k, v]) => `<button type="button" class="chip ${k === cat ? 'on' : ''}" data-cat="${k}">${VD.t(v)}</button>`).join('');
+  $('grid').innerHTML = T.filter(t => cat === 'all' || t.c.includes(cat)).map(t => `
+    <article class="card tour rv"><div class="ph"><img loading="lazy" src="${U(t.img)}" alt="${VD.t(t.n)}">${t.badge ? `<span class="badge">${VD.t(t.badge)}</span>` : ''}<span class="dur">⏱ ${VD.t(t.dur)}</span></div>
+    <div class="bd"><h3 style="margin:0">${VD.t(t.n)}</h3><p class="muted" style="margin:0;font-size:.92rem">${VD.t(t.d)}</p><div class="inc">${t.inc.map(i => `<span>✓ ${VD.t(i)}</span>`).join('')}</div>
+    <div class="row"><div class="pr">${VD.mxn(from(t)).replace(' MXN', '')}<br><small>${VD.t(t.privOnly ? {es: 'por grupo · MXN', en: 'per group · MXN'} : {es: 'por persona · MXN', en: 'per person · MXN'})}</small></div><button class="btn btn-ac" type="button" data-book="${t.id}" style="padding:11px 18px">${VD.t({es: 'Reservar', en: 'Book'})}</button></div></div></article>`).join('');
+  VD.reveal();
+}
+function renderForm() {
+  const v = $('bt').value || 'whale';
+  $('bt').innerHTML = T.map(t => `<option value="${t.id}">${VD.t(t.n)}</option>`).join('');
+  $('bt').value = v;
+  renderHours();
+  $('adds').innerHTML = ADDS.map(a => `<button type="button" class="chip" data-a="${a.id}" aria-pressed="${adds.has(a.id)}">${VD.t(a)} +$${a.p}${a.per ? VD.t({es: '/pers.', en: '/pp'}) : ''}</button>`).join('');
+}
+function renderHours() { const t = tour(); $('bh').innerHTML = t.h.map(h => `<option>${h}</option>`).join(''); if (t.privOnly) setMode('private'); }
+function setMode(m) { mode = m; $('mode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); }
+function calc() {
+  const t = tour(), pax = cnt.ad + cnt.ki;
+  const priv = mode === 'private' || t.privOnly;
+  let base = priv ? t.priv : cnt.ad * t.p + cnt.ki * (t.kid ?? t.p);
+  const ex = ADDS.filter(a => adds.has(a.id)).map(a => ({...a, tot: a.per ? a.p * pax : a.p}));
+  const total = base + ex.reduce((s, a) => s + a.tot, 0);
+  return {t, pax, priv, base, ex, total, dep: Math.round(total * 0.3)};
+}
+function renderSum() {
+  const c = calc(), d = $('bd').value;
+  const l = (a, b, k = '') => `<div class="l ${k}"><span>${a}</span><span>${b}</span></div>`;
+  $('sum').innerHTML = `<span class="eyebrow" style="color:#FFB3A1">${VD.t({es: 'Tu reservación', en: 'Your booking'})}</span><h3 style="font-size:1.5rem">${VD.t(c.t.n)}</h3>
+    <p class="muted" style="font-size:.9rem">${d ? VD.fmtDate(d) : VD.t({es: 'Elige una fecha', en: 'Pick a date'})} · ${$('bh').value} · ${c.priv ? VD.t({es: 'Privado', en: 'Private'}) : VD.t({es: 'Compartido', en: 'Shared'})}</p>
+    ${l(c.priv ? VD.t({es: `Tour privado (${c.pax} pers.)`, en: `Private tour (${c.pax} guests)`}) : VD.t({es: `${cnt.ad} adultos${cnt.ki ? ` + ${cnt.ki} niños` : ''}`, en: `${cnt.ad} adults${cnt.ki ? ` + ${cnt.ki} kids` : ''}`}), VD.mxn(c.base))}
+    ${c.ex.map(a => l(VD.t(a), VD.mxn(a.tot))).join('')}
+    ${l('Total', VD.mxn(c.total), 't')}
+    <p class="muted" style="font-size:.85rem">${VD.t({es: `Aparta con 30%: ${VD.mxn(c.dep)}`, en: `Reserve with 30%: ${VD.mxn(c.dep)}`})}</p>
+    <button class="btn btn-wa" style="width:100%" type="button" id="go">${VD.icon.wa}${VD.t({es: 'Reservar por WhatsApp', en: 'Book via WhatsApp'})}</button>`;
+  $('go').onclick = send;
+}
+function send() {
+  const c = calc(), d = $('bd').value;
+  if (!d) { VD.toast(VD.t({es: 'Elige la fecha del tour.', en: 'Please choose a date.'})); $('bd').focus(); return; }
+  if (c.t.kid === null && cnt.ki) { VD.toast(VD.t({es: 'El buceo es para mayores de 12 años.', en: 'Diving is for ages 12+.'})); return; }
+  const en = VD.lang === 'en';
+  VD.wa(en
+    ? `Hi! I'd like to book: ${c.t.n.en}\nDate: ${VD.fmtDate(d)} at ${$('bh').value} (${c.priv ? 'private' : 'shared'})\nGuests: ${cnt.ad} adults, ${cnt.ki} kids\nAdd-ons: ${c.ex.map(a => a.en).join(', ') || 'none'}\nTotal: ${VD.mxn(c.total)}\nName/hotel: ${$('bn').value.trim() || '-'}`
+    : `¡Hola! Quiero reservar: ${c.t.n.es}\nFecha: ${VD.fmtDate(d)} a las ${$('bh').value} (${c.priv ? 'privado' : 'compartido'})\nPersonas: ${cnt.ad} adultos, ${cnt.ki} niños\nExtras: ${c.ex.map(a => a.es).join(', ') || 'ninguno'}\nTotal: ${VD.mxn(c.total)}\nNombre/hotel: ${$('bn').value.trim() || '-'}`);
+}
+function renderPk() {
+  $('pk').innerHTML = PK.map(k => {
+    const ts = k.ids.map(i => T.find(t => t.id === i)), full = ts.reduce((s, t) => s + from(t), 0), now = Math.round(full * (1 - k.off / 100) / 10) * 10;
+    return `<div class="card rv ${k.hl ? 'hl' : ''}"><span class="off">-${k.off}%</span><h3 style="font-size:1.5rem">${VD.t(k.n)}</h3><ul>${ts.map(t => `<li>${VD.t(t.n)}</li>`).join('')}</ul>
+      <div style="font:800 2rem var(--serif)">${VD.mxn(now).replace(' MXN', '')}</div><small class="muted"><s>${VD.mxn(full)}</s> · ${VD.t({es: 'por persona', en: 'per person'})}</small><br>
+      <button type="button" class="btn ${k.hl ? 'btn-ac' : 'btn-ghost'}" style="margin-top:18px;width:100%" data-pk="${k.n.es}">${VD.t({es: 'Quiero este paquete', en: 'I want this bundle'})}</button></div>`;
+  }).join('');
+  $('fq').innerHTML = FAQ.map((f, i) => `<details ${i ? '' : 'open'}><summary>${VD.t(f[0])}</summary><p>${VD.t(f[1])}</p></details>`).join('');
+  VD.reveal();
+}
+const all = () => { renderGrid(); renderForm(); renderSum(); renderPk(); };
+
+document.addEventListener('DOMContentLoaded', () => {
+  const t0 = new Date(); t0.setDate(t0.getDate() + 1); $('bd').min = t0.toISOString().slice(0, 10);
+  all(); VD.onLang(all);
+  $('cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; renderGrid(); } };
+  $('grid').onclick = e => { const b = e.target.closest('[data-book]'); if (!b) return; $('bt').value = b.dataset.book; renderHours(); renderSum(); $('reservar').scrollIntoView(); };
+  $('bt').onchange = () => { renderHours(); if (!tour().privOnly) setMode('shared'); renderSum(); };
+  ['bd', 'bh'].forEach(id => $(id).onchange = renderSum);
+  $('mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (tour().privOnly && b.dataset.m === 'shared') { VD.toast(VD.t({es: 'El yate solo se renta privado.', en: 'The yacht is private only.'})); return; } setMode(b.dataset.m); renderSum(); };
+  $('bf').addEventListener('click', e => {
+    const c = e.target.closest('[data-c]');
+    if (c) { const k = c.dataset.c; cnt[k] = Math.max(k === 'ad' ? 1 : 0, Math.min(15, cnt[k] + +c.dataset.d)); $(k).textContent = cnt[k]; renderSum(); }
+    const a = e.target.closest('[data-a]');
+    if (a) { const id = a.dataset.a; adds.has(id) ? adds.delete(id) : adds.add(id); a.setAttribute('aria-pressed', adds.has(id)); renderSum(); }
+  });
+  $('bf').onsubmit = e => e.preventDefault();
+  $('pk').onclick = e => { const b = e.target.closest('[data-pk]'); if (b) VD.wa(VD.lang === 'en' ? `Hi! I'm interested in the "${b.closest('.card').querySelector('h3').textContent}" bundle. Dates and number of people: ` : `¡Hola! Me interesa el paquete "${b.dataset.pk}". Fechas y número de personas: `); };
+});
+</script>
+</body>
+</html>

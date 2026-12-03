@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marea Alta · Cocina del Pacífico</title>
+<meta name="description" content="Demo de restaurante: menú digital bilingüe con filtros, pedido por WhatsApp, reservaciones y QR para mesas.">
+<meta property="og:title" content="Marea Alta · Cocina del Pacífico — Demo VILLEDA">
+<meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=70&auto=format&fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+:root{--ac:#D4A24C;--on-ac:#14110D;--ink:#F3ECE0;--bg:#14110D;--card:#1E1A15;--field:#26211B;--line:#3A332A;--muted:#A89D8C;--serif:'Playfair Display',Georgia,serif;--r:14px}
+h1{font-style:italic;font-weight:500}
+.hero{min-height:92svh;align-items:center;text-align:center}
+.hero .wrap{display:flex;flex-direction:column;align-items:center}
+.hero::after{background:radial-gradient(circle at 50% 50%,rgba(20,17,13,.35),rgba(20,17,13,.85))}
+.orn{color:var(--ac);letter-spacing:.4em;font-size:.75rem;margin-bottom:18px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r)}
+.info div{padding:22px;border-right:1px solid var(--line)}
+.info div:last-child{border:0}
+.info b{display:block;color:var(--ac);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+@media(max-width:760px){.info{grid-template-columns:1fr}.info div{border-right:0;border-bottom:1px solid var(--line)}}
+.tabs{position:sticky;top:68px;z-index:20;background:var(--bg);padding:12px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .chip{white-space:nowrap;background:transparent}
+.tabs .chip.on{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px;align-items:center}
+.tools input{max-width:280px}
+.menu h3{font-size:1.8rem;margin:42px 0 6px;color:var(--ac)}
+.dish{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px dashed var(--line)}
+.dish img{width:82px;height:82px;object-fit:cover;border-radius:12px}
+.dish .ph0{width:82px}
+.dish h4{margin:0;font:600 1.12rem/1.3 var(--serif)}
+.dish p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.dish .tg{display:inline-block;font-size:.68rem;border:1px solid var(--line);border-radius:6px;padding:2px 6px;margin:6px 4px 0 0;color:var(--muted)}
+.dish .rt{text-align:right}
+.dish .pr{font:600 1.1rem var(--serif);white-space:nowrap}
+.add{margin-top:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--ac);background:transparent;color:var(--ac);font-size:20px;cursor:pointer;line-height:1}
+.add.in{background:var(--ac);color:var(--on-ac)}
+@media(max-width:520px){.dish{grid-template-columns:1fr auto}.dish img,.dish .ph0{display:none}}
+.bag{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:70;background:var(--ac);color:var(--on-ac);border:0;border-radius:999px;padding:14px 22px;font:600 .95rem Inter;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer;display:none;max-width:calc(100% - 150px);white-space:nowrap}
+.bag.show{display:block}
+.od .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.od .q{display:flex;align-items:center;gap:10px}
+.od .q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.split img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover}
+.qr{background:#fff;padding:14px;border-radius:14px;display:inline-block}
+.qr img,.qr canvas{width:180px!important;height:180px!important}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.photos img{aspect-ratio:1;object-fit:cover;border-radius:10px}
+@media(max-width:620px){.photos{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-wa="">
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" style="font-style:italic">Marea Alta</a>
+    <div class="nav-links">
+      <a class="hide-m" href="#menu"><span lang="es">Menú</span><span lang="en">Menu</span></a>
+      <a class="hide-m" href="#qr">QR</a>
+      <div data-lang-switch></div>
+      <a class="btn btn-ac" href="#reservar" style="padding:10px 18px"><span lang="es">Reservar</span><span lang="en">Reserve</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=2000&q=72&auto=format&fit=crop" alt="Mesa con platillos">
+  <div class="wrap">
+    <div class="orn">✦ BUCERÍAS · NAYARIT ✦</div>
+    <h1>Marea Alta</h1>
+    <p class="lead" style="margin-inline:auto"><span lang="es">Cocina del Pacífico frente al mar. Pescado zarandeado, aguachiles y mixología con raicilla.</span><span lang="en">Pacific coast cooking by the sea. Grilled zarandeado fish, aguachiles and raicilla cocktails.</span></p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn btn-ac" href="#menu"><span lang="es">Ver menú</span><span lang="en">View menu</span></a><a class="btn btn-ghost" href="#reservar"><span lang="es">Reservar mesa</span><span lang="en">Book a table</span></a></div>
+  </div>
+</header>
+
+<section style="padding-bottom:0">
+  <div class="wrap info rv">
+    <div><b><span lang="es">Horario</span><span lang="en">Hours</span></b><span lang="es">Mar–Dom · 13:00–23:00</span><span lang="en">Tue–Sun · 1–11 pm</span></div>
+    <div><b><span lang="es">Ubicación</span><span lang="en">Location</span></b><span lang="es">Frente a la playa, centro de Bucerías</span><span lang="en">Beachfront, downtown Bucerías</span></div>
+    <div><b><span lang="es">Atardecer</span><span lang="en">Sunset</span></b><span lang="es">Música en vivo jueves a sábado</span><span lang="en">Live music Thursday to Saturday</span></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Menú digital</span><span lang="en">Digital menu</span></span>
+    <h2><span lang="es">Del mar a tu mesa</span><span lang="en">From the sea to your table</span></h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="tools">
+      <input id="srch" type="search" data-ph-es="Buscar platillo…" data-ph-en="Search dishes…">
+      <div class="chips" id="diet"></div>
+    </div>
+    <div class="menu" id="mn"></div>
+    <p class="muted" style="font-size:.82rem;margin-top:26px"><span lang="es">Precios en pesos mexicanos, IVA incluido. Pregunta por alérgenos a tu mesero.</span><span lang="en">Prices in Mexican pesos, tax included. Ask your server about allergens.</span></p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap photos rv" id="photos"></div>
+</section>
+
+<section id="reservar" style="background:#1A1612">
+  <div class="wrap split">
+    <img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1000&q=70&auto=format&fit=crop" alt="Coctel">
+    <form id="rf" class="rv">
+      <span class="eyebrow"><span lang="es">Reservaciones</span><span lang="en">Reservations</span></span>
+      <h2><span lang="es">Aparta tu mesa al atardecer</span><span lang="en">Save your sunset table</span></h2>
+      <div class="row2">
+        <div class="field"><label><span lang="es">Fecha</span><span lang="en">Date</span></label><input type="date" id="rd" required></div>
+        <div class="field"><label><span lang="es">Hora</span><span lang="en">Time</span></label><select id="rh"></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label><span lang="es">Personas</span><span lang="en">Guests</span></label><select id="rp"></select></div>
+        <div class="field"><label><span lang="es">Zona</span><span lang="en">Area</span></label><select id="rz"></select></div>
+      </div>
+      <div class="field"><label><span lang="es">Nombre</span><span lang="en">Name</span></label><input id="rn" required autocomplete="name"></div>
+      <div class="field"><label><span lang="es">Ocasión (opcional)</span><span lang="en">Occasion (optional)</span></label><input id="ro" data-ph-es="Cumpleaños, aniversario, propuesta…" data-ph-en="Birthday, anniversary, proposal…"></div>
+      <button class="btn btn-wa" data-wa-icon type="submit"><span lang="es">Confirmar por WhatsApp</span><span lang="en">Confirm via WhatsApp</span></button>
+    </form>
+  </div>
+</section>
+
+<section id="qr">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow"><span lang="es">Menú QR para mesas</span><span lang="en">Table QR menu</span></span>
+      <h2><span lang="es">Escanea y ordena desde tu mesa</span><span lang="en">Scan and order from your table</span></h2>
+      <p class="muted"><span lang="es">Cada mesa tiene su código. El menú se actualiza al instante: precios, platillos agotados y especiales del día, sin reimprimir nada.</span><span lang="en">Every table has its own code. The menu updates instantly — prices, sold-out dishes and daily specials — with nothing to reprint.</span></p>
+      <div class="field" style="max-width:220px"><label><span lang="es">Mesa</span><span lang="en">Table</span></label><select id="tb"></select></div>
+    </div>
+    <div style="text-align:center" class="rv"><div class="qr" id="qrc"></div><p class="muted" style="font-size:.85rem;margin-top:12px" id="qrl"></p></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Marea Alta · Bucerías, Nayarit</span><span><span lang="es">Negocio ficticio: demostración de</span><span lang="en">Fictional business: a demo by</span> VILLEDA Hospitality &amp; Tourism</span></div></footer>
+
+<button class="bag" id="bag" type="button"></button>
+<div class="modal" id="om"><div class="sheet od" style="max-width:520px;padding:28px"><button class="x" aria-label="Cerrar">×</button><div id="omc"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/demo.js"></script>
+<script>
+const U = (id, w = 300) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${w}&q=70&auto=format&fit=crop`;
+const CAT = [
+  ['ent', {es: 'Entradas', en: 'Starters'}], ['mar', {es: 'Mariscos', en: 'Seafood'}], ['tac', {es: 'Tacos', en: 'Tacos'}],
+  ['ver', {es: 'Del huerto', en: 'From the garden'}], ['beb', {es: 'Mixología', en: 'Cocktails'}], ['pos', {es: 'Postres', en: 'Desserts'}]
+];
+const TAGS = {v: {es: 'Vegetariano', en: 'Vegetarian'}, gf: {es: 'Sin gluten', en: 'Gluten-free'}, hot: {es: '🌶 Picante', en: '🌶 Spicy'}, star: {es: '★ De la casa', en: '★ House favorite'}};
+// Menú de ejemplo (ficticio). Precios MXN.
+const M = [
+  {c: 'ent', p: 185, t: ['gf'], n: {es: 'Guacamole con chicharrón de pescado', en: 'Guacamole with crispy fish skin'}, d: {es: 'Aguacate, chile serrano, cilantro y totopos de la casa.', en: 'Avocado, serrano chile, cilantro and house chips.'}},
+  {c: 'ent', p: 165, t: ['star'], img: '1504674900247-0877df9cc836', n: {es: 'Tostadas de marlin ahumado', en: 'Smoked marlin tostadas'}, d: {es: 'Marlin guisado, mayonesa de chipotle y aguacate.', en: 'Stewed smoked marlin, chipotle mayo and avocado.'}},
+  {c: 'ent', p: 210, t: ['gf'], n: {es: 'Ceviche estilo Nayarit', en: 'Nayarit-style ceviche'}, d: {es: 'Pescado molido, zanahoria, pepino y limón.', en: 'Finely minced fish, carrot, cucumber and lime.'}},
+  {c: 'mar', p: 265, t: ['hot', 'gf', 'star'], img: '1559847844-5315695dadae', n: {es: 'Aguachile verde de camarón', en: 'Green shrimp aguachile'}, d: {es: 'Camarón crudo, chile serrano, pepino y cebolla morada.', en: 'Raw shrimp, serrano chile, cucumber and red onion.'}},
+  {c: 'mar', p: 590, t: ['star', 'gf'], img: '1615141982883-c7ad0e69fd62', n: {es: 'Pescado zarandeado (1 kg)', en: 'Zarandeado grilled fish (1 kg)'}, d: {es: 'Huachinango a la leña con adobo de la casa. Para 2–3 personas.', en: 'Wood-fired red snapper in house adobo. Serves 2–3.'}},
+  {c: 'mar', p: 320, t: ['hot'], n: {es: 'Camarones a la diabla', en: 'Shrimp a la diabla'}, d: {es: 'En salsa de chiles secos, con arroz y ensalada.', en: 'In dried-chile sauce, with rice and salad.'}},
+  {c: 'mar', p: 360, t: ['gf'], n: {es: 'Pulpo zarandeado', en: 'Grilled octopus'}, d: {es: 'Pulpo a las brasas, papas cambray y alioli de ajo negro.', en: 'Charcoal octopus, baby potatoes and black-garlic aioli.'}},
+  {c: 'tac', p: 215, t: ['star'], img: '1565299585323-38d6b0865b47', n: {es: 'Tacos gobernador (3)', en: 'Gobernador tacos (3)'}, d: {es: 'Camarón, queso gratinado y chile poblano.', en: 'Shrimp, melted cheese and poblano pepper.'}},
+  {c: 'tac', p: 175, t: [], img: '1551504734-5ee1c4a1479b', n: {es: 'Tacos de pescado estilo Baja (3)', en: 'Baja-style fish tacos (3)'}, d: {es: 'Pescado capeado, col morada y crema de chipotle.', en: 'Battered fish, purple cabbage and chipotle cream.'}},
+  {c: 'tac', p: 165, t: ['v'], n: {es: 'Tacos de coliflor al pastor (3)', en: 'Al pastor cauliflower tacos (3)'}, d: {es: 'Coliflor adobada, piña asada y cebolla.', en: 'Marinated cauliflower, grilled pineapple and onion.'}},
+  {c: 'ver', p: 195, t: ['v', 'gf'], img: '1546069901-ba9599a7e63c', n: {es: 'Bowl de quinoa y aguacate', en: 'Quinoa & avocado bowl'}, d: {es: 'Quinoa, mango, jícama, pepitas y vinagreta de jamaica.', en: 'Quinoa, mango, jicama, pepitas and hibiscus vinaigrette.'}},
+  {c: 'beb', p: 145, t: ['star'], img: '1551024709-8f23befc6f87', n: {es: 'Margarita de tamarindo', en: 'Tamarind margarita'}, d: {es: 'Tequila blanco, tamarindo y escarchado de chile.', en: 'Blanco tequila, tamarind and chile-salt rim.'}},
+  {c: 'beb', p: 165, t: [], n: {es: 'Mezcalita de maracuyá', en: 'Passion fruit mezcalita'}, d: {es: 'Mezcal joven, maracuyá y hierbabuena.', en: 'Young mezcal, passion fruit and mint.'}},
+  {c: 'beb', p: 120, t: [], n: {es: 'Raicilla de la sierra (copa)', en: 'Mountain raicilla (glass)'}, d: {es: 'Destilado de agave de la región, con naranja y sal de gusano.', en: 'Local agave spirit, with orange and worm salt.'}},
+  {c: 'beb', p: 55, t: ['v', 'gf'], n: {es: 'Agua fresca del día', en: 'Agua fresca of the day'}, d: {es: 'Pregunta por el sabor de hoy.', en: 'Ask about today\'s flavor.'}},
+  {c: 'pos', p: 115, t: ['v'], n: {es: 'Pay de limón', en: 'Key lime pie'}, d: {es: 'Con merengue tostado.', en: 'With toasted meringue.'}},
+  {c: 'pos', p: 125, t: ['v', 'gf'], n: {es: 'Plátano flameado', en: 'Flambéed plantain'}, d: {es: 'Con helado de coco y cajeta.', en: 'With coconut ice cream and cajeta.'}}
+];
+M.forEach((m, i) => m.id = i);
+let cat = 'all', q = '', diet = new Set();
+const bag = new Map();
+const $ = id => document.getElementById(id);
+
+function renderTabs() {
+  $('tabs').innerHTML = `<button type="button" class="chip ${cat === 'all' ? 'on' : ''}" data-c="all">${VD.t({es: 'Todo', en: 'All'})}</button>` + CAT.map(([k, l]) => `<button type="button" class="chip ${cat === k ? 'on' : ''}" data-c="${k}">${VD.t(l)}</button>`).join('');
+  $('diet').innerHTML = ['v', 'gf', 'hot'].map(k => `<button type="button" class="chip" data-t="${k}" aria-pressed="${diet.has(k)}">${VD.t(TAGS[k])}</button>`).join('');
+}
+function renderMenu() {
+  const s = q.toLowerCase();
+  const html = CAT.filter(([k]) => cat === 'all' || cat === k).map(([k, l]) => {
+    const items = M.filter(m => m.c === k && [...diet].every(t => m.t.includes(t)) && (!s || (m.n.es + m.n.en + m.d.es + m.d.en).toLowerCase().includes(s)));
+    if (!items.length) return '';
+    return `<h3>${VD.t(l)}</h3>` + items.map(m => `<div class="dish">${m.img ? `<img loading="lazy" src="${U(m.img, 200)}" alt="">` : '<span class="ph0"></span>'}
+      <div><h4>${VD.t(m.n)}</h4><p>${VD.t(m.d)}</p>${m.t.map(t => `<span class="tg">${VD.t(TAGS[t])}</span>`).join('')}</div>
+      <div class="rt"><div class="pr">$${m.p}</div><button type="button" class="add ${bag.has(m.id) ? 'in' : ''}" data-add="${m.id}" aria-label="Agregar">${bag.has(m.id) ? bag.get(m.id) : '+'}</button></div></div>`).join('');
+  }).join('');
+  $('mn').innerHTML = html || `<p class="muted" style="padding:40px 0">${VD.t({es: 'No encontramos platillos con esa búsqueda.', en: 'No dishes match your search.'})}</p>`;
+  renderBag();
+}
+const tot = () => [...bag].reduce((s, [id, n]) => s + M[id].p * n, 0);
+const count = () => [...bag.values()].reduce((a, b) => a + b, 0);
+function renderBag() {
+  const n = count();
+  $('bag').classList.toggle('show', n > 0);
+  $('bag').textContent = `${VD.t({es: 'Mi orden', en: 'My order'})} · ${n} · $${tot().toLocaleString('es-MX')}`;
+}
+function renderOrder() {
+  if (!count()) { VD.closeModal($('om')); return; }
+  $('omc').innerHTML = `<h3 style="font-size:1.6rem">${VD.t({es: 'Mi orden', en: 'My order'})}</h3>` +
+    [...bag].map(([id, n]) => `<div class="it"><div>${VD.t(M[id].n)}<br><small class="muted">$${M[id].p} c/u</small></div><div class="q"><button type="button" data-q="${id}" data-d="-1">−</button><b>${n}</b><button type="button" data-q="${id}" data-d="1">+</button></div></div>`).join('') +
+    `<div class="it" style="border:0;font:600 1.3rem var(--serif)"><span>Total</span><span>$${tot().toLocaleString('es-MX')} MXN</span></div>
+    <div class="chips" id="ot" style="margin:8px 0 16px"><button type="button" class="chip" aria-pressed="true" data-o="llevar">${VD.t({es: 'Para llevar', en: 'Takeout'})}</button><button type="button" class="chip" aria-pressed="false" data-o="domicilio">${VD.t({es: 'A domicilio', en: 'Delivery'})}</button></div>
+    <button type="button" class="btn btn-wa" style="width:100%" id="send">${VD.icon.wa}${VD.t({es: 'Enviar pedido por WhatsApp', en: 'Send order via WhatsApp'})}</button>
+    <p class="muted" style="font-size:.8rem;margin:12px 0 0">${VD.t({es: 'En el restaurante, muestra esta lista a tu mesero.', en: 'Dining in? Just show this list to your server.'})}</p>`;
+}
+function renderQR() {
+  const t = $('tb').value || '1';
+  const url = location.href.split('#')[0].split('?')[0] + '?mesa=' + t + (VD.lang === 'en' ? '&lang=en' : '') + '#menu';
+  $('qrc').innerHTML = '';
+  if (window.QRCode) new QRCode($('qrc'), {text: url, width: 360, height: 360, colorDark: '#14110D', colorLight: '#ffffff'});
+  else $('qrc').textContent = url;
+  $('qrl').textContent = VD.t({es: `Mesa ${t} · imprime y pega en la mesa`, en: `Table ${t} · print and place on the table`});
+}
+function fillSelects() {
+  const keep = id => $(id).value;
+  const h = keep('rh'), p = keep('rp'), zi = $('rz').selectedIndex, tb = keep('tb');
+  $('rh').innerHTML = ['13:00', '14:30', '16:00', '17:30', '18:30', '19:30', '20:30', '21:30'].map(x => `<option>${x}</option>`).join('');
+  $('rp').innerHTML = Array.from({length: 12}, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+  $('rz').innerHTML = [{es: 'Frente al mar', en: 'Oceanfront'}, {es: 'Terraza', en: 'Terrace'}, {es: 'Interior', en: 'Indoors'}].map(x => `<option>${VD.t(x)}</option>`).join('');
+  $('tb').innerHTML = Array.from({length: 20}, (_, i) => `<option>${i + 1}</option>`).join('');
+  $('rh').value = h || '18:30'; $('rp').value = p || '2'; $('rz').selectedIndex = Math.max(0, zi); $('tb').value = tb || '1';
+}
+const all = () => { renderTabs(); renderMenu(); fillSelects(); renderQR(); if ($('om').classList.contains('open')) renderOrder(); };
+
+document.addEventListener('DOMContentLoaded', () => {
+  $('rd').min = new Date().toISOString().slice(0, 10);
+  $('photos').innerHTML = ['1517248135467-4c7edcad34c4', '1559847844-5315695dadae', '1555396273-367ea4eb4db5', '1551024709-8f23befc6f87'].map(i => `<img loading="lazy" src="${U(i, 500)}" alt="">`).join('');
+  all(); VD.onLang(all);
+  const mesa = new URLSearchParams(location.search).get('mesa');
+  if (mesa) VD.toast(VD.t({es: `Bienvenido · Mesa ${mesa}`, en: `Welcome · Table ${mesa}`}));
+  $('tabs').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; renderTabs(); renderMenu(); };
+  $('diet').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; diet.has(t) ? diet.delete(t) : diet.add(t); b.setAttribute('aria-pressed', diet.has(t)); renderMenu(); };
+  $('srch').oninput = e => { q = e.target.value.trim(); renderMenu(); };
+  $('mn').onclick = e => { const b = e.target.closest('[data-add]'); if (!b) return; const id = +b.dataset.add; bag.set(id, (bag.get(id) || 0) + 1); renderMenu(); VD.toast(VD.t({es: 'Agregado a tu orden', en: 'Added to your order'})); };
+  $('bag').onclick = () => { renderOrder(); VD.openModal('om'); };
+  $('omc').addEventListener('click', e => {
+    const b = e.target.closest('[data-q]');
+    if (b) { const id = +b.dataset.q, n = (bag.get(id) || 0) + +b.dataset.d; n > 0 ? bag.set(id, n) : bag.delete(id); renderMenu(); renderOrder(); return; }
+    const o = e.target.closest('[data-o]');
+    if (o) { $('ot').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === o)); return; }
+    if (e.target.closest('#send')) {
+      const kind = $('ot').querySelector('[aria-pressed=true]').dataset.o, en = VD.lang === 'en';
+      const lines = [...bag].map(([id, n]) => `• ${n} × ${VD.t(M[id].n)} ($${M[id].p * n})`).join('\n');
+      VD.wa((en ? `Hi! New ${kind === 'llevar' ? 'takeout' : 'delivery'} order:\n` : `¡Hola! Pedido ${kind === 'llevar' ? 'para llevar' : 'a domicilio'}:\n`) + lines + `\nTotal: $${tot().toLocaleString('es-MX')} MXN` + (kind === 'domicilio' ? (en ? '\nAddress: ' : '\nDirección: ') : ''));
+    }
+  });
+  $('tb').onchange = renderQR;
+  $('rf').onsubmit = e => {
+    e.preventDefault();
+    const en = VD.lang === 'en', o = $('ro').value.trim();
+    VD.wa(en
+      ? `Hi! I'd like to book a table at Marea Alta.\nName: ${$('rn').value.trim()}\nDate: ${VD.fmtDate($('rd').value)} at ${$('rh').value}\nGuests: ${$('rp').value}\nArea: ${$('rz').value}${o ? '\nOccasion: ' + o : ''}`
+      : `¡Hola! Quiero reservar en Marea Alta.\nNombre: ${$('rn').value.trim()}\nFecha: ${VD.fmtDate($('rd').value)} a las ${$('rh').value}\nPersonas: ${$('rp').value}\nZona: ${$('rz').value}${o ? '\nOcasión: ' + o : ''}`);
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VILLEDA Hospitality &amp; Tourism</title>
+<meta name="description" content="Soluciones digitales para hoteles, villas, tours, inmobiliarias y restaurantes en Puerto Vallarta y Riviera Nayarit.">
+<meta property="og:title" content="VILLEDA Hospitality & Tourism">
+<meta property="og:description" content="Digital solutions for extraordinary destinations. Puerto Vallarta · Riviera Nayarit.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=70&auto=format&fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+:root{--ac:#C9A15B;--ink:#0D1B1E;--bg:#F7F5F0;--card:#fff;--line:#E4DFD5;--muted:#5F6A6C;--r:20px}
+.hero{min-height:94svh}
+.hero::after{background:linear-gradient(180deg,rgba(13,27,30,.55),rgba(13,27,30,.2) 40%,rgba(13,27,30,.88))}
+.hero h1{font-weight:400}
+.hero h1 em{font-style:italic;color:#E6C98F}
+.verts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 30px;font-size:.88rem;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.demos{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(max-width:760px){.demos{grid-template-columns:1fr}}
+.demo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;color:#fff;text-decoration:none;display:flex;align-items:flex-end;isolation:isolate}
+.demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s}
+.demo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.82))}
+.demo:hover img{transform:scale(1.05)}
+.demo .bd{padding:26px;width:100%}
+.demo h3{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:6px}
+.demo .ft{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.demo .ft span{font-size:.74rem;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);padding:5px 9px;border-radius:6px}
+.demo .go{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.demo .go b{background:var(--ac);color:#111;padding:8px 14px;border-radius:999px;font-size:.85rem}
+.price{width:100%;border-collapse:collapse;font-size:.95rem}
+.price td{padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.price td:last-child{text-align:right;white-space:nowrap;font:600 1.1rem 'Fraunces',serif}
+.price small{color:var(--muted);display:block}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.steps div{padding:24px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.steps div::before{counter-increment:s;content:"0" counter(s);font:400 2.2rem/1 'Fraunces',serif;color:var(--ac);display:block;margin-bottom:12px}
+.cta{background:var(--ink);color:#F1EDE4;border-radius:28px;padding:clamp(32px,6vw,70px);text-align:center}
+.cta .muted{color:#A9B4B5}
+</style>
+</head>
+<body data-wa="" data-no-badge>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">VILLEDA <span style="font:600 .7rem Inter;letter-spacing:.2em;opacity:.8">HOSPITALITY</span></a>
+    <div class="nav-links">
+      <a class="hide-m" href="#demos">Demos</a>
+      <a class="hide-m" href="#precios"><span lang="es">Precios</span><span lang="en">Pricing</span></a>
+      <div data-lang-switch></div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=2000&q=72&auto=format&fit=crop" alt="Resort frente al mar">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#E6C98F">VILLEDA Inc. · Hospitality &amp; Tourism</span>
+    <h1><span lang="es">Soluciones digitales para destinos <em>extraordinarios</em>.</span><span lang="en">Digital solutions for <em>extraordinary</em> destinations.</span></h1>
+    <div class="verts"><span>Hotels &amp; Villas</span><span>Tours &amp; Experiences</span><span>Real Estate</span><span>Restaurants</span></div>
+    <p class="lead"><span lang="es">Páginas bilingües, catálogos y reservaciones por WhatsApp para negocios turísticos de Puerto Vallarta y Riviera Nayarit. Listas en días, no en meses.</span><span lang="en">Bilingual websites, catalogs and WhatsApp bookings for tourism businesses in Puerto Vallarta and Riviera Nayarit. Live in days, not months.</span></p>
+    <a class="btn btn-ac" href="#demos" style="color:#111"><span lang="es">Ver demos en vivo</span><span lang="en">See live demos</span></a>
+  </div>
+</header>
+
+<section id="demos">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Demos interactivas</span><span lang="en">Interactive demos</span></span>
+    <h2 style="max-width:720px"><span lang="es">Pruébalas desde tu celular. Así se vería tu negocio.</span><span lang="en">Try them on your phone. This is how your business could look.</span></h2>
+    <div class="demos" style="margin-top:32px">
+      <a class="demo rv" href="villa.html"><img loading="lazy" src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1100&q=70&auto=format&fit=crop" alt="">
+        <div class="bd"><small style="opacity:.8"><span lang="es">Rentas vacacionales y villas</span><span lang="en">Vacation rentals & villas</span></small><h3>Villa Ámbar</h3>
+        <div class="ft"><span lang="es">Calendario de disponibilidad</span><span lang="en">Availability calendar</span><span lang="es">Cotización automática</span><span lang="en">Instant quote</span><span lang="es">Guía del huésped</span><span lang="en">Guest guide</span><span>ES / EN</span></div>
+        <div class="go"><span><span lang="es">Desde</span><span lang="en">From</span> $5,990 MXN</span><b><span lang="es">Abrir demo</span><span lang="en">Open demo</span> →</b></div></div></a>
+      <a class="demo rv" href="inmobiliaria.html"><img loading="lazy" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1100&q=70&auto=format&fit=crop" alt="">
+        <div class="bd"><small style="opacity:.8"><span lang="es">Inmobiliarias</span><span lang="en">Real estate</span></small><h3>Costa Viva Realty</h3>
+        <div class="ft"><span lang="es">Filtros por zona y precio</span><span lang="en">Area & price filters</span><span lang="es">Fichas con galería</span><span lang="en">Listing pages</span><span lang="es">Retorno por renta</span><span lang="en">Rental ROI</span><span>USD / MXN</span></div>
+        <div class="go"><span><span lang="es">Desde</span><span lang="en">From</span> $6,990 MXN</span><b><span lang="es">Abrir demo</span><span lang="en">Open demo</span> →</b></div></div></a>
+      <a class="demo rv" href="tours.html"><img loading="lazy" src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=1100&q=70&auto=format&fit=crop" alt="">
+        <div class="bd"><small style="opacity:.8"><span lang="es">Tours, yates y experiencias</span><span lang="en">Tours, yachts & experiences</span></small><h3>Mar Abierto</h3>
+        <div class="ft"><span lang="es">Catálogo con filtros</span><span lang="en">Filterable catalog</span><span lang="es">Cotizador por persona</span><span lang="en">Per-guest pricing</span><span lang="es">Paquetes</span><span lang="en">Bundles</span><span>ES / EN</span></div>
+        <div class="go"><span><span lang="es">Desde</span><span lang="en">From</span> $4,990 MXN</span><b><span lang="es">Abrir demo</span><span lang="en">Open demo</span> →</b></div></div></a>
+      <a class="demo rv" href="restaurante.html"><img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1100&q=70&auto=format&fit=crop" alt="">
+        <div class="bd"><small style="opacity:.8"><span lang="es">Restaurantes y bares</span><span lang="en">Restaurants & bars</span></small><h3>Marea Alta</h3>
+        <div class="ft"><span lang="es">Menú digital bilingüe</span><span lang="en">Bilingual digital menu</span><span lang="es">QR por mesa</span><span lang="en">Per-table QR</span><span lang="es">Pedidos y reservas</span><span lang="en">Orders & bookings</span></div>
+        <div class="go"><span><span lang="es">Desde</span><span lang="en">From</span> $1,490 MXN</span><b><span lang="es">Abrir demo</span><span lang="en">Open demo</span> →</b></div></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="precios" style="padding-top:0">
+  <div class="wrap" style="max-width:860px">
+    <span class="eyebrow"><span lang="es">Precios</span><span lang="en">Pricing</span></span>
+    <h2><span lang="es">Precios claros, sin mensualidades obligatorias.</span><span lang="en">Clear pricing, no mandatory monthly fees.</span></h2>
+    <table class="price" style="margin-top:22px">
+      <tr><td><b><span lang="es">Página para renta vacacional</span><span lang="en">Vacation rental website</span></b><small><span lang="es">Galería, disponibilidad, cotización y WhatsApp</span><span lang="en">Gallery, availability, quote and WhatsApp</span></small></td><td>$5,990</td></tr>
+      <tr><td><b><span lang="es">Catálogo inmobiliario</span><span lang="en">Real estate catalog</span></b><small><span lang="es">Propiedades, filtros, fichas y captación de compradores</span><span lang="en">Listings, filters, detail pages and buyer leads</span></small></td><td>$6,990</td></tr>
+      <tr><td><b><span lang="es">Tours y yates</span><span lang="en">Tours & yachts</span></b><small><span lang="es">Catálogo de experiencias, paquetes y solicitudes</span><span lang="en">Experience catalog, bundles and booking requests</span></small></td><td>$4,990</td></tr>
+      <tr><td><b><span lang="es">Página para bodas y eventos</span><span lang="en">Wedding & event page</span></b><small><span lang="es">Confirmación de asistencia, itinerario y galería</span><span lang="en">RSVP, itinerary and gallery</span></small></td><td>$1,990</td></tr>
+      <tr><td><b><span lang="es">Menú digital bilingüe + QR</span><span lang="en">Bilingual digital menu + QR</span></b><small><span lang="es">Entrega express</span><span lang="en">Express delivery</span></small></td><td>$1,490</td></tr>
+      <tr><td><b><span lang="es">Guía digital para huéspedes</span><span lang="en">Digital guest guide</span></b><small><span lang="es">Llegada, Wi-Fi, reglas y recomendaciones</span><span lang="en">Arrival, Wi-Fi, rules and local tips</span></small></td><td>$990</td></tr>
+    </table>
+    <p class="muted" style="font-size:.85rem;margin-top:14px"><span lang="es">Precios en MXN. Páginas web: 60% de anticipo y 40% a la entrega. Menús y guías: pago completo. Hosting, dominio, pagos en línea y calendarios sincronizados se cotizan aparte.</span><span lang="en">Prices in MXN. Websites: 60% deposit, 40% on delivery. Menus and guides: paid in full. Hosting, domain, online payments and calendar sync are quoted separately.</span></p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Cómo trabajamos</span><span lang="en">How we work</span></span>
+    <div class="steps" style="margin-top:18px">
+      <div class="rv"><h3><span lang="es">Demo</span><span lang="en">Demo</span></h3><p class="muted"><span lang="es">Te mostramos cómo se vería tu negocio, sin compromiso.</span><span lang="en">We show you how your business would look, no strings attached.</span></p></div>
+      <div class="rv"><h3><span lang="es">Anticipo</span><span lang="en">Deposit</span></h3><p class="muted"><span lang="es">Apartas con 60% y nos compartes fotos, textos y precios.</span><span lang="en">Book with 60% and share your photos, copy and prices.</span></p></div>
+      <div class="rv"><h3><span lang="es">Entrega</span><span lang="en">Delivery</span></h3><p class="muted"><span lang="es">En 5 a 7 días hábiles, con una ronda de ajustes.</span><span lang="en">In 5 to 7 business days, with one round of changes.</span></p></div>
+      <div class="rv"><h3><span lang="es">En línea</span><span lang="en">Live</span></h3><p class="muted"><span lang="es">Publicamos, te enseñamos a usarla y liquidas el 40%.</span><span lang="en">We launch, train you and you pay the final 40%.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap cta rv">
+    <h2><span lang="es">¿Quieres ver tu negocio así?</span><span lang="en">Want your business to look like this?</span></h2>
+    <p class="muted" style="max-width:560px;margin:0 auto 26px"><span lang="es">Escríbenos y en 48 horas te enviamos una propuesta visual adaptada a tu negocio.</span><span lang="en">Message us and within 48 hours we'll send a visual proposal tailored to your business.</span></p>
+    <button class="btn btn-wa" type="button" data-wa-icon id="cta"><span lang="es">Hablar por WhatsApp</span><span lang="en">Chat on WhatsApp</span></button>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>VILLEDA Inc. · Nayarit, México</span><span>Puerto Vallarta · Riviera Nayarit · Guadalajara · Mazatlán</span></div></footer>
+
+<script src="assets/demo.js"></script>
+<script>
+document.getElementById('cta').onclick = () => VD.wa(VD.lang === 'en'
+  ? "Hi VILLEDA! I saw your Hospitality & Tourism demos and I'd like a proposal for my business."
+  : '¡Hola VILLEDA! Vi sus demos de Hospitality & Tourism y quiero una propuesta para mi negocio.');
+</script>
+</body>
+</html>

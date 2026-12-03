@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Costa Viva Realty</title>
+<meta name="description" content="Demo de catálogo inmobiliario: filtros, fichas, favoritos, retorno por renta y captación por WhatsApp. ES/EN.">
+<meta property="og:title" content="Costa Viva Realty — Demo VILLEDA">
+<meta property="og:image" content="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=70&auto=format&fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+:root{--ac:#0F5C6E;--ink:#0E1A1F;--bg:#F6F8F8;--card:#fff;--line:#DFE6E8;--muted:#5D6B70;--serif:'DM Serif Display',Georgia,serif;--r:16px}
+h1,h2{font-weight:400}
+.hero{min-height:88svh;align-items:center;padding-top:80px}
+.search{margin-top:28px;background:#fff;color:var(--ink);border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;max-width:860px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.search select{border:0;background:#F1F4F5}
+@media(max-width:760px){.search{grid-template-columns:1fr 1fr}.search .btn{grid-column:1/-1}}
+.stats{display:flex;gap:clamp(20px,5vw,56px);margin-top:34px;flex-wrap:wrap}
+.stats b{display:block;font:400 2.2rem/1 var(--serif)}
+.stats small{opacity:.8}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%}
+@media(max-width:900px){.filters{grid-template-columns:1fr 1fr}}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+@media(max-width:360px){.list{grid-template-columns:1fr}}
+.prop{cursor:pointer;transition:transform .3s,box-shadow .3s;position:relative}
+.prop:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,26,31,.12)}
+.prop .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.prop .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.prop:hover .ph img{transform:scale(1.05)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--ink);padding:6px 10px;border-radius:8px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tag.new{background:var(--ac);color:#fff}
+.fav{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:18px;line-height:1;color:#C0392B}
+.prop .bd{padding:18px}
+.prop .pr{font:700 1.35rem/1 Inter,sans-serif;margin-bottom:6px}
+.prop .sp{display:flex;gap:14px;color:var(--muted);font-size:.86rem;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
+.fic{display:grid;grid-template-columns:1.35fr 1fr}
+@media(max-width:820px){.fic{grid-template-columns:1fr}}
+.fic .main{aspect-ratio:4/3;object-fit:cover;width:100%}
+.thumbs{display:flex;gap:6px;padding:6px}
+.thumbs img{width:33%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.7}
+.thumbs img.on{opacity:1;outline:2px solid var(--ac)}
+.fic .info{padding:26px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.kv div{background:#F1F4F5;border-radius:10px;padding:10px 12px;font-size:.85rem}
+.kv b{display:block;font-size:1rem}
+.roi{background:#E8F2F3;border-radius:12px;padding:14px;font-size:.88rem;margin-bottom:16px}
+.roi b{color:var(--ac)}
+.sell{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.sell img{border-radius:var(--r);aspect-ratio:5/4;object-fit:cover}
+@media(max-width:820px){.sell{grid-template-columns:1fr}}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.zone{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;cursor:pointer;color:#fff;border:0;padding:0}
+.zone img{width:100%;height:100%;object-fit:cover}
+.zone span{position:absolute;inset:auto 0 0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.7));text-align:left;font-weight:600}
+.cur{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.cur button{border:0;background:transparent;padding:9px 14px;cursor:pointer;font:600 .8rem Inter,sans-serif;color:var(--ink)}
+.cur button.on{background:var(--ink);color:#fff}
+</style>
+</head>
+<body data-wa="">
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Costa Viva <span style="font-family:Inter;font-size:.8rem;font-weight:600;letter-spacing:.14em">REALTY</span></a>
+    <div class="nav-links">
+      <a class="hide-m" href="#propiedades"><span lang="es">Propiedades</span><span lang="en">Listings</span></a>
+      <a class="hide-m" href="#zonas"><span lang="es">Zonas</span><span lang="en">Areas</span></a>
+      <a class="hide-m" href="#vender"><span lang="es">Vender</span><span lang="en">Sell</span></a>
+      <div data-lang-switch></div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=2000&q=72&auto=format&fit=crop" alt="Casa moderna con alberca">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#9ED8E3">Puerto Vallarta · Riviera Nayarit</span>
+    <h1 style="max-width:820px"><span lang="es">Tu casa frente al Pacífico empieza aquí.</span><span lang="en">Your home on the Pacific starts here.</span></h1>
+    <p class="lead"><span lang="es">Casas, condominios y terrenos verificados en Vallarta, Nuevo Vallarta, Bucerías, Sayulita y Punta de Mita.</span><span lang="en">Verified homes, condos and lots in Vallarta, Nuevo Vallarta, Bucerías, Sayulita and Punta de Mita.</span></p>
+    <form class="search" id="hs">
+      <select id="hz"></select>
+      <select id="ht"></select>
+      <select id="ho"></select>
+      <button class="btn btn-ac" type="submit"><span lang="es">Buscar</span><span lang="en">Search</span></button>
+    </form>
+    <div class="stats">
+      <div><b>140+</b><small><span lang="es">propiedades vendidas</span><span lang="en">homes sold</span></small></div>
+      <div><b>12</b><small><span lang="es">años en la bahía</span><span lang="en">years in the bay</span></small></div>
+      <div><b>ES · EN</b><small><span lang="es">atención bilingüe</span><span lang="en">bilingual service</span></small></div>
+    </div>
+  </div>
+</header>
+
+<section id="propiedades">
+  <div class="wrap">
+    <div class="bar">
+      <div><span class="eyebrow"><span lang="es">Catálogo</span><span lang="en">Listings</span></span><h2 style="margin:0"><span id="count"></span></h2></div>
+      <div class="cur" id="cur"><button type="button" data-c="usd" class="on">USD</button><button type="button" data-c="mxn">MXN</button></div>
+    </div>
+    <div class="filters" style="margin-bottom:26px">
+      <div><label><span lang="es">Zona</span><span lang="en">Area</span></label><select id="fz"></select></div>
+      <div><label><span lang="es">Tipo</span><span lang="en">Type</span></label><select id="ft"></select></div>
+      <div><label><span lang="es">Operación</span><span lang="en">Listing</span></label><select id="fo"></select></div>
+      <div><label><span lang="es">Recámaras</span><span lang="en">Bedrooms</span></label><select id="fb"></select></div>
+      <div><label><span lang="es">Ordenar</span><span lang="en">Sort</span></label><select id="fs"></select></div>
+    </div>
+    <div class="chips" style="margin-bottom:22px"><button type="button" class="chip" id="onlyFav" aria-pressed="false">♥ <span lang="es">Mis favoritos</span><span lang="en">My favorites</span></button></div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section id="zonas" style="background:#EAF0F1">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Explora por zona</span><span lang="en">Explore by area</span></span>
+    <h2><span lang="es">Seis destinos, un mismo equipo.</span><span lang="en">Six destinations, one team.</span></h2>
+    <div class="zones" id="zones" style="margin-top:26px"></div>
+  </div>
+</section>
+
+<section id="vender">
+  <div class="wrap sell">
+    <img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1100&q=70&auto=format&fit=crop" alt="">
+    <div class="rv">
+      <span class="eyebrow"><span lang="es">¿Quieres vender o rentar?</span><span lang="en">Selling or renting out?</span></span>
+      <h2><span lang="es">Recibe una opinión de valor sin costo en 48 horas.</span><span lang="en">Get a free valuation within 48 hours.</span></h2>
+      <p class="muted"><span lang="es">Fotografía profesional, publicación bilingüe y compradores de México, Estados Unidos y Canadá.</span><span lang="en">Professional photography, bilingual listings and buyers from Mexico, the US and Canada.</span></p>
+      <form id="sf">
+        <div class="row2">
+          <div class="field"><label><span lang="es">Nombre</span><span lang="en">Name</span></label><input id="sn" required autocomplete="name"></div>
+          <div class="field"><label><span lang="es">Zona</span><span lang="en">Area</span></label><select id="sz"></select></div>
+        </div>
+        <div class="field"><label><span lang="es">Describe tu propiedad</span><span lang="en">Describe your property</span></label><input id="sd" data-ph-es="Ej. Casa 3 rec, alberca, 250 m²" data-ph-en="E.g. 3-bed house, pool, 250 m²"></div>
+        <button class="btn btn-wa" data-wa-icon type="submit"><span lang="es">Solicitar valuación</span><span lang="en">Request valuation</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Costa Viva Realty · Bahía de Banderas</span><span><span lang="es">Negocio y propiedades ficticios: demostración de</span><span lang="en">Fictional business and listings: a demo by</span> VILLEDA Hospitality &amp; Tourism</span></div></footer>
+
+<div class="modal" id="pm"><div class="sheet"><button class="x" aria-label="Cerrar">×</button><div id="pmc"></div></div></div>
+
+<script src="assets/demo.js"></script>
+<script>
+const U = (id, w = 900) => `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+const FX = 18.5; // tipo de cambio de referencia
+const ZONES = {pv: 'Puerto Vallarta', nv: 'Nuevo Vallarta', bu: 'Bucerías', sa: 'Sayulita', pm: 'Punta de Mita', sp: 'San Pancho'};
+const ZIMG = {pv: '1571896349842-33c89424de2d', nv: '1540541338287-41700207dee6', bu: '1519046904884-53103b34b206', sa: '1502680390469-be75c86b636f', pm: '1582719508461-905c673771fd', sp: '1507525428034-b723cf961d3e'};
+const TYPES = {casa: {es: 'Casa', en: 'House'}, depto: {es: 'Condominio', en: 'Condo'}, villa: {es: 'Villa', en: 'Villa'}, terreno: {es: 'Terreno', en: 'Lot'}};
+const OPS = {venta: {es: 'Venta', en: 'For sale'}, renta: {es: 'Renta mensual', en: 'Monthly rent'}};
+// Propiedades de ejemplo (ficticias). price en USD; renta = USD/mes; nightly = tarifa vacacional estimada.
+const P = [
+  {id: 'CV-101', z: 'pm', t: 'villa', o: 'venta', price: 1850000, bd: 5, ba: 5.5, m2: 620, lot: 1100, nightly: 950, nw: true, img: ['1613490493576-7fde63acd811', '1600607687939-ce8a6c25118c', '1631049307264-da0ec9d70304'], ti: {es: 'Villa frente al mar con alberca infinita', en: 'Oceanfront villa with infinity pool'}},
+  {id: 'CV-102', z: 'nv', t: 'depto', o: 'venta', price: 489000, bd: 3, ba: 3, m2: 190, nightly: 320, img: ['1545324418-cc1a3fa10c00', '1560448204-e02f11c3d0e2', '1540541338287-41700207dee6'], ti: {es: 'Condominio con vista a la marina', en: 'Condo with marina views'}},
+  {id: 'CV-103', z: 'pv', t: 'depto', o: 'venta', price: 365000, bd: 2, ba: 2, m2: 128, nightly: 210, nw: true, img: ['1502672260266-1c1ef2d93688', '1560448204-e02f11c3d0e2', '1571896349842-33c89424de2d'], ti: {es: 'Departamento en Zona Romántica', en: 'Condo in the Romantic Zone'}},
+  {id: 'CV-104', z: 'bu', t: 'casa', o: 'venta', price: 620000, bd: 4, ba: 3.5, m2: 310, lot: 420, nightly: 380, img: ['1564013799919-ab600027ffc6', '1600210492486-724fe5c67fb0', '1505693416388-ac5ce068fe85'], ti: {es: 'Casa con alberca a 2 calles de la playa', en: 'Pool home two blocks from the beach'}},
+  {id: 'CV-105', z: 'sa', t: 'casa', o: 'venta', price: 745000, bd: 3, ba: 3, m2: 260, lot: 380, nightly: 420, img: ['1600585154340-be6161a56a0c', '1600607687939-ce8a6c25118c', '1631049307264-da0ec9d70304'], ti: {es: 'Casa de diseño en la selva de Sayulita', en: 'Design home in the Sayulita jungle'}},
+  {id: 'CV-106', z: 'sp', t: 'terreno', o: 'venta', price: 210000, bd: 0, ba: 0, m2: 0, lot: 850, img: ['1519046904884-53103b34b206', '1507525428034-b723cf961d3e', '1505142468610-359e7d316be0'], ti: {es: 'Terreno con vista al mar en San Pancho', en: 'Ocean-view lot in San Pancho'}},
+  {id: 'CV-107', z: 'pv', t: 'casa', o: 'renta', price: 4200, bd: 3, ba: 2.5, m2: 220, lot: 300, img: ['1580587771525-78b9dba3b914', '1600210492486-724fe5c67fb0', '1505693416388-ac5ce068fe85'], ti: {es: 'Casa amueblada en Conchas Chinas', en: 'Furnished home in Conchas Chinas'}},
+  {id: 'CV-108', z: 'nv', t: 'depto', o: 'renta', price: 2300, bd: 2, ba: 2, m2: 115, img: ['1560448204-e02f11c3d0e2', '1502672260266-1c1ef2d93688', '1540541338287-41700207dee6'], ti: {es: 'Condominio frente a la playa', en: 'Beachfront condo'}},
+  {id: 'CV-109', z: 'pm', t: 'casa', o: 'venta', price: 1150000, bd: 4, ba: 4.5, m2: 410, lot: 700, nightly: 680, nw: true, img: ['1600596542815-ffad4c1539a9', '1600566753190-17f0baa2a6c3', '1631049307264-da0ec9d70304'], ti: {es: 'Residencia en comunidad privada con golf', en: 'Home in a gated golf community'}}
+];
+let cur = 'usd', onlyFav = false;
+let favs = new Set(JSON.parse(VD.store.get('cv-favs') || '[]'));
+const $ = id => document.getElementById(id);
+const money = (usd, o) => (cur === 'usd' ? VD.usd(usd) : VD.mxn(usd * FX)) + (o === 'renta' ? VD.t({es: '/mes', en: '/mo'}) : '');
+
+function opts(sel, all, map, keep) {
+  const v = keep ?? sel.value;
+  sel.innerHTML = `<option value="">${VD.t(all)}</option>` + Object.entries(map).map(([k, l]) => `<option value="${k}">${VD.t(l)}</option>`).join('');
+  sel.value = v || '';
+}
+function buildSelects() {
+  const any = {es: 'Todas', en: 'All'};
+  ['fz', 'hz', 'sz'].forEach(id => opts($(id), id === 'sz' ? {es: 'Selecciona', en: 'Select'} : {es: 'Todas las zonas', en: 'All areas'}, ZONES));
+  ['ft', 'ht'].forEach(id => opts($(id), {es: 'Todos los tipos', en: 'All types'}, TYPES));
+  ['fo', 'ho'].forEach(id => opts($(id), {es: 'Venta y renta', en: 'Sale & rent'}, OPS));
+  opts($('fb'), {es: 'Cualquiera', en: 'Any'}, {1: '1+', 2: '2+', 3: '3+', 4: '4+'});
+  const s = $('fs').value;
+  $('fs').innerHTML = [['new', {es: 'Destacadas', en: 'Featured'}], ['lo', {es: 'Menor precio', en: 'Lowest price'}], ['hi', {es: 'Mayor precio', en: 'Highest price'}], ['m2', {es: 'Más metros', en: 'Largest'}]].map(([k, l]) => `<option value="${k}">${VD.t(l)}</option>`).join('');
+  $('fs').value = s || 'new';
+}
+function render() {
+  const z = $('fz').value, t = $('ft').value, o = $('fo').value, b = +$('fb').value || 0, s = $('fs').value;
+  let r = P.filter(p => (!z || p.z === z) && (!t || p.t === t) && (!o || p.o === o) && (!b || p.bd >= b) && (!onlyFav || favs.has(p.id)));
+  if (s === 'lo') r.sort((a, c) => a.price - c.price);
+  if (s === 'hi') r.sort((a, c) => c.price - a.price);
+  if (s === 'm2') r.sort((a, c) => (c.m2 || c.lot) - (a.m2 || a.lot));
+  if (s === 'new') r.sort((a, c) => (c.nw | 0) - (a.nw | 0));
+  $('count').textContent = `${r.length} ${VD.t({es: r.length === 1 ? 'propiedad' : 'propiedades', en: r.length === 1 ? 'property' : 'properties'})}`;
+  $('list').innerHTML = r.length ? r.map(p => `
+    <article class="card prop rv" data-id="${p.id}" tabindex="0">
+      <div class="ph"><img loading="lazy" src="${U(p.img[0], 700)}" alt="${VD.t(p.ti)}">
+        <span class="tag ${p.nw ? 'new' : ''}">${p.nw ? VD.t({es: 'Nuevo', en: 'New'}) : VD.t(OPS[p.o])}</span>
+        <button class="fav" type="button" data-fav="${p.id}" aria-label="Favorito">${favs.has(p.id) ? '♥' : '♡'}</button></div>
+      <div class="bd"><div class="pr">${money(p.price, p.o)}</div><div>${VD.t(p.ti)}</div><small class="muted">${ZONES[p.z]} · ${VD.t(TYPES[p.t])} · ${p.id}</small>
+        <div class="sp">${p.bd ? `<span>${p.bd} ${VD.t({es: 'rec', en: 'bd'})}</span><span>${p.ba} ${VD.t({es: 'baños', en: 'ba'})}</span>` : ''}${p.m2 ? `<span>${p.m2} m²</span>` : ''}${p.lot ? `<span>${VD.t({es: 'Terreno', en: 'Lot'})} ${p.lot} m²</span>` : ''}</div></div>
+    </article>`).join('') : `<div class="empty">${VD.t({es: 'No hay propiedades con esos filtros. Escríbenos y te avisamos cuando llegue una.', en: 'No listings match those filters. Message us and we will let you know when one comes up.'})}</div>`;
+  VD.reveal();
+}
+function renderZones() {
+  $('zones').innerHTML = Object.entries(ZONES).map(([k, n]) => `<button type="button" class="zone" data-z="${k}"><img loading="lazy" src="${U(ZIMG[k], 500)}" alt=""><span>${n}<br><small style="font-weight:400;opacity:.85">${P.filter(p => p.z === k).length} ${VD.t({es: 'disponibles', en: 'available'})}</small></span></button>`).join('');
+}
+function openProp(id) {
+  const p = P.find(x => x.id === id); if (!p) return;
+  const roi = p.o === 'venta' && p.nightly ? (() => { const yr = p.nightly * 365 * 0.55 * 0.75; return {yr, pct: yr / p.price * 100}; })() : null;
+  $('pmc').innerHTML = `<div class="fic"><div><img class="main" id="mi" src="${U(p.img[0], 1300)}" alt="${VD.t(p.ti)}"><div class="thumbs">${p.img.map((im, i) => `<img src="${U(im, 300)}" data-im="${im}" class="${i ? '' : 'on'}" alt="">`).join('')}</div></div>
+    <div class="info"><small class="muted">${p.id} · ${ZONES[p.z]}</small><h3 style="font-size:1.6rem;margin:6px 0 8px">${VD.t(p.ti)}</h3><div class="pr" style="font:700 1.6rem Inter">${money(p.price, p.o)}</div>
+    <div class="kv">${p.bd ? `<div>${VD.t({es: 'Recámaras', en: 'Bedrooms'})}<b>${p.bd}</b></div><div>${VD.t({es: 'Baños', en: 'Baths'})}<b>${p.ba}</b></div>` : ''}${p.m2 ? `<div>${VD.t({es: 'Construcción', en: 'Built'})}<b>${p.m2} m²</b></div>` : ''}${p.lot ? `<div>${VD.t({es: 'Terreno', en: 'Lot'})}<b>${p.lot} m²</b></div>` : ''}<div>${VD.t({es: 'Tipo', en: 'Type'})}<b>${VD.t(TYPES[p.t])}</b></div><div>${VD.t({es: 'Operación', en: 'Listing'})}<b>${VD.t(OPS[p.o])}</b></div></div>
+    ${roi ? `<div class="roi">${VD.t({es: 'Ingreso estimado por renta vacacional', en: 'Estimated vacation-rental income'})}: <b>${money(roi.yr)}/${VD.t({es: 'año', en: 'yr'})}</b> (≈ ${roi.pct.toFixed(1)}% ${VD.t({es: 'neto anual', en: 'net yearly'})})<br><small class="muted">${VD.t({es: `Supone ${VD.usd(p.nightly)}/noche, 55% de ocupación y 25% de gastos. Es una estimación, no una garantía.`, en: `Assumes ${VD.usd(p.nightly)}/night, 55% occupancy and 25% costs. An estimate, not a guarantee.`})}</small></div>` : ''}
+    <form id="lf"><div class="field"><input id="ln" required autocomplete="name" placeholder="${VD.t({es: 'Tu nombre', en: 'Your name'})}"></div>
+    <div class="chips" style="margin-bottom:14px" id="lq">${[{es: 'Agendar visita', en: 'Schedule a visit'}, {es: 'Videollamada', en: 'Video tour'}, {es: 'Más información', en: 'More info'}].map((x, i) => `<button type="button" class="chip" aria-pressed="${!i}">${VD.t(x)}</button>`).join('')}</div>
+    <button class="btn btn-wa" style="width:100%" type="submit">${VD.icon.wa}${VD.t({es: 'Contactar a un asesor', en: 'Contact an agent'})}</button></form></div></div>`;
+  VD.openModal('pm');
+  $('pmc').querySelector('.thumbs').onclick = e => { const im = e.target.dataset.im; if (!im) return; $('mi').src = U(im, 1300); $('pmc').querySelectorAll('.thumbs img').forEach(x => x.classList.toggle('on', x === e.target)); };
+  $('lq').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; $('lq').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); };
+  $('lf').onsubmit = e => {
+    e.preventDefault();
+    const want = $('lq').querySelector('[aria-pressed=true]').textContent;
+    VD.wa(VD.lang === 'en'
+      ? `Hi! I'm ${$('ln').value.trim()}. I'm interested in ${p.id} – ${p.ti.en} (${ZONES[p.z]}, ${VD.usd(p.price)}). I'd like: ${want}.`
+      : `¡Hola! Soy ${$('ln').value.trim()}. Me interesa la propiedad ${p.id} – ${p.ti.es} (${ZONES[p.z]}, ${VD.usd(p.price)}). Quiero: ${want}.`);
+  };
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  buildSelects(); renderZones(); render();
+  VD.onLang(() => { buildSelects(); renderZones(); render(); });
+  ['fz', 'ft', 'fo', 'fb', 'fs'].forEach(id => $(id).onchange = render);
+  $('cur').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.c; $('cur').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(); };
+  $('onlyFav').onclick = e => { onlyFav = !onlyFav; e.currentTarget.setAttribute('aria-pressed', onlyFav); render(); };
+  $('hs').onsubmit = e => { e.preventDefault(); $('fz').value = $('hz').value; $('ft').value = $('ht').value; $('fo').value = $('ho').value; render(); $('propiedades').scrollIntoView(); };
+  $('zones').onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return; $('fz').value = b.dataset.z; render(); $('propiedades').scrollIntoView(); };
+  $('list').addEventListener('click', e => {
+    const f = e.target.closest('[data-fav]');
+    if (f) { const id = f.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); VD.store.set('cv-favs', JSON.stringify([...favs])); render(); VD.toast(VD.t(favs.has(id) ? {es: 'Guardada en favoritos', en: 'Saved to favorites'} : {es: 'Quitada de favoritos', en: 'Removed from favorites'})); return; }
+    const c = e.target.closest('.prop'); if (c) openProp(c.dataset.id);
+  });
+  $('list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.prop')) openProp(e.target.dataset.id); });
+  $('sf').onsubmit = e => { e.preventDefault(); const z = ZONES[$('sz').value] || '-'; VD.wa(VD.lang === 'en' ? `Hi! I'm ${$('sn').value.trim()}. I'd like a valuation for my property in ${z}: ${$('sd').value.trim()}` : `¡Hola! Soy ${$('sn').value.trim()}. Quiero una valuación de mi propiedad en ${z}: ${$('sd').value.trim()}`); };
+});
+</script>
+</body>
+</html>

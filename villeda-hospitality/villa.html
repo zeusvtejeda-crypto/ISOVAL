@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Villa Ámbar · Punta de Mita</title>
+<meta name="description" content="Demo de página para renta vacacional: galería, disponibilidad, cotización y solicitud por WhatsApp. ES/EN.">
+<meta property="og:title" content="Villa Ámbar · Punta de Mita — Demo VILLEDA">
+<meta property="og:image" content="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&q=70&auto=format&fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+:root{--ac:#B5653A;--ink:#1F2624;--bg:#FBF7F1;--card:#FFFFFF;--line:#E9E1D6;--muted:#6E6A63;--serif:'Cormorant Garamond',Georgia,serif;--r:4px}
+h1,h2{font-weight:500}
+h1{font-size:clamp(3rem,9vw,6.4rem);line-height:.95}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 28px;font-size:.95rem;opacity:.95}
+.hero .meta span::before{content:"·";margin-right:10px;opacity:.6}
+.hero .meta span:first-child::before{display:none}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:26px 10px;text-align:center;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:500 2rem/1 var(--serif)}
+.facts small{color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:720px){.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(2n){border-right:0}.facts div{border-bottom:1px solid var(--line)}.facts div:last-child{grid-column:1/-1}}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.intro img{aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+@media(max-width:820px){.intro{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:10px}
+.gal button{padding:0;border:0;cursor:zoom-in;overflow:hidden;border-radius:var(--r)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal button:hover img{transform:scale(1.05)}
+.gal .big{grid-column:span 2;grid-row:span 2}
+@media(max-width:720px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+.amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.amen div{background:var(--bg);padding:22px}
+.amen b{display:block;font:500 1.3rem/1.2 var(--serif);margin-bottom:4px}
+.amen small{color:var(--muted)}
+.book{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+.cal-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:560px){.cal-wrap{grid-template-columns:1fr}}
+.cal h4{font:600 .85rem/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;text-align:center}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:.85rem}
+.cal .dow{color:var(--muted);font-size:.7rem;padding-bottom:4px}
+.cal .d{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;cursor:pointer;border:0;background:none;color:inherit;font:inherit}
+.cal .d:hover{background:var(--line)}
+.cal .d.past,.cal .d.busy{color:#BDB6AC;cursor:not-allowed;background:none}
+.cal .d.busy{text-decoration:line-through}
+.cal .d.sel{background:var(--ink);color:#fff}
+.cal .d.mid{background:#EADBCB;border-radius:0}
+.legend{display:flex;gap:16px;font-size:.78rem;color:var(--muted);margin-top:14px;flex-wrap:wrap}
+.quote{padding:28px;position:sticky;top:90px}
+.quote .tot{display:flex;justify-content:space-between;padding:8px 0;font-size:.95rem;border-bottom:1px dashed var(--line)}
+.quote .tot.grand{font-weight:600;font-size:1.1rem;border:0;padding-top:14px}
+.warn{color:#A4372A;font-size:.88rem;min-height:1.2em;margin:8px 0}
+.acc details{border-bottom:1px solid var(--line);padding:18px 0}
+.acc summary{cursor:pointer;font:500 1.35rem/1.2 var(--serif);list-style:none;display:flex;justify-content:space-between}
+.acc summary::after{content:"+";color:var(--ac)}
+.acc details[open] summary::after{content:"–"}
+.acc details p{margin:12px 0 0;color:var(--muted)}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev .card{padding:26px;border-radius:var(--r)}
+.rev q{font:italic 500 1.3rem/1.35 var(--serif);display:block;margin-bottom:14px;quotes:none}
+@media(max-width:820px){.rev{grid-template-columns:1fr}}
+.map{width:100%;height:340px;border:0;border-radius:var(--r);filter:grayscale(.3)}
+.dark{background:#1F2624;color:#F3EDE4;--line:#38403D;--muted:#B3ACA1;--bg:#1F2624}
+</style>
+</head>
+<body data-wa="">
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Villa Ámbar</a>
+    <div class="nav-links">
+      <a class="hide-m" href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
+      <a class="hide-m" href="#amenidades"><span lang="es">Amenidades</span><span lang="en">Amenities</span></a>
+      <a class="hide-m" href="#guia"><span lang="es">Guía</span><span lang="en">Guest guide</span></a>
+      <div data-lang-switch></div>
+      <a class="btn btn-ac" href="#reservar" style="padding:10px 18px"><span lang="es">Reservar</span><span lang="en">Book</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=2000&q=72&auto=format&fit=crop" alt="Alberca infinita frente al mar">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#F2C9A5">Punta de Mita · Riviera Nayarit</span>
+    <h1>Villa Ámbar</h1>
+    <p class="lead"><span lang="es">Cinco recámaras frente al Pacífico, alberca infinita y chef privado. A tres minutos caminando de la playa.</span><span lang="en">Five ocean-view bedrooms, an infinity pool and a private chef. A three-minute walk to the beach.</span></p>
+    <div class="meta"><span>★ 4.97 · 128 <span lang="es">reseñas</span><span lang="en">reviews</span></span><span><span lang="es">Hasta 10 huéspedes</span><span lang="en">Up to 10 guests</span></span><span><span lang="es">Desde</span><span lang="en">From</span> $9,800 MXN / <span lang="es">noche</span><span lang="en">night</span></span></div>
+    <a class="btn btn-ac" href="#reservar"><span lang="es">Ver disponibilidad</span><span lang="en">Check availability</span></a>
+  </div>
+</header>
+
+<div class="wrap facts rv">
+  <div><b>5</b><small><span lang="es">Recámaras</span><span lang="en">Bedrooms</span></small></div>
+  <div><b>5.5</b><small><span lang="es">Baños</span><span lang="en">Baths</span></small></div>
+  <div><b>10</b><small><span lang="es">Huéspedes</span><span lang="en">Guests</span></small></div>
+  <div><b>620</b><small>m²</small></div>
+  <div><b>3′</b><small><span lang="es">A la playa</span><span lang="en">To the beach</span></small></div>
+</div>
+
+<section>
+  <div class="wrap intro">
+    <div class="rv">
+      <span class="eyebrow"><span lang="es">La villa</span><span lang="en">The villa</span></span>
+      <h2><span lang="es">Despierta con el sonido del mar y termina el día con el atardecer más famoso de Nayarit.</span><span lang="en">Wake up to the ocean and end the day with Nayarit's most famous sunset.</span></h2>
+      <p class="muted"><span lang="es">Arquitectura abierta, maderas de parota y piedra local. Cada recámara tiene baño propio y vista al mar. El equipo de la villa —ama de llaves, concierge y chef opcional— se encarga de todo para que tú solo descanses.</span><span lang="en">Open architecture, parota wood and local stone. Every bedroom has its own bathroom and an ocean view. The villa team — housekeeper, concierge and optional chef — takes care of everything so you can simply rest.</span></p>
+      <a class="btn btn-ghost" href="#galeria"><span lang="es">Ver fotos</span><span lang="en">See photos</span></a>
+    </div>
+    <img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1100&q=70&auto=format&fit=crop" alt="Sala de la villa">
+  </div>
+</section>
+
+<section id="galeria" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Galería</span><span lang="en">Gallery</span></span>
+    <div class="gal rv" id="gal"></div>
+  </div>
+</section>
+
+<section id="amenidades" class="dark">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Amenidades</span><span lang="en">Amenities</span></span>
+    <h2 style="max-width:640px"><span lang="es">Todo incluido para una estancia sin pendientes.</span><span lang="en">Everything included for a worry-free stay.</span></h2>
+    <div class="amen rv" style="margin-top:34px" id="amen"></div>
+  </div>
+</section>
+
+<section id="reservar">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Disponibilidad</span><span lang="en">Availability</span></span>
+    <h2><span lang="es">Elige tus fechas</span><span lang="en">Pick your dates</span></h2>
+    <p class="muted"><span lang="es">Toca la fecha de llegada y luego la de salida. La cotización se calcula al momento.</span><span lang="en">Tap your arrival date, then your departure date. The quote updates instantly.</span></p>
+    <div class="book" style="margin-top:28px">
+      <div class="card" style="padding:24px;border-radius:var(--r)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <button class="chip" id="prev" type="button" aria-label="Anterior">←</button>
+          <button class="chip" id="next" type="button" aria-label="Siguiente">→</button>
+        </div>
+        <div class="cal-wrap" id="cal"></div>
+        <div class="legend"><span>● <span lang="es">Seleccionado</span><span lang="en">Selected</span></span><span style="text-decoration:line-through"><span lang="es">Ocupado</span><span lang="en">Booked</span></span><span><span lang="es">Temporada alta: 15 dic – 6 ene</span><span lang="en">Peak season: Dec 15 – Jan 6</span></span></div>
+      </div>
+      <form class="card quote" id="qf" style="border-radius:var(--r)">
+        <div class="row2">
+          <div class="field"><label><span lang="es">Llegada</span><span lang="en">Check-in</span></label><input type="date" id="ci" required></div>
+          <div class="field"><label><span lang="es">Salida</span><span lang="en">Check-out</span></label><input type="date" id="co" required></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label><span lang="es">Adultos</span><span lang="en">Adults</span></label><select id="ad"></select></div>
+          <div class="field"><label><span lang="es">Niños</span><span lang="en">Children</span></label><select id="ki"></select></div>
+        </div>
+        <div class="field"><label><span lang="es">Extras</span><span lang="en">Add-ons</span></label>
+          <div class="chips" id="extras"></div>
+        </div>
+        <div class="field"><label><span lang="es">Nombre</span><span lang="en">Name</span></label><input id="nm" autocomplete="name" data-ph-es="Tu nombre" data-ph-en="Your name"></div>
+        <div class="warn" id="warn"></div>
+        <div id="lines"></div>
+        <button class="btn btn-wa" style="width:100%;margin-top:16px" data-wa-icon type="submit"><span lang="es">Solicitar por WhatsApp</span><span lang="en">Request via WhatsApp</span></button>
+        <p class="muted" style="font-size:.78rem;margin:12px 0 0"><span lang="es">Tarifa estimada. La reserva se confirma con 50% de anticipo.</span><span lang="en">Estimated rate. Booking is confirmed with a 50% deposit.</span></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="guia" style="background:#F3ECE2">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,6vw,80px)">
+    <div>
+      <span class="eyebrow"><span lang="es">Guía digital del huésped</span><span lang="en">Digital guest guide</span></span>
+      <h2><span lang="es">Todo lo que necesitas saber, en tu celular.</span><span lang="en">Everything you need, right on your phone.</span></h2>
+      <p class="muted"><span lang="es">Llegada, Wi-Fi, reglas y nuestras recomendaciones locales. Sin llamadas ni mensajes a deshoras.</span><span lang="en">Arrival, Wi-Fi, house rules and our local tips. No late-night calls or messages.</span></p>
+    </div>
+    <div class="acc" id="acc"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Reseñas</span><span lang="en">Reviews</span></span>
+    <div class="rev" id="rev"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="es">Ubicación</span><span lang="en">Location</span></span>
+    <h2 style="margin-bottom:22px">Punta de Mita, Nayarit</h2>
+    <iframe class="map" loading="lazy" title="Mapa" src="https://www.google.com/maps?q=Punta+de+Mita,+Nayarit&z=13&output=embed"></iframe>
+    <p class="muted" style="margin-top:14px;font-size:.9rem"><span lang="es">40 min del aeropuerto de Puerto Vallarta · 10 min de Sayulita · Ubicación exacta al confirmar.</span><span lang="en">40 min from Puerto Vallarta airport · 10 min from Sayulita · Exact address on confirmation.</span></p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Villa Ámbar · Punta de Mita, Nayarit</span><span><span lang="es">Negocio ficticio: demostración de</span><span lang="en">Fictional business: a demo by</span> VILLEDA Hospitality &amp; Tourism</span></div></footer>
+
+<div class="modal lb" id="lb"><button class="x" aria-label="Cerrar">×</button><img id="lbimg" alt=""></div>
+
+<script src="assets/demo.js"></script>
+<script>
+const U = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+const PHOTOS = [
+  ['1582719508461-905c673771fd', {es:'Alberca infinita', en:'Infinity pool'}],
+  ['1613490493576-7fde63acd811', {es:'Fachada', en:'Exterior'}],
+  ['1600607687939-ce8a6c25118c', {es:'Estancia', en:'Living area'}],
+  ['1631049307264-da0ec9d70304', {es:'Recámara principal', en:'Master bedroom'}],
+  ['1505693416388-ac5ce068fe85', {es:'Recámara', en:'Bedroom'}],
+  ['1507525428034-b723cf961d3e', {es:'Atardecer en la playa', en:'Beach sunset'}],
+  ['1566073771259-6a8506099945', {es:'Terraza y camastros', en:'Terrace & loungers'}]
+];
+const AMEN = [
+  [{es:'Alberca infinita',en:'Infinity pool'},{es:'Climatizada, con camastros',en:'Heated, with sun loungers'}],
+  [{es:'Chef privado',en:'Private chef'},{es:'Desayunos incluidos; cenas opcionales',en:'Breakfast included; dinners optional'}],
+  [{es:'Wi-Fi de fibra',en:'Fiber Wi-Fi'},{es:'500 Mbps, ideal para trabajo remoto',en:'500 Mbps, ideal for remote work'}],
+  [{es:'Concierge',en:'Concierge'},{es:'Tours, traslados y reservaciones',en:'Tours, transfers and reservations'}],
+  [{es:'Ama de llaves diaria',en:'Daily housekeeping'},{es:'Toallas de playa y blancos premium',en:'Beach towels and premium linens'}],
+  [{es:'Aire acondicionado',en:'Air conditioning'},{es:'En todas las recámaras',en:'In every bedroom'}],
+  [{es:'Cocina equipada',en:'Full kitchen'},{es:'Cafetera espresso y asador',en:'Espresso machine and grill'}],
+  [{es:'Estacionamiento',en:'Parking'},{es:'Para 3 autos, con vigilancia',en:'For 3 cars, gated'}]
+];
+const EXTRAS = [
+  {id:'chef', es:'Cena con chef', en:'Chef dinner', p:4500, once:true},
+  {id:'tr', es:'Traslado aeropuerto', en:'Airport transfer', p:1900, once:true},
+  {id:'boat', es:'Paseo en lancha', en:'Boat trip', p:6500, once:true}
+];
+const GUIDE = [
+  [{es:'Llegada y salida',en:'Check-in & check-out'},{es:'Check-in a partir de las 15:00 y check-out hasta las 11:00. El concierge te recibe en la villa y te entrega llaves y controles.',en:'Check-in from 3:00 pm, check-out by 11:00 am. The concierge meets you at the villa with keys and remotes.'}],
+  [{es:'Wi-Fi',en:'Wi-Fi'},{es:'Red: VillaAmbar · La contraseña se envía por WhatsApp el día de tu llegada.',en:'Network: VillaAmbar · The password is sent via WhatsApp on arrival day.'}],
+  [{es:'Reglas de la casa',en:'House rules'},{es:'Sin fiestas ni eventos sin autorización. Silencio después de las 23:00. Mascotas bajo solicitud.',en:'No parties or events without approval. Quiet hours after 11:00 pm. Pets on request.'}],
+  [{es:'Recomendaciones locales',en:'Local tips'},{es:'Islas Marietas, surf en La Lancha, mercado de Sayulita y cena frente al mar en El Anclote.',en:'Marietas Islands, surfing at La Lancha, Sayulita market and a beachfront dinner in El Anclote.'}],
+  [{es:'Emergencias',en:'Emergencies'},{es:'Concierge 24/7 por WhatsApp · Hospital más cercano a 25 min.',en:'24/7 concierge on WhatsApp · Nearest hospital 25 min away.'}]
+];
+const REV = [
+  [{es:'La vista es aún mejor que en las fotos. El chef nos consintió toda la semana.',en:'The view is even better than the photos. The chef spoiled us all week.'},'Mariana G. · CDMX'],
+  [{es:'Perfecta para dos familias. Todo limpio, el concierge resolvió cada detalle.',en:'Perfect for two families. Spotless, and the concierge handled every detail.'},'Jason & Kim · Seattle'],
+  [{es:'Reservar por WhatsApp fue facilísimo y nos respondieron en minutos.',en:'Booking over WhatsApp was effortless — they replied within minutes.'},'Luis R. · Guadalajara']
+];
+
+/* Tarifas (MXN) */
+const RATE = {low: 9800, peak: 14500, clean: 1800, minLow: 3, minPeak: 5, usd: 18.5};
+const iso = d => d.toISOString().slice(0, 10);
+const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const today = new Date(); today.setHours(12, 0, 0, 0);
+const isPeak = d => { const m = d.getMonth(), day = d.getDate(); return (m === 11 && day >= 15) || (m === 0 && day <= 6); };
+// Fechas ocupadas de ejemplo, relativas a hoy para que la demo siempre se vea viva
+const BUSY = new Set();
+[[3, 6], [12, 16], [22, 29], [41, 45]].forEach(([a, b]) => { for (let i = a; i < b; i++) BUSY.add(iso(addD(today, i))); });
+
+let ci = null, co = null, view = new Date(today.getFullYear(), today.getMonth(), 1);
+const sel = new Set();
+const $ = id => document.getElementById(id);
+
+function renderStatic() {
+  $('gal').innerHTML = PHOTOS.map((p, i) => `<button type="button" class="${i === 0 ? 'big' : ''}" data-i="${i}"><img loading="lazy" src="${U(p[0], i === 0 ? 1200 : 700)}" alt="${VD.t(p[1])}"></button>`).join('');
+  $('amen').innerHTML = AMEN.map(a => `<div><b>${VD.t(a[0])}</b><small>${VD.t(a[1])}</small></div>`).join('');
+  $('extras').innerHTML = EXTRAS.map(x => `<button type="button" class="chip" data-x="${x.id}" aria-pressed="${sel.has(x.id)}">${VD.t(x)} · $${x.p.toLocaleString('es-MX')}</button>`).join('');
+  $('acc').innerHTML = GUIDE.map((g, i) => `<details ${i === 0 ? 'open' : ''}><summary>${VD.t(g[0])}</summary><p>${VD.t(g[1])}</p></details>`).join('');
+  $('rev').innerHTML = REV.map(r => `<div class="card rv"><div style="color:var(--ac);margin-bottom:10px">★★★★★</div><q>${VD.t(r[0])}</q><small class="muted">${r[1]}</small></div>`).join('');
+  VD.reveal && VD.reveal();
+}
+function renderCal() {
+  const L = VD.lang === 'en' ? 'en-US' : 'es-MX';
+  const dows = VD.lang === 'en' ? ['S','M','T','W','T','F','S'] : ['D','L','M','M','J','V','S'];
+  let html = '';
+  for (let k = 0; k < 2; k++) {
+    const m = new Date(view.getFullYear(), view.getMonth() + k, 1);
+    html += `<div class="cal"><h4>${m.toLocaleDateString(L, {month: 'long', year: 'numeric'})}</h4><div class="g">${dows.map(d => `<span class="dow">${d}</span>`).join('')}`;
+    for (let i = 0; i < m.getDay(); i++) html += '<span></span>';
+    const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    for (let d = 1; d <= days; d++) {
+      const dt = new Date(m.getFullYear(), m.getMonth(), d, 12), s = iso(dt);
+      let c = 'd';
+      if (dt < today) c += ' past'; else if (BUSY.has(s)) c += ' busy';
+      if (s === ci || s === co) c += ' sel'; else if (ci && co && s > ci && s < co) c += ' mid';
+      html += `<button type="button" class="${c}" data-d="${s}">${d}</button>`;
+    }
+    html += '</div></div>';
+  }
+  $('cal').innerHTML = html;
+}
+function quote() {
+  const warn = $('warn'), lines = $('lines');
+  warn.textContent = ''; lines.innerHTML = '';
+  if (!ci || !co) return null;
+  if (co <= ci) { warn.textContent = VD.t({es: 'La salida debe ser después de la llegada.', en: 'Check-out must be after check-in.'}); return null; }
+  let nights = 0, sub = 0, peak = false;
+  for (let d = new Date(ci + 'T12:00:00'); iso(d) < co; d = addD(d, 1)) {
+    if (BUSY.has(iso(d))) { warn.textContent = VD.t({es: 'Algunas noches ya están ocupadas. Elige otras fechas.', en: 'Some nights are already booked. Please choose other dates.'}); return null; }
+    nights++; const p = isPeak(d); peak = peak || p; sub += p ? RATE.peak : RATE.low;
+  }
+  const min = peak ? RATE.minPeak : RATE.minLow;
+  if (nights < min) warn.textContent = VD.t({es: `Estancia mínima: ${min} noches${peak ? ' en temporada alta' : ''}.`, en: `Minimum stay: ${min} nights${peak ? ' in peak season' : ''}.`});
+  const ex = EXTRAS.filter(x => sel.has(x.id));
+  const total = sub + RATE.clean + ex.reduce((a, x) => a + x.p, 0);
+  const row = (a, b, c = '') => `<div class="tot ${c}"><span>${a}</span><span>${b}</span></div>`;
+  lines.innerHTML = row(`${nights} ${VD.t({es: nights === 1 ? 'noche' : 'noches', en: nights === 1 ? 'night' : 'nights'})}`, VD.mxn(sub)) +
+    row(VD.t({es: 'Limpieza', en: 'Cleaning'}), VD.mxn(RATE.clean)) +
+    ex.map(x => row(VD.t(x), VD.mxn(x.p))).join('') +
+    row('Total', `${VD.mxn(total)}<br><small class="muted" style="font-weight:400">≈ ${VD.usd(total / RATE.usd)}</small>`, 'grand');
+  return {nights, total, ex, ok: nights >= min};
+}
+function sync() { $('ci').value = ci || ''; $('co').value = co || ''; renderCal(); quote(); }
+
+document.addEventListener('DOMContentLoaded', () => {
+  for (let i = 1; i <= 10; i++) $('ad').add(new Option(i, i, i === 2, i === 2));
+  for (let i = 0; i <= 6; i++) $('ki').add(new Option(i, i));
+  $('ci').min = $('co').min = iso(today);
+  renderStatic(); renderCal();
+  VD.onLang(() => { renderStatic(); renderCal(); quote(); });
+  $('cal').addEventListener('click', e => {
+    const b = e.target.closest('.d'); if (!b || b.matches('.past,.busy')) return;
+    const s = b.dataset.d;
+    if (!ci || co || s <= ci) { ci = s; co = null; } else co = s;
+    sync();
+  });
+  $('prev').onclick = () => { const p = new Date(view.getFullYear(), view.getMonth() - 1, 1); if (p >= new Date(today.getFullYear(), today.getMonth(), 1)) { view = p; renderCal(); } };
+  $('next').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); };
+  $('ci').onchange = e => { ci = e.target.value || null; if (co && co <= ci) co = null; sync(); };
+  $('co').onchange = e => { co = e.target.value || null; sync(); };
+  $('extras').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; const id = b.dataset.x; sel.has(id) ? sel.delete(id) : sel.add(id); b.setAttribute('aria-pressed', sel.has(id)); quote(); });
+  $('gal').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; $('lbimg').src = U(PHOTOS[b.dataset.i][0], 1800); $('lbimg').alt = VD.t(PHOTOS[b.dataset.i][1]); VD.openModal('lb'); });
+  $('qf').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = quote();
+    if (!q) { VD.toast(VD.t({es: 'Elige fechas disponibles en el calendario.', en: 'Pick available dates on the calendar.'})); return; }
+    if (!q.ok) { VD.toast($('warn').textContent); return; }
+    const nm = $('nm').value.trim();
+    const msg = VD.lang === 'en'
+      ? `Hi! I'd like to book Villa Ámbar.\nName: ${nm || '-'}\nDates: ${VD.fmtDate(ci)} → ${VD.fmtDate(co)} (${q.nights} nights)\nGuests: ${$('ad').value} adults, ${$('ki').value} children\nAdd-ons: ${q.ex.map(x => x.en).join(', ') || 'none'}\nEstimated total: ${VD.mxn(q.total)}`
+      : `¡Hola! Quiero reservar Villa Ámbar.\nNombre: ${nm || '-'}\nFechas: ${VD.fmtDate(ci)} → ${VD.fmtDate(co)} (${q.nights} noches)\nHuéspedes: ${$('ad').value} adultos, ${$('ki').value} niños\nExtras: ${q.ex.map(x => x.es).join(', ') || 'ninguno'}\nTotal estimado: ${VD.mxn(q.total)}`;
+    VD.wa(msg);
+  });
+});
+</script>
+</body>
+</html>
