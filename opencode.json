@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow"
+    },
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "ls*": "allow",
+      "node --check *": "allow",
+      "git push *main*": "deny",
+      "git push --force*": "deny",
+      "git push -f*": "deny",
+      "rm -rf *": "deny",
+      "vercel --prod*": "deny"
+    }
+  }
+}

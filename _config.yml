@@ -2,6 +2,10 @@
 # beautyskin/ vive en Vercel (beautyskin-tepic.vercel.app); aquí solo se guarda el código.
 exclude:
   - beautyskin/
+  - docs/
+  - marketing/
+  - AGENTS.md
+  - opencode.json
   - Gemfile
   - Gemfile.lock
   - node_modules/
