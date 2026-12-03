@@ -22,7 +22,7 @@ function Card({ p }: { p: Product }) {
     <div data-card>
       <Tilt className="glass glass-light group flex h-full flex-col overflow-hidden rounded-[32px] p-3 [transform-style:preserve-3d]">
         <div className="frame relative overflow-hidden rounded-[24px] [transform:translateZ(30px)]">
-          <ImageSlot emblem={p.emblem} src={p.image} alt={p.name} hint={`/fotos/${p.id}.jpg`} className="aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-105" sizes="(max-width:768px) 90vw, 33vw" rounded="rounded-[24px]" />
+          <ImageSlot emblem={p.emblem} src={p.image} alt={p.name} hint={`/fotos/${p.id}.jpg`} className={`${p.image ? "aspect-[4/3]" : "aspect-[16/7]"} w-full transition-transform duration-700 group-hover:scale-105`} sizes="(max-width:768px) 90vw, 33vw" rounded="rounded-[24px]" />
         </div>
         <div className="flex flex-1 flex-col gap-3 p-4 [transform:translateZ(50px)]">
           <p className="eyebrow !text-[#C5A477]">{p.kicker}</p>
@@ -52,18 +52,18 @@ export default function Catalog() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-cat-title] [data-w]", { yPercent: 115, duration: 1.2, stagger: 0.07, ease: "fluid", scrollTrigger: { trigger: ref.current, start: "top 70%" } });
+      gsap.from("[data-cat-title] [data-w]", { yPercent: 115, duration: 1.2, stagger: 0.07, ease: "fluid", scrollTrigger: { trigger: ref.current, start: "top 70%", end: "bottom top" } });
       ScrollTrigger.batch("[data-card]", { start: "top 88%", onEnter: (b) => gsap.fromTo(b, { y: 90, opacity: 0, rotateX: 14, transformPerspective: 900 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.1, stagger: 0.12, ease: "fluid" }) });
       gsap.set("[data-card]", { opacity: 0 });
     });
     return () => mm.revert();
   }, []);
   return (
-    <section id="catalogo" ref={ref} data-theme="light" className="relative px-5 py-28 md:px-12 md:py-40">
+    <section id="catalogo" ref={ref} data-theme="light" className="relative px-5 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1400px]">
         <p className="eyebrow !text-[#C5A477]">Catálogo</p>
         <h2 data-cat-title className="display mb-4 mt-4 text-[clamp(3rem,8vw,7.5rem)] uppercase"><Split text="Elige tu" as="span" className="block" /><Split text="experiencia" as="span" className="block italic text-[#C5A477]" /></h2>
-        <p className="mb-14 max-w-xl opacity-70">Precios y disponibilidad se confirman al enviar tu pedido por WhatsApp.</p>
+        <p className="mb-10 max-w-xl opacity-70">Precios y disponibilidad se confirman al enviar tu pedido por WhatsApp.</p>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{site.products.map((p) => <Card key={p.id} p={p} />)}</div>
       </div>
     </section>

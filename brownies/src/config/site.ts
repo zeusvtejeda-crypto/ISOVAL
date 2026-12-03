@@ -101,7 +101,6 @@ export const site = {
   nav: [
     { id: "historia", label: "Historia" },
     { id: "regalar", label: "Regalar" },
-    { id: "presentaciones", label: "Presentaciones" },
     { id: "catalogo", label: "Catálogo" },
     { id: "empresas", label: "Empresas" },
   ],

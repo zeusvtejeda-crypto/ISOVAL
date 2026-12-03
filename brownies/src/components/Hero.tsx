@@ -20,7 +20,7 @@ export default function Hero() {
 
   useEffect(() => {
     const el = root.current!;
-    const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(el);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.set("[data-w],[data-sub] [data-w]", { yPercent: 115 });
       gsap.set("[data-cta]", { y: 30, opacity: 0 });

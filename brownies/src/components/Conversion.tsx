@@ -16,13 +16,13 @@ export default function Conversion() {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo("[data-conv-img]", { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } });
-      gsap.from("[data-conv-title] [data-w]", { yPercent: 115, duration: 1.3, stagger: 0.08, ease: "fluid", scrollTrigger: { trigger: ref.current, start: "top 60%" } });
-      gsap.from("[data-conv-cta]", { scale: 0.7, opacity: 0, duration: 1.2, ease: "elastic.out(1,.6)", scrollTrigger: { trigger: "[data-conv-cta]", start: "top 90%" } });
+      gsap.from("[data-conv-title] [data-w]", { yPercent: 115, duration: 1.3, stagger: 0.08, ease: "fluid", scrollTrigger: { trigger: ref.current, start: "top 60%", end: "bottom top" } });
+      gsap.from("[data-conv-cta]", { scale: 0.7, opacity: 0, duration: 1.2, ease: "elastic.out(1,.6)", scrollTrigger: { trigger: "[data-conv-cta]", start: "top 90%", end: "bottom top" } });
     });
     return () => mm.revert();
   }, []);
   return (
-    <section id="ordenar" ref={ref} data-theme="dark" className="relative grid min-h-[100svh] place-items-center overflow-hidden px-5 py-32 text-center">
+    <section id="ordenar" ref={ref} data-theme="dark" className="relative grid min-h-[70svh] place-items-center overflow-hidden px-5 py-20 text-center">
       <div data-conv-img className="absolute inset-0" style={{ background: "radial-gradient(60% 50% at 50% 45%, rgba(197,164,119,.28), transparent 70%)" }} />
       <div className="absolute inset-0 bg-gradient-to-b from-espresso via-espresso/60 to-espresso" />
       <div className="relative z-10 max-w-5xl">

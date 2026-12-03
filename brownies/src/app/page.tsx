@@ -5,7 +5,7 @@ import ThemeShift from "@/components/ThemeShift";
 import Cursor from "@/components/Cursor";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import { SceneBrownie, SceneGift, ScenePresentations } from "@/components/Story";
+import { SceneBrownie, SceneGift } from "@/components/Story";
 import Catalog from "@/components/Catalog";
 import Corporate from "@/components/Corporate";
 import Conversion from "@/components/Conversion";
@@ -27,7 +27,6 @@ export default function Home() {
         <Marquee />
         <SceneBrownie />
         <SceneGift />
-        <ScenePresentations />
         <Catalog />
         <Corporate />
         <Conversion />

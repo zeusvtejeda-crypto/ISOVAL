@@ -3,16 +3,14 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import "@/lib/ease";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { site, productById } from "@/config/site";
-import { scrollToId } from "@/lib/scroll";
+import { site } from "@/config/site";
 import ImageSlot from "./ImageSlot";
-import Magnetic from "./Magnetic";
 import Split from "./Split";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const reveal = (scope: HTMLElement, sel = "[data-w]") =>
-  gsap.fromTo(scope.querySelectorAll(sel), { yPercent: 115 }, { yPercent: 0, duration: 1.2, stagger: 0.07, ease: "fluid", scrollTrigger: { trigger: scope, start: "top 70%" } });
+  gsap.fromTo(scope.querySelectorAll(sel), { yPercent: 115 }, { yPercent: 0, duration: 1.2, stagger: 0.07, ease: "fluid", scrollTrigger: { trigger: scope, start: "top 70%", end: "bottom top" } });
 
 /* ───────── Escena 1 · El brownie ───────── */
 export function SceneBrownie() {
@@ -21,7 +19,7 @@ export function SceneBrownie() {
     const el = ref.current!, mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const desktop = window.innerWidth >= 768;
-      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "+=260%", pin: true, scrub: 0.8, anticipatePin: 1 } });
+      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "+=130%", pin: true, scrub: 0.8, anticipatePin: 1 } });
       tl.fromTo("[data-hero-img]", { scale: 0.55, rotate: -4 }, { scale: 1, rotate: 0, duration: 1 }, 0)
         .to("[data-hero-img]", { x: desktop ? "-22vw" : 0, y: desktop ? 0 : "-12vh", scale: desktop ? 1.05 : 0.8, duration: 1 }, 1)
         .fromTo("[data-cap='0']", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, 0.4)
@@ -63,7 +61,7 @@ export function SceneGift() {
   useEffect(() => {
     const el = ref.current!, mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "+=220%", pin: true, scrub: 0.8, anticipatePin: 1 } })
+      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "+=110%", pin: true, scrub: 0.8, anticipatePin: 1 } })
         .fromTo("[data-box]", { rotateX: 58, rotateZ: -18, scale: 0.7, y: 80 }, { rotateX: 18, rotateZ: 0, scale: 1, y: 0, duration: 1 }, 0)
         .to("[data-ribbon]", { scaleX: 0, scaleY: 0, opacity: 0, duration: 0.4 }, 1)
         .to("[data-lid]", { rotateX: -105, y: "-8%", opacity: 0.15, transformOrigin: "50% 0%", duration: 1 }, 1.05)
@@ -87,48 +85,6 @@ export function SceneGift() {
         </div>
       </div>
       <p data-gift-copy className="absolute bottom-10 z-10 max-w-md px-5 text-center text-base opacity-0 md:text-lg">Abrir una caja es parte del regalo. Presentación en caja de madera con moño.</p>
-    </section>
-  );
-}
-
-/* ───────── Escena 3 · Presentaciones (scroll horizontal) ───────── */
-export function ScenePresentations() {
-  const ref = useRef<HTMLElement>(null), track = useRef<HTMLDivElement>(null);
-  const items = ["caja-6", "caja-12", "caja-madera"].map((id) => productById(id)!).filter(Boolean);
-  useEffect(() => {
-    const el = ref.current!, mm = gsap.matchMedia();
-    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-      const dist = () => track.current!.scrollWidth - window.innerWidth;
-      const tween = gsap.to(track.current, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: el, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 } });
-      gsap.utils.toArray<HTMLElement>("[data-panel-img]").forEach((img) =>
-        gsap.fromTo(img, { clipPath: "inset(0 100% 0 0)", scale: 1.15 }, { clipPath: "inset(0 0% 0 0)", scale: 1, duration: 1.2, ease: "fluid", scrollTrigger: { trigger: img, containerAnimation: tween, start: "left 92%", toggleActions: "play none none reverse" } }));
-    });
-    mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.utils.toArray<HTMLElement>("[data-panel]").forEach((p) => gsap.from(p, { y: 80, opacity: 0, rotateX: 12, duration: 1, ease: "fluid", scrollTrigger: { trigger: p, start: "top 85%" } }));
-    });
-    return () => mm.revert();
-  }, []);
-  return (
-    <section id="presentaciones" ref={ref} data-theme="dark" className="relative overflow-hidden py-24 md:flex md:h-[100svh] md:items-center md:py-0">
-      <div ref={track} className="flex flex-col gap-16 px-5 md:w-max md:flex-row md:items-center md:gap-0 md:px-0">
-        <div className="shrink-0 md:w-[52vw] md:pl-12 md:pr-16">
-          <p className="eyebrow mb-4">Escena III</p>
-          <h2 className="display text-[clamp(3rem,9vw,8rem)] uppercase"><Split text="Nuestras" as="span" className="block" /><Split text="presentaciones" as="span" className="block text-gold" /></h2>
-        </div>
-        {items.map((p) => (
-          <article key={p.id} data-panel className="relative shrink-0 md:flex md:w-[62vw] md:items-center md:gap-10 md:pr-16">
-            <div className="display outline-text pointer-events-none absolute -top-10 right-0 text-[28vw] leading-none md:-top-24 md:text-[22vw]" aria-hidden>{p.big}</div>
-            <div data-panel-img className="frame relative z-10 grid aspect-[4/5] w-full place-items-center overflow-hidden rounded-[28px] border border-gold/25 md:w-[26vw]" style={{ background: "radial-gradient(120% 90% at 30% 10%, #2a2318, #0c0b09)" }} aria-hidden><span className="display outline-text text-[40vw] leading-none md:text-[14vw]">{p.big}</span></div>
-            <div className="relative z-10 mt-6 md:mt-0 md:w-[24vw]">
-              <p className="eyebrow">{p.kicker}</p>
-              <h3 className="display my-3 text-4xl md:text-5xl">{p.name}</h3>
-              <p className="mb-6 text-sm leading-relaxed opacity-75">{p.description}</p>
-              <Magnetic><button onClick={() => scrollToId("catalogo")} className="btn btn-ghost glass" data-cursor>Ver en el catálogo</button></Magnetic>
-            </div>
-          </article>
-        ))}
-        <div className="hidden md:block md:w-[10vw]" />
-      </div>
     </section>
   );
 }

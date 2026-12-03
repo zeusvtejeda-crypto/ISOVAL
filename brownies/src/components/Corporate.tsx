@@ -19,9 +19,9 @@ export default function Corporate() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-corp-title] [data-w]", { yPercent: 115, duration: 1.3, stagger: 0.06, ease: "fluid", scrollTrigger: { trigger: ref.current, start: "top 65%" } });
-      gsap.from("[data-chip]", { y: 16, opacity: 0, stagger: 0.06, duration: 0.55, ease: "fluid", scrollTrigger: { trigger: "[data-chips]", start: "top 85%" } });
-      gsap.fromTo("[data-corp-img]", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.6, ease: "inout", scrollTrigger: { trigger: "[data-corp-img]", start: "top 80%" } });
+      gsap.from("[data-corp-title] [data-w]", { yPercent: 115, duration: 1.3, stagger: 0.06, ease: "fluid", scrollTrigger: { trigger: ref.current, start: "top 65%", end: "bottom top" } });
+      gsap.from("[data-chip]", { y: 16, opacity: 0, stagger: 0.06, duration: 0.55, ease: "fluid", scrollTrigger: { trigger: "[data-chips]", start: "top 85%", end: "bottom top" } });
+      gsap.fromTo("[data-corp-img]", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.6, ease: "inout", scrollTrigger: { trigger: "[data-corp-img]", start: "top 80%", end: "bottom top" } });
     });
     return () => mm.revert();
   }, []);
@@ -30,15 +30,15 @@ export default function Corporate() {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <section id="empresas" ref={ref} data-theme="light" className="relative px-5 py-28 md:px-12 md:py-40">
+    <section id="empresas" ref={ref} data-theme="light" className="relative px-5 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1400px]">
         <p className="eyebrow flex items-center gap-2 !text-[#C5A477]"><Building2 size={14} aria-hidden />Escena IV — Regalos empresariales</p>
         <h2 data-corp-title className="display mt-6 text-[clamp(2.6rem,7.5vw,7rem)] uppercase" aria-label="Los grandes detalles crean grandes relaciones.">
           <Split text="LOS GRANDES DETALLES" as="span" className="block" /><Split text="CREAN GRANDES" as="span" className="block" /><Split text="RELACIONES." as="span" className="block italic text-[#C5A477]" />
         </h2>
-        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <div data-corp-img className="frame"><ImageSlot emblem="building" src={site.images.corporate} alt="Regalos corporativos" hint="/fotos/corporativo.jpg" className="aspect-[4/5] w-full max-md:aspect-[4/3]" sizes="(max-width:1024px) 90vw, 45vw" /></div>
+            <div data-corp-img className="frame"><ImageSlot emblem="building" src={site.images.corporate} alt="Regalos corporativos" hint="/fotos/corporativo.jpg" className="aspect-[4/5] w-full max-md:aspect-[16/7]" sizes="(max-width:1024px) 90vw, 45vw" /></div>
             <ul data-chips className="mt-8 flex flex-wrap gap-2">{site.sectors.map((s) => <li data-chip key={s} className="glass glass-light rounded-full px-5 py-3 text-xs uppercase tracking-[.18em]">{s}</li>)}</ul>
           </div>
           <form id="cotizar" onSubmit={submit} className="glass glass-light scroll-mt-28 space-y-5 rounded-[32px] p-6 md:p-10">
