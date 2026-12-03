@@ -29,7 +29,7 @@ Cada carpeta tiene (o debe tener) su `README.md`: léelo antes de tocarla.
 ## Convenciones
 - **Mobile first, sin movimiento lateral**: se diseña primero para celular. La página NUNCA se desplaza ni "baila" hacia los lados:
   `html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}`, hijos de grid/flex con `min-width:0`, imágenes/tablas con `max-width:100%`, tablas anchas dentro de un contenedor con `overflow-x:auto` propio.
-  Verificar a 320, 375 y 393 px que `document.documentElement.scrollWidth === clientWidth`.
+  Verificar a 320, 375, 390 y 430 px que `document.documentElement.scrollWidth === clientWidth` (Business OS: `node scripts/qa-sin-scroll-lateral.cjs business-os`).
 - Config editable por cliente en un solo archivo (`data.js` / `config.js`).
 - Imágenes: `.webp` + fallback `.jpg`; `imgs/*.png` está en `.gitignore`.
 - Nueva carpeta que no debe salir en GitHub Pages → agregarla a `exclude` en `_config.yml`.

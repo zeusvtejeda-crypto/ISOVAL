@@ -67,7 +67,9 @@
 /* ═════════ base ═════════ */
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{background:var(--bg);color:var(--text);font:400 14.5px/1.5 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100vh;min-height:100dvh;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font:400 14.5px/1.5 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100vh;min-height:100dvh;overflow-x:clip}
+/* Mobile first: la página nunca se desplaza hacia los lados (iOS incluido) */
+html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
@@ -135,6 +137,10 @@ main:focus{outline:none}
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:12px clamp(16px,2.4vw,32px) 12px 0}
 .top .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-3);min-width:0;white-space:nowrap}
 .top .crumb b{color:var(--text);font-weight:500}
+.top .crumb{flex:1 1 auto;overflow:hidden}
+.top .crumb>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.top .crumb .pill-demo{flex:none}
+.top>button{flex:none}
 .pill-demo{font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:2px 8px;border-radius:999px;color:var(--accent-tx);background:var(--accent-soft);border:1px solid var(--accent-line)}
 .search{margin-left:auto;display:flex;align-items:center;gap:10px;height:38px;width:min(340px,40vw);padding:0 10px 0 12px;border-radius:12px;color:var(--text-3);font-size:13.5px;text-align:left}
 .search span{flex:1}

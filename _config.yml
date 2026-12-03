@@ -6,6 +6,7 @@ exclude:
   - marketing/
   - AGENTS.md
   - opencode.json
+  - scripts/
   - Gemfile
   - Gemfile.lock
   - node_modules/
