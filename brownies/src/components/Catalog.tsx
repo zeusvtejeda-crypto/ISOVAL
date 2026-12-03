@@ -1,0 +1,70 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Minus, Plus, ShoppingBag } from "lucide-react";
+import { site, type Product } from "@/config/site";
+import { money } from "@/lib/format";
+import { useCart } from "@/lib/cart";
+import { scrollToId } from "@/lib/scroll";
+import ImageSlot from "./ImageSlot";
+import Tilt from "./Tilt";
+import Split from "./Split";
+
+gsap.registerPlugin(ScrollTrigger);
+
+function Card({ p }: { p: Product }) {
+  const [qty, setQty] = useState(1);
+  const { add } = useCart();
+  const btn = useRef<HTMLButtonElement>(null);
+  return (
+    <div data-card>
+      <Tilt className="glass glass-light group flex h-full flex-col overflow-hidden rounded-[32px] p-3 [transform-style:preserve-3d]">
+        <div className="relative overflow-hidden rounded-[24px] [transform:translateZ(30px)]">
+          <ImageSlot src={p.image} alt={p.name} hint={`/fotos/${p.id}.jpg`} className="aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-105" sizes="(max-width:768px) 90vw, 33vw" rounded="rounded-[24px]" />
+        </div>
+        <div className="flex flex-1 flex-col gap-3 p-4 [transform:translateZ(50px)]">
+          <p className="eyebrow !text-[#8a6a3c]">{p.kicker}</p>
+          <h3 className="display text-3xl">{p.name}</h3>
+          <p className="flex-1 text-sm leading-relaxed opacity-70">{p.description}</p>
+          <p className="display text-2xl">{money(p.price)}</p>
+          {p.kind === "cart" ? (
+            <div className="flex items-center gap-3">
+              <div className="flex items-center rounded-full border border-choc/20 bg-white/60" role="group" aria-label="Cantidad">
+                <button aria-label="Menos" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid h-11 w-11 place-items-center"><Minus size={14} /></button>
+                <output className="w-7 text-center text-sm font-semibold" aria-live="polite">{qty}</output>
+                <button aria-label="Más" onClick={() => setQty((q) => Math.min(99, q + 1))} className="grid h-11 w-11 place-items-center"><Plus size={14} /></button>
+              </div>
+              <button ref={btn} onClick={() => { add(p.id, qty, btn.current); setQty(1); }} className="btn btn-dark flex-1 justify-center !px-4" data-cursor><ShoppingBag size={15} aria-hidden />Agregar</button>
+            </div>
+          ) : (
+            <button onClick={() => scrollToId("cotizar")} className="btn btn-dark justify-center" data-cursor>Solicitar cotización</button>
+          )}
+        </div>
+      </Tilt>
+    </div>
+  );
+}
+
+export default function Catalog() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from("[data-cat-title] [data-w]", { yPercent: 115, duration: 1.2, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: ref.current, start: "top 70%" } });
+      ScrollTrigger.batch("[data-card]", { start: "top 88%", onEnter: (b) => gsap.fromTo(b, { y: 90, opacity: 0, rotateX: 14, transformPerspective: 900 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.1, stagger: 0.12, ease: "expo.out" }) });
+      gsap.set("[data-card]", { opacity: 0 });
+    });
+    return () => mm.revert();
+  }, []);
+  return (
+    <section id="catalogo" ref={ref} data-theme="light" className="relative px-5 py-28 md:px-12 md:py-40">
+      <div className="mx-auto max-w-[1400px]">
+        <p className="eyebrow !text-[#8a6a3c]">Catálogo</p>
+        <h2 data-cat-title className="display mb-4 mt-4 text-[clamp(3rem,8vw,7.5rem)] uppercase"><Split text="Elige tu" as="span" className="block" /><Split text="experiencia" as="span" className="block italic text-[#a8803f]" /></h2>
+        <p className="mb-14 max-w-xl opacity-70">Precios y disponibilidad se confirman al enviar tu pedido por WhatsApp.</p>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{site.products.map((p) => <Card key={p.id} p={p} />)}</div>
+      </div>
+    </section>
+  );
+}

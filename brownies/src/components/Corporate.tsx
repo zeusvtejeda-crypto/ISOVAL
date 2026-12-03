@@ -1,0 +1,64 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Building2, Send } from "lucide-react";
+import { site } from "@/config/site";
+import { hasPhone, quoteMessage, waLink, type Quote } from "@/lib/whatsapp";
+import ImageSlot from "./ImageSlot";
+import Split from "./Split";
+
+gsap.registerPlugin(ScrollTrigger);
+const empty: Quote = { name: "", company: "", phone: "", qty: "", product: "", date: "", comments: "" };
+
+export default function Corporate() {
+  const ref = useRef<HTMLElement>(null);
+  const [q, setQ] = useState<Quote>({ ...empty, product: site.products[0].name });
+  const [sent, setSent] = useState(false);
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from("[data-corp-title] [data-w]", { yPercent: 115, duration: 1.3, stagger: 0.06, ease: "expo.out", scrollTrigger: { trigger: ref.current, start: "top 65%" } });
+      gsap.from("[data-chip]", { y: 30, opacity: 0, stagger: 0.07, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: "[data-chips]", start: "top 85%" } });
+      gsap.fromTo("[data-corp-img]", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: "[data-corp-img]", start: "top 80%" } });
+    });
+    return () => mm.revert();
+  }, []);
+  const set = (k: keyof Quote) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setQ((s) => ({ ...s, [k]: e.target.value }));
+  const submit = (e: React.FormEvent) => { e.preventDefault(); window.open(waLink(quoteMessage(q)), "_blank", "noopener"); setSent(true); };
+  const today = new Date().toISOString().slice(0, 10);
+
+  return (
+    <section id="empresas" ref={ref} data-theme="light" className="relative px-5 py-28 md:px-12 md:py-40">
+      <div className="mx-auto max-w-[1400px]">
+        <p className="eyebrow flex items-center gap-2 !text-[#8a6a3c]"><Building2 size={14} aria-hidden />Escena IV — Regalos empresariales</p>
+        <h2 data-corp-title className="display mt-6 text-[clamp(2.6rem,7.5vw,7rem)] uppercase" aria-label="Los grandes detalles crean grandes relaciones.">
+          <Split text="LOS GRANDES DETALLES" as="span" className="block" /><Split text="CREAN GRANDES" as="span" className="block" /><Split text="RELACIONES." as="span" className="block italic text-[#a8803f]" />
+        </h2>
+        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          <div>
+            <div data-corp-img><ImageSlot src={site.images.corporate} alt="Regalos corporativos" hint="/fotos/corporativo.jpg" className="aspect-[4/5] w-full max-md:aspect-[4/3]" sizes="(max-width:1024px) 90vw, 45vw" /></div>
+            <ul data-chips className="mt-8 flex flex-wrap gap-2">{site.sectors.map((s) => <li data-chip key={s} className="glass glass-light rounded-full px-5 py-3 text-xs uppercase tracking-[.18em]">{s}</li>)}</ul>
+          </div>
+          <form id="cotizar" onSubmit={submit} className="glass glass-light scroll-mt-28 space-y-5 rounded-[32px] p-6 md:p-10">
+            <h3 className="display text-4xl md:text-5xl">Solicita tu cotización</h3>
+            <p className="text-sm opacity-70">Pedidos por volumen. Respondemos por WhatsApp.</p>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div><label className="lbl" htmlFor="q-name">Nombre</label><input id="q-name" required autoComplete="name" className="field field-light" value={q.name} onChange={set("name")} /></div>
+              <div><label className="lbl" htmlFor="q-co">Empresa</label><input id="q-co" required autoComplete="organization" className="field field-light" value={q.company} onChange={set("company")} /></div>
+              <div><label className="lbl" htmlFor="q-tel">Teléfono</label><input id="q-tel" required type="tel" inputMode="tel" autoComplete="tel" className="field field-light" value={q.phone} onChange={set("phone")} /></div>
+              <div><label className="lbl" htmlFor="q-qty">Cantidad</label><input id="q-qty" required inputMode="numeric" placeholder="Ej. 50 cajas" className="field field-light" value={q.qty} onChange={set("qty")} /></div>
+              <div><label className="lbl" htmlFor="q-prod">Presentación</label>
+                <select id="q-prod" className="field field-light" value={q.product} onChange={set("product")}>{site.products.map((p) => <option key={p.id}>{p.name}</option>)}</select></div>
+              <div><label className="lbl" htmlFor="q-date">Fecha requerida</label><input id="q-date" type="date" min={today} className="field field-light" value={q.date} onChange={set("date")} /></div>
+            </div>
+            <div><label className="lbl" htmlFor="q-com">Comentarios</label><textarea id="q-com" rows={3} className="field field-light" value={q.comments} onChange={set("comments")} /></div>
+            {!hasPhone() && <p className="rounded-xl bg-[#C5A477]/25 p-3 text-xs">Configura <code>NEXT_PUBLIC_WHATSAPP</code> para activar el envío.</p>}
+            <button type="submit" disabled={!hasPhone()} className="btn btn-dark w-full justify-center disabled:opacity-40" data-cursor><Send size={15} aria-hidden />Enviar cotización por WhatsApp</button>
+            {sent && <p role="status" className="text-center text-sm text-[#8a6a3c]">Se abrió WhatsApp con tu solicitud. ¡Gracias!</p>}
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
