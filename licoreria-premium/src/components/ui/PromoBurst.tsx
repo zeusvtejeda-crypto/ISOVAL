@@ -2,7 +2,7 @@ import type { Product } from "@/config/products";
 import { promoInfo } from "@/lib/format";
 
 /**
- * Estallido rojo estilo cómic con la promo por volumen ("¡2 x $1,700!").
+ * Estallido rojo estilo cómic con la promo por volumen ("¡2 x $1,810!").
  * `burst` = estrella; `tag` = etiqueta inclinada compacta (paneles estrechos).
  */
 export function PromoBurst({ product, variant = "burst", size = 96, className = "" }: { product: Product; variant?: "burst" | "tag"; size?: number; className?: string }) {

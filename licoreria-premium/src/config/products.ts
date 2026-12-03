@@ -66,7 +66,7 @@ export const products: Product[] = [
     availability: "consultar",
     stock: null,
     image: "/products/1800-cristalino.webp",
-    promo: { qty: 2, price: 1700 },
+    promo: { qty: 2, price: 1810 },
     model3d: null, // p. ej. "/models/1800-cristalino.glb"
     ambience: { key: "#e8ecf2", rim: "#ffffff", bg: "#0b0d11" },
     shape: "facet",
@@ -138,7 +138,7 @@ export const products: Product[] = [
     availability: "consultar",
     stock: null,
     image: "/products/herradura-blanco.webp",
-    promo: { qty: 2, price: 1400 },
+    promo: { qty: 2, price: 1480 },
     model3d: null,
     ambience: { key: "#3fd6a0", rim: "#f2fff9", bg: "#040d0a" },
     shape: "tall",
