@@ -40,6 +40,14 @@ y me propones qué modelo usar en cada agente (solo modelos conectados).
      TanStack Router/Query, Tailwind + shadcn/ui, PWA, Hono (API), Drizzle (migraciones),
      Zod compartido, Better Auth (organizaciones, roles, 2FA), i18n es/en, Vitest + Playwright.
      La app de referencia con ese stack es el repo villeda-bodega (lo está preparando Claude).
+   - OJO: la versión publicada en villeda-business-os.vercel.app (tema oscuro, barra inferior) NO está en
+     el repo ISOVAL (la del repo es anterior). Busca en esta Mac la carpeta de donde se desplegó
+     (p. ej. ~/Documents/VILLEDA) o descárgala con `vercel pull`/`vercel ls`, y súbela a una rama del repo
+     ISOVAL (business-os/) antes de cambiar nada.
+   - PRIORIDAD 1 (diseño mobile first): bloquear el movimiento lateral en TODAS las vistas.
+     html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}; min-width:0 en hijos de grid/flex;
+     tablas anchas dentro de su propio contenedor con overflow-x:auto. Verifica con Playwright en 320/375/393px
+     que scrollWidth === clientWidth, y pruébalo en un iPhone real (Safari).
    - Entrega el plan por etapas para migrar Business OS a ese stack conservando todas las
      funciones, cálculos y presets de config.js.
 ```
