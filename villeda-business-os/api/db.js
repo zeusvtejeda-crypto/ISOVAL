@@ -33,7 +33,7 @@ export default async function handler(req, res) {
       const { ws, rubro } = req.query;
       if (!WS.test(ws || '') || !RUBRO.test(rubro || '')) return send(res, 400, { error: 'parametros' });
       const [row] = await sql`SELECT doc, version, updated_at FROM vos_docs WHERE ws = ${ws} AND rubro = ${rubro}`;
-      if (!row) return send(res, 404, { error: 'vacio' });
+      if (!row) return send(res, 200, { empty: true, version: 0 });
       return send(res, 200, { doc: row.doc, version: row.version, updatedAt: row.updated_at });
     }
 

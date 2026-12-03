@@ -590,7 +590,7 @@ var Sync=(function(){
     if(!on||busy)return;var rk=RK,m=meta();
     fetch(API+'?ws='+WS+'&rubro='+rk,{cache:'no-store'}).then(function(r){return r.status===404?{s:404}:r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
       if(rk!==RK)return;
-      if(x.s===404){m.dirty=true;m.v=0;setMeta(m);push();return}
+      if(x.s===404||(x.j&&x.j.empty)){m.dirty=true;m.v=0;setMeta(m);push();return}
       if(x.s!==200){set('err');return}
       if(x.j.version>m.v){if(m.dirty){push();return}if(!first&&busyUI())return;adopt(x.j.doc,x.j.version,x.j.updatedAt);set('ok')}
       else if(m.dirty)push();else set('ok');
