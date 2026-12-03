@@ -117,6 +117,126 @@
       "source": "/pilatesfit",
       "destination": "/?rubro=pilates&n=Pilates+Fit+and+Wellness",
       "permanent": false
+    },
+    {
+      "source": "/yazz",
+      "destination": "/?rubro=barberia&n=Yazz+Barber%C3%ADa",
+      "permanent": false
+    },
+    {
+      "source": "/dylans",
+      "destination": "/?rubro=barberia&n=Dylan%27s+Barber+Shop",
+      "permanent": false
+    },
+    {
+      "source": "/lineadorada",
+      "destination": "/?rubro=barberia&n=Barber%C3%ADa+L%C3%ADnea+Dorada",
+      "permanent": false
+    },
+    {
+      "source": "/hipster",
+      "destination": "/?rubro=barberia&n=Hipster+Barber+Shop+Tepic",
+      "permanent": false
+    },
+    {
+      "source": "/barbosa",
+      "destination": "/?rubro=barberia&n=Barbosa+Barber+House",
+      "permanent": false
+    },
+    {
+      "source": "/sonrilandia",
+      "destination": "/?rubro=clinica&n=Sonrilandia+Tepic",
+      "permanent": false
+    },
+    {
+      "source": "/sunrise",
+      "destination": "/?rubro=clinica&n=Cl%C3%ADnica+Dental+SunRise",
+      "permanent": false
+    },
+    {
+      "source": "/cdbrackets",
+      "destination": "/?rubro=clinica&n=C%26D+Brackets+Tepic",
+      "permanent": false
+    },
+    {
+      "source": "/zdent",
+      "destination": "/?rubro=clinica&n=Zdent+Odontolog%C3%ADa+Integral",
+      "permanent": false
+    },
+    {
+      "source": "/totalgym",
+      "destination": "/?rubro=gimnasio&n=Total+Gym",
+      "permanent": false
+    },
+    {
+      "source": "/blackdiamond",
+      "destination": "/?rubro=gimnasio&n=Black+Diamond+Gym",
+      "permanent": false
+    },
+    {
+      "source": "/steelfactory",
+      "destination": "/?rubro=gimnasio&n=Steel+Factory+Gym",
+      "permanent": false
+    },
+    {
+      "source": "/forcegym",
+      "destination": "/?rubro=gimnasio&n=Force+GYM",
+      "permanent": false
+    },
+    {
+      "source": "/leal",
+      "destination": "/?rubro=taller&n=Auto+Servicio+Leal",
+      "permanent": false
+    },
+    {
+      "source": "/altamecanica",
+      "destination": "/?rubro=taller&n=Alta+Mec%C3%A1nica",
+      "permanent": false
+    },
+    {
+      "source": "/arcadia",
+      "destination": "/?rubro=taller&n=Servicio+Arcadia",
+      "permanent": false
+    },
+    {
+      "source": "/muevete",
+      "destination": "/?rubro=pilates&n=Mu%C3%A9vete+conCiencia",
+      "permanent": false
+    },
+    {
+      "source": "/labarberiapv",
+      "destination": "/?rubro=barberia&n=La+Barber%C3%ADa+PV",
+      "permanent": false
+    },
+    {
+      "source": "/classicman",
+      "destination": "/?rubro=barberia&n=Classic+Man+Barbershop",
+      "permanent": false
+    },
+    {
+      "source": "/supra",
+      "destination": "/?rubro=barberia&n=Supra+Barber+Shop",
+      "permanent": false
+    },
+    {
+      "source": "/bigsonrisa",
+      "destination": "/?rubro=clinica&n=Big+Sonrisa",
+      "permanent": false
+    },
+    {
+      "source": "/dentallife",
+      "destination": "/?rubro=clinica&n=Dental+Life+Puerto+Vallarta",
+      "permanent": false
+    },
+    {
+      "source": "/newsmile",
+      "destination": "/?rubro=clinica&n=New+Smile+Marina",
+      "permanent": false
+    },
+    {
+      "source": "/wunda",
+      "destination": "/?rubro=pilates&n=WUNDA+Pilates",
+      "permanent": false
     }
   ]
 }
