@@ -59,7 +59,7 @@ export function Aging({ products, onDetails }: { products: Product[]; onDetails:
           <div className="relative min-h-[34svh] md:min-h-[50svh]">
             <motion.div style={{ opacity: useTransform(p, [0.24, 0.3], [1, 0]) }} className="absolute inset-0 flex flex-col justify-center" aria-hidden={stage >= 0}>
               <Heading />
-              <p className="mt-6 text-sm uppercase tracking-[0.3em] text-white/40">Desliza para llenar la botella ↓</p>
+              <p className="mt-6 text-sm uppercase tracking-[0.3em] text-white/65">Desliza para llenar la botella ↓</p>
             </motion.div>
             {STAGES.map((s, k) => (
               <motion.div

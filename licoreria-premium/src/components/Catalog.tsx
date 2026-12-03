@@ -1,34 +1,32 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Eye } from "lucide-react";
+import { Eye, Plus } from "lucide-react";
 import type { Product } from "@/config/products";
-import { productWhatsappLink } from "@/lib/whatsapp";
 import { AvailabilityBadge } from "./ui/AvailabilityBadge";
 import { BottleArt } from "./ui/BottleArt";
 import { Price } from "./ui/Price";
 import { PromoBurst } from "./ui/PromoBurst";
-import { WhatsAppIcon } from "./ui/icons";
 import { CurtainReveal, SplitText } from "./motion";
 
-export function Catalog({ products, onDetails }: { products: Product[]; onDetails: (i: number) => void }) {
+export function Catalog({ products, onDetails, onAdd }: { products: Product[]; onDetails: (i: number) => void; onAdd: (p: Product) => void }) {
   return (
     <section id="catalogo" className="relative mx-auto max-w-6xl px-4 py-24 md:px-8 md:py-32">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.9 }} className="mb-12 text-center md:mb-16">
         <p className="eyebrow">Catálogo</p>
-        <h2 className="font-display mt-3 text-4xl text-white md:text-6xl"><SplitText text="La colección" inView /></h2>
+        <h2 className="font-display mt-3 text-4xl text-white md:text-6xl"><SplitText text="Precios y botellas" inView /></h2>
         <div className="mx-auto mt-5 h-px w-16 bg-gradient-to-r from-transparent via-[#d8c08a] to-transparent" />
       </motion.div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((p, i) => (
-          <Card key={p.id} product={p} index={i} onDetails={() => onDetails(i)} />
+          <Card key={p.id} product={p} index={i} onDetails={() => onDetails(i)} onAdd={() => onAdd(p)} />
         ))}
       </div>
     </section>
   );
 }
 
-function Card({ product: p, index, onDetails }: { product: Product; index: number; onDetails: () => void }) {
+function Card({ product: p, index, onDetails, onAdd }: { product: Product; index: number; onDetails: () => void; onAdd: () => void }) {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 180, damping: 18 });
@@ -63,14 +61,14 @@ function Card({ product: p, index, onDetails }: { product: Product; index: numbe
           <div className="absolute inset-x-10 bottom-2 h-6 rounded-[50%] bg-[var(--accent)] opacity-20 blur-xl" />
           <CurtainReveal className="relative h-full w-full" delay={(index % 3) * 0.12}>
             <div className="relative h-full w-full transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-[1.03]">
-              <BottleArt product={p} sizes="(max-width: 640px) 80vw, 320px" eager />
+              <BottleArt product={p} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 470px" eager />
             </div>
           </CurtainReveal>
         </button>
         <div className="relative mt-5 flex items-start justify-between gap-3" style={{ transform: "translateZ(24px)" }}>
           <div className="min-w-0">
             <h3 className="font-display truncate text-2xl text-white">{p.name}</h3>
-            <p className="mt-0.5 text-xs text-white/45">{p.note}{p.presentation ? ` · ${p.presentation}` : ""}</p>
+            <p className="mt-0.5 text-xs text-white/65">{p.note}{p.presentation ? ` · ${p.presentation}` : ""}</p>
           </div>
           <Price product={p} />
         </div>
@@ -81,9 +79,9 @@ function Card({ product: p, index, onDetails }: { product: Product; index: numbe
           <button type="button" onClick={onDetails} className="btn-glass !h-11 justify-center text-xs" aria-label={`Detalles de ${p.name}`}>
             <Eye className="h-4 w-4" /> Detalles
           </button>
-          <a href={productWhatsappLink(p)} target="_blank" rel="noopener noreferrer" className="btn-gold !h-11 justify-center text-xs" aria-label={`Consultar ${p.name} por WhatsApp`}>
-            <WhatsAppIcon className="h-4 w-4" /> WhatsApp
-          </a>
+          <button type="button" onClick={onAdd} className="btn-gold !h-11 justify-center text-xs" aria-label={`Agregar ${p.name} al pedido`}>
+            <Plus className="h-4 w-4" /> Agregar
+          </button>
         </div>
       </motion.div>
     </motion.article>

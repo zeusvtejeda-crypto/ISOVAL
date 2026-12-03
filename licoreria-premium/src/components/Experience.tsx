@@ -7,6 +7,10 @@ import { useDeviceTier } from "@/lib/useDeviceTier";
 import { Catalog } from "./Catalog";
 import { Promos } from "./Promos";
 import { Aging } from "./Aging";
+import { Cart } from "./Cart";
+import { InfoStrip } from "./InfoStrip";
+import type { Product } from "@/config/products";
+import type { Cart as CartT } from "@/lib/cart";
 import { Contact, Footer, Header, Responsible, WhatsAppFloat } from "./Chrome";
 import { Cursor, Intro, Marquee, ScrollProgress } from "./motion";
 import { siteConfig } from "@/config/site";
@@ -23,6 +27,34 @@ export function Experience() {
   const [detail, setDetail] = useState<number | null>(null);
   const [heroVisible, setHeroVisible] = useState(true);
   const [ready, setReady] = useState(false);
+  const [cart, setCart] = useState<CartT>({});
+  const [cartOpen, setCartOpen] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("ra-cart");
+      if (raw) setCart(JSON.parse(raw));
+    } catch {}
+  }, []);
+  const setQty = useCallback((id: string, q: number) => {
+    setCart((c) => {
+      const n = { ...c };
+      if (q > 0) n[id] = Math.min(q, 24);
+      else delete n[id];
+      try {
+        localStorage.setItem("ra-cart", JSON.stringify(n));
+      } catch {}
+      return n;
+    });
+  }, []);
+  const addToCart = useCallback((p: Product) => {
+    setCart((c) => {
+      const n = { ...c, [p.id]: Math.min((c[p.id] ?? 0) + 1, 24) };
+      try {
+        localStorage.setItem("ra-cart", JSON.stringify(n));
+      } catch {}
+      return n;
+    });
+  }, []);
   const controls = useRef<StageControls>({ rotVel: 0, dragging: false, zoom: 1, autoRotate: true, reduced: false });
 
   // En móvil el panel del visor ya trae WhatsApp: el botón flotante aparece al salir del visor.
@@ -82,19 +114,23 @@ export function Experience() {
           controls={controls}
           tier={tier}
           ready={ready}
+          onAdd={addToCart}
         />
         <Marquee items={["1800", "Don Julio", "Herradura", "Maestro Dobel", "Gran Centenario"]} />
+        <InfoStrip />
         <Promos products={products} />
-        <Catalog products={products} onDetails={setDetail} />
+        <Catalog products={products} onDetails={setDetail} onAdd={addToCart} />
         <Aging products={products} onDetails={setDetail} />
         <Contact />
         <Responsible />
       </main>
       <Footer />
       <WhatsAppFloat product={products[active]} hideOnMobile={heroVisible} />
+      <Cart cart={cart} setQty={setQty} products={products} open={cartOpen} setOpen={setCartOpen} />
       <ProductModal
         product={detail === null ? null : products[detail]}
         onClose={closeDetail}
+        onAdd={addToCart}
         onView3D={() => {
           if (detail !== null) setActive(detail);
           setDetail(null);

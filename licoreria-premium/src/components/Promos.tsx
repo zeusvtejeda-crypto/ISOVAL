@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { Product } from "@/config/products";
-import { promoInfo } from "@/lib/format";
+import { money, promoInfo } from "@/lib/format";
 import { promoWhatsappLink, whatsappLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./ui/icons";
 
@@ -10,6 +10,7 @@ import { WhatsAppIcon } from "./ui/icons";
 export function Promos({ products }: { products: Product[] }) {
   const deals = products.filter((p) => p.promo);
   if (!deals.length) return null;
+  const maxSave = Math.max(...deals.map((p) => (p.price ?? 0) * p.promo!.qty - p.promo!.price));
   return (
     <section id="promos" className="relative mx-auto max-w-6xl px-4 pt-16 md:px-8 md:pt-24">
       <motion.div
@@ -21,11 +22,11 @@ export function Promos({ products }: { products: Product[] }) {
       >
         <div className="halftone pointer-events-none absolute inset-0 opacity-25" aria-hidden />
         <div className="relative flex flex-col items-start gap-1 md:flex-row md:items-end md:justify-between">
-          <h2 className="comic-title font-comic text-6xl leading-[0.9] md:text-8xl">¡Promos!</h2>
-          <p className="comic-caption font-comic text-lg md:text-2xl">🔥 Llévate 2 y ahorra</p>
+          <h2 className="comic-title font-comic text-5xl leading-[0.9] md:text-7xl">¡Llévate 2 y ahorra!</h2>
+          {maxSave > 0 && <p className="comic-caption font-comic text-lg md:text-2xl">🔥 Hasta {money(maxSave)} menos</p>}
         </div>
 
-        <ul className="relative mt-6 grid gap-4 sm:grid-cols-3">
+        <ul className="relative mt-6 grid gap-4 sm:grid-cols-2">
           {deals.map((p, i) => {
             const info = promoInfo(p)!;
             return (

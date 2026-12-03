@@ -1,17 +1,16 @@
 "use client";
 
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { ChevronLeft, ChevronRight, Hand, Pause, Play, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, Hand, Pause, Play, Plus, ZoomIn, ZoomOut } from "lucide-react";
 import { useRef } from "react";
 import type { Product } from "@/config/products";
-import { productWhatsappLink } from "@/lib/whatsapp";
 import type { DeviceTier } from "@/lib/useDeviceTier";
 import { Stage, clampZoom } from "./Stage";
 import type { StageControls } from "./three/Scene";
 import { AvailabilityBadge } from "./ui/AvailabilityBadge";
 import { Price } from "./ui/Price";
 import { PromoBurst } from "./ui/PromoBurst";
-import { WhatsAppIcon } from "./ui/icons";
+import { money } from "@/lib/format";
 import { ScrollCue, SplitText } from "./motion";
 
 interface Props {
@@ -24,12 +23,14 @@ interface Props {
   tier: DeviceTier;
   /** La intro terminó: dispara la entrada del titular. */
   ready: boolean;
+  onAdd: (p: Product) => void;
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function Hero({ products, active, setActive, autoRotate, toggleRotate, controls, tier, ready }: Props) {
+export function Hero({ products, active, setActive, autoRotate, toggleRotate, controls, tier, ready, onAdd }: Props) {
   const p = products[active];
+  const fromPrice = money(Math.min(...products.map((q) => q.price ?? Infinity)));
   const n = products.length;
   const prev = () => setActive((active - 1 + n) % n);
   const next = () => setActive((active + 1) % n);
@@ -59,14 +60,14 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
       {/* Titular */}
       <motion.div style={{ y: textY, opacity: textOpacity }} className="pointer-events-none absolute inset-x-0 top-[calc(max(0.75rem,env(safe-area-inset-top))+4.25rem)] px-5 text-center md:top-28 md:left-10 md:right-auto md:max-w-sm md:px-0 md:text-left lg:left-16">
         <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0)} className="eyebrow">
-          Colección de tequilas
+          Tequilas premium · Tepic, Nayarit
         </motion.p>
         <h1 className="font-display mt-3 text-[2rem] leading-[1.05] text-white md:text-5xl">
-          <SplitText text="Una selección" show={ready} delay={0.1} />{" "}
-          <SplitText text="extraordinaria." show={ready} delay={0.3} wordClassName="italic text-gold" />
+          <SplitText text="Tequilas premium" show={ready} delay={0.1} />{" "}
+          <SplitText text="en Tepic." show={ready} delay={0.3} wordClassName="italic text-gold" />
         </h1>
-        <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0.55)} className="mt-3 hidden text-sm text-white/55 md:block">
-          Descubre nuestro catálogo de tequilas.
+        <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0.55)} className="mt-3 text-sm text-white/70">
+          Precios publicados · desde {fromPrice}<span className="hidden md:inline"> · entrega según zona</span>.
         </motion.p>
         <motion.a href="#catalogo" initial={{ opacity: 0, y: 18 }} animate={show(0.7)} className="btn-glass pointer-events-auto mt-6 hidden md:inline-flex">
           Explorar catálogo
@@ -82,9 +83,9 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
         <AnimatePresence mode="wait">
           <motion.div key={p.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.7, ease }}>
             <p className="eyebrow">{String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")} · {p.note}</p>
-            <h2 className="font-display mt-2 text-6xl leading-none text-white lg:text-7xl">
+            <p className="font-display mt-2 text-6xl leading-none text-white lg:text-7xl">
               <SplitText text={p.name} show={ready} stagger={0.07} />
-            </h2>
+            </p>
           </motion.div>
         </AnimatePresence>
       </motion.div>
@@ -92,7 +93,8 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
       {/* Ficha (derecha, escritorio) */}
       <motion.div style={{ opacity: textOpacity }} className="absolute bottom-28 right-10 hidden w-64 md:block lg:right-16">
         <AnimatePresence mode="wait">
-          <motion.dl key={p.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 8 }} transition={{ duration: 0.6, ease }} className="space-y-4 text-right">
+          <motion.div key={p.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 8 }} transition={{ duration: 0.6, ease }} className="text-right">
+          <dl className="space-y-4">
             <div>
               <dt className="eyebrow">Precio</dt>
               <dd className="mt-1"><Price product={p} size="xl" /></dd>
@@ -108,12 +110,13 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
               <dt className="eyebrow">Disponibilidad</dt>
               <dd className="mt-2 flex justify-end"><AvailabilityBadge product={p} /></dd>
             </div>
-            <dd>
-              <a href={productWhatsappLink(p)} target="_blank" rel="noopener noreferrer" className="btn-gold mt-2 inline-flex">
-                <WhatsAppIcon className="h-4 w-4" /> Consultar
-              </a>
-            </dd>
-          </motion.dl>
+          </dl>
+          <div className="mt-5 flex justify-end">
+            <button type="button" onClick={() => onAdd(p)} className="btn-gold inline-flex">
+              <Plus className="h-4 w-4" /> Agregar al pedido
+            </button>
+          </div>
+          </motion.div>
         </AnimatePresence>
       </motion.div>
 
@@ -136,7 +139,7 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
             <motion.div key={p.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.45, ease }} className="flex items-end justify-between gap-3">
               <div className="min-w-0">
                 <p className="eyebrow">{p.note}</p>
-                <h2 className="font-display truncate text-[1.7rem] leading-tight text-white">{p.name}</h2>
+                <p className="font-display truncate text-[1.7rem] leading-tight text-white">{p.name}</p>
                 <div className="mt-1.5"><AvailabilityBadge product={p} /></div>
               </div>
               <div className="flex shrink-0 flex-col items-end gap-1.5">
@@ -147,9 +150,9 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
           </AnimatePresence>
           <div className="mt-4 flex items-center justify-between gap-2">
             <CarouselNav products={products} active={active} setActive={setActive} prev={prev} next={next} />
-            <a href={productWhatsappLink(p)} target="_blank" rel="noopener noreferrer" className="btn-gold !px-4" aria-label={`Consultar ${p.name} por WhatsApp`}>
-              <WhatsAppIcon className="h-4 w-4" />
-            </a>
+            <button type="button" onClick={() => onAdd(p)} className="btn-gold !px-4" aria-label={`Agregar ${p.name} al pedido`}>
+              <Plus className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </motion.div>
@@ -172,7 +175,7 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
         </div>
       )}
 
-      <p className="pointer-events-none absolute inset-x-0 bottom-[5.25rem] hidden items-center justify-center gap-2 text-[9px] uppercase tracking-[0.25em] text-white/30 md:flex">
+      <p className="pointer-events-none absolute inset-x-0 bottom-[5.25rem] hidden items-center justify-center gap-2 text-[9px] uppercase tracking-[0.25em] text-white/60 md:flex">
         {webgl && (<><Hand className="h-3 w-3" /> {flat ? "Arrastra para inclinar" : "Arrastra para girar"} · </>)}
         {p.model3d ? "Modelo 3D" : p.image ? "Imagen del producto" : "Render referencial, no representa el envase oficial"}
       </p>
@@ -184,7 +187,7 @@ function CarouselNav({ products, active, setActive, prev, next }: { products: Pr
   return (
     <div className="flex items-center gap-1">
       <IconBtn label="Botella anterior" onClick={prev} bare><ChevronLeft className="h-4 w-4" /></IconBtn>
-      <div className="flex items-center gap-1.5 px-1" role="tablist" aria-label="Seleccionar botella">
+      <div className="flex items-center gap-0 px-1" role="tablist" aria-label="Seleccionar botella">
         {products.map((q, i) => (
           <button
             key={q.id}
@@ -192,7 +195,7 @@ function CarouselNav({ products, active, setActive, prev, next }: { products: Pr
             aria-selected={i === active}
             aria-label={q.name}
             onClick={() => setActive(i)}
-            className="group grid h-6 place-items-center"
+            className="group grid h-11 min-w-6 place-items-center"
           >
             <span className={`block h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-[var(--amb-key)]" : "w-1.5 bg-white/30 group-hover:bg-white/60"}`} />
           </button>

@@ -66,7 +66,6 @@ export const products: Product[] = [
     availability: "consultar",
     stock: null,
     image: "/products/1800-cristalino.webp",
-    promo: { qty: 2, price: 1810 },
     model3d: null, // p. ej. "/models/1800-cristalino.glb"
     ambience: { key: "#e8ecf2", rim: "#ffffff", bg: "#0b0d11" },
     shape: "facet",

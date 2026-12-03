@@ -102,7 +102,8 @@ export function SplitText({
     ? { initial: "hidden", whileInView: "visible", viewport: { once: true, margin: "-60px" } }
     : { initial: "hidden", animate: show === false ? "hidden" : "visible" };
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom" aria-hidden>
           <motion.span className={`inline-block ${wordClassName}`} custom={i} variants={variants} {...trigger}>
@@ -214,7 +215,7 @@ export function CurtainReveal({ children, className = "", delay = 0 }: { childre
 /* ---------------- Indicador para bajar ---------------- */
 export function ScrollCue() {
   return (
-    <a href="#catalogo" className="group flex flex-col items-center gap-3 text-[9px] uppercase tracking-[0.3em] text-white/40 hover:text-white/70">
+    <a href="#catalogo" className="group flex flex-col items-center gap-3 text-[9px] uppercase tracking-[0.3em] text-white/65 hover:text-white/70">
       <span className="relative h-12 w-px overflow-hidden bg-white/10">
         <span className="scroll-cue-dot absolute left-0 top-0 h-1/2 w-px bg-[#d8c08a]" />
       </span>

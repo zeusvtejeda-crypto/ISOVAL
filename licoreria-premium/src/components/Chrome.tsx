@@ -95,7 +95,7 @@ export function Contact() {
         <a href={href} target="_blank" rel="noopener noreferrer" className="btn-gold pulse-gold !h-14 !px-8 !text-base">
           <WhatsAppIcon className="h-5 w-5" /> Escríbenos · {whatsappDisplay}
         </a>
-        <p className="flex items-center gap-1.5 text-xs text-white/40">
+        <p className="flex items-center gap-1.5 text-xs text-white/65">
           <MapPin className="h-3.5 w-3.5 text-gold" /> {siteConfig.city} · Respuesta en horario comercial
         </p>
       </motion.div>
@@ -105,12 +105,12 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="mx-auto max-w-6xl px-4 pb-40 pt-10 text-[11px] leading-relaxed text-white/35 md:px-8 md:pb-12">
+    <footer className="mx-auto max-w-6xl px-4 pb-40 pt-10 text-[11px] leading-relaxed text-white/60 md:px-8 md:pb-12">
       <div className="flex flex-col justify-between gap-4 border-t border-white/5 pt-8 md:flex-row">
         <p className="font-display text-base text-white/70">{siteConfig.brand}</p>
         <p className="max-w-2xl">
           Precios en MXN sujetos a cambio sin previo aviso; existencias por confirmar vía WhatsApp. No se realizan pagos en línea.
-          Las marcas y nombres comerciales pertenecen a sus respectivos titulares. Los renders 3D marcados como referenciales son ilustrativos y no representan el envase oficial.
+          Las marcas y nombres comerciales pertenecen a sus respectivos titulares.
           Evita el exceso. Venta exclusiva a mayores de 18 años.
         </p>
       </div>
