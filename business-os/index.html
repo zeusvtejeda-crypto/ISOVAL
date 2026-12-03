@@ -1226,7 +1226,7 @@ function bindCloud(m){
     api('session',{method:'POST',body:{action:'delete',password:pw}}).then(function(j){if(j._s===200){CLOUD.user=null;CLOUD.rev={};CLOUD.q={};setSt('off');render();toast('Cuenta eliminada','info')}else toast(j.error||'No se pudo eliminar','bad')})};
 }
 
-/* ═════════ VILLEDA AI (Claude vía /api/ai; la clave vive solo en el servidor) ═════════ */
+/* ═════════ VILLEDA AI (Gemini vía /api/ai; la clave vive solo en el servidor) ═════════ */
 var AIH=[];
 function resumenReglas(){var t=today(),x=T(),vt=ventasDe(t,t),pend=DB.citas.filter(function(c){return c.fecha===t&&c.estado==='pendiente'}).length,mk=t.slice(0,7),vm=ventasDe(mk+'-01',t),top=groupSum([].concat.apply([],vm.map(function(v){return v.lineas})),function(l){return l.nombre},function(l){return l.precio*l.q})[0];
   return '<ul><li>Hoy: <b>'+money(suma(vt))+'</b> en '+vt.length+' ventas.</li><li>'+pend+' '+(pend===1?x.unidad:plural(x.unidad))+' de hoy por confirmar.</li><li>Mes: '+money(suma(vm))+(DB.cfg.meta?' ('+Math.round(suma(vm)/DB.cfg.meta*100)+'% de la meta)':'')+'.</li>'+(top?'<li>Lo más vendido del mes: '+esc(top[0])+'.</li>':'')+'<li>'+inactivos().length+' '+x.clientes.toLowerCase()+' frecuentes sin venir en 30 días.</li></ul>'}
@@ -1255,7 +1255,7 @@ function mdLite(s){var out='',list=false;esc(s).split('\n').forEach(function(l){
 function aiPanel(){
   var x=T(),ok=CLOUD.api&&CLOUD.ai;
   if(!ok){
-    var why=!CLOUD.api?'El asistente funciona en la versión publicada en Vercel, donde está el servidor. Aquí no hay servidor, así que no genera respuestas.':'El servidor no tiene configurada la clave de Anthropic (ANTHROPIC_API_KEY). Mientras tanto el asistente no genera respuestas.';
+    var why=!CLOUD.api?'El asistente funciona en la versión publicada en Vercel, donde está el servidor. Aquí no hay servidor, así que no genera respuestas.':'El servidor no tiene configurada la clave de Gemini (GEMINI_API_KEY). Mientras tanto el asistente no genera respuestas.';
     drawer('VILLEDA AI','<span class="ai-badge">'+ic('ai')+'</span>','<div class="box" style="border-color:transparent;background:var(--warn-soft)"><h4 style="color:var(--warn)">'+ic('plug','s')+'Sin conectar</h4><p class="note" style="color:var(--text-2)">'+why+'</p></div><div class="box"><h4>'+ic('activity','s')+'Resumen calculado <span class="tag" style="margin-left:auto">Reglas, no IA</span></h4>'+resumenReglas()+'</div>',
       '<div style="display:flex;gap:8px"><input disabled placeholder="VILLEDA AI no está conectado" aria-label="Pregunta para VILLEDA AI (no disponible)"/><button class="btn p i" style="height:40px;width:40px" disabled aria-label="Enviar">'+ic('send','s')+'</button></div>');
     return;
@@ -1263,7 +1263,7 @@ function aiPanel(){
   var sug=['Resumen ejecutivo de hoy','¿Cómo voy contra la meta del mes?','¿En qué estoy gastando más?','¿A qué '+x.clientes.toLowerCase()+' debo contactar esta semana?'];
   drawer('VILLEDA AI','<span class="ai-badge">'+ic('ai')+'</span>',
     '<div class="chat" id="chat" aria-live="polite"></div><div class="chips" id="sugs">'+sug.map(function(q){return '<button class="chip" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div>'+
-    '<p class="note" style="margin-top:14px">Responde Claude (Anthropic) con un resumen de los datos de '+esc(P[RK].rubro)+': totales, conceptos, gastos, agenda, '+esc(x.clientes.toLowerCase())+' frecuentes y alertas. No ejecuta acciones. Verifica las cifras importantes.'+(CLOUD.user?'':' Sin cuenta: 10 consultas al día.')+'</p>',
+    '<p class="note" style="margin-top:14px">Responde Gemini (Google) con un resumen de los datos de '+esc(P[RK].rubro)+': totales, conceptos, gastos, agenda, '+esc(x.clientes.toLowerCase())+' frecuentes y alertas. No ejecuta acciones. Verifica las cifras importantes.'+(CLOUD.user?'':' Sin cuenta: 10 consultas al día.')+'</p>',
     '<form id="aif" style="display:flex;gap:8px"><input id="aiq" placeholder="Pregúntale a VILLEDA AI…" aria-label="Pregunta para VILLEDA AI" maxlength="1500" autocomplete="off"/><button class="btn p i" style="height:40px;width:40px;flex:none" aria-label="Enviar">'+ic('send','s')+'</button></form>',
     function(d){
       var chat=$('#chat',d),body=$('.body',d),inp=$('#aiq',d),busy=false;
