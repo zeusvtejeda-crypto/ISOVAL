@@ -142,3 +142,40 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------------- Promos estilo cómic ---------------- */
+@layer components {
+  .font-comic { font-family: var(--font-comic), "Bangers", Impact, "Arial Black", sans-serif; font-weight: 400; letter-spacing: 0.03em; }
+  .halftone { background-image: radial-gradient(#000 22%, transparent 24%); background-size: 10px 10px; }
+
+  .comic-burst-wrap { filter: drop-shadow(3px 4px 0 #000); transform: rotate(-12deg); animation: comic-wobble 2.4s ease-in-out infinite; }
+  .comic-burst {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    background: radial-gradient(circle at 35% 30%, #ff4a3d, #e10600 55%, #a80400);
+    color: #ffe14d; text-shadow: 2px 2px 0 #000;
+    clip-path: polygon(50.0% 0.0%, 58.7% 12.0%, 71.7% 5.0%, 74.3% 19.5%, 89.1% 18.8%, 85.1% 33.1%, 98.7% 38.9%, 89.0% 50.0%, 98.7% 61.1%, 85.1% 66.9%, 89.1% 81.2%, 74.3% 80.5%, 71.7% 95.0%, 58.7% 88.0%, 50.0% 100.0%, 41.3% 88.0%, 28.3% 95.0%, 25.7% 80.5%, 10.9% 81.2%, 14.9% 66.9%, 1.3% 61.1%, 11.0% 50.0%, 1.3% 38.9%, 14.9% 33.1%, 10.9% 18.8%, 25.7% 19.5%, 28.3% 5.0%, 41.3% 12.0%);
+  }
+  .comic-tag {
+    display: inline-block; transform: rotate(-4deg);
+    font-family: var(--font-comic), Impact, sans-serif; font-size: 15px; letter-spacing: 0.04em; line-height: 1;
+    padding: 5px 9px 4px; border: 2px solid #000; border-radius: 6px;
+    background: #e10600; color: #ffe14d; text-shadow: 1px 1px 0 #000; box-shadow: 3px 3px 0 #000;
+    white-space: nowrap;
+  }
+
+  .comic-panel { background: #e10600; border: 4px solid #000; box-shadow: 10px 10px 0 #000; color: #fff; }
+  .comic-title { color: #ffe14d; -webkit-text-stroke: 2px #000; text-shadow: 4px 4px 0 #000; transform: rotate(-3deg); }
+  .comic-caption { background: #fff; color: #000; border: 3px solid #000; border-radius: 10px; padding: 4px 12px; box-shadow: 4px 4px 0 #000; transform: rotate(2deg); }
+  .comic-card { background: #fffdf2; color: #000; border: 3px solid #000; border-radius: 16px; box-shadow: 6px 6px 0 #000; transition: transform .2s, box-shadow .2s; }
+  .comic-card:hover { transform: translate(-2px, -3px) rotate(-1deg); box-shadow: 9px 10px 0 #000; }
+  .comic-save { background: #ffe14d; color: #000; border: 2px solid #000; border-radius: 6px; padding: 2px 8px; transform: rotate(-3deg); }
+  .comic-strip { background: #000; color: #ffe14d; border-radius: 12px; padding: 10px 14px; line-height: 1.15; }
+  .comic-btn { background: #ffe14d; color: #000; border: 3px solid #000; border-radius: 999px; box-shadow: 5px 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+  .comic-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #000; }
+  .comic-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #000; }
+}
+@keyframes comic-wobble {
+  0%, 100% { transform: rotate(-12deg) scale(1); }
+  50% { transform: rotate(-6deg) scale(1.07); }
+}

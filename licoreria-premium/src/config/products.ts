@@ -53,6 +53,8 @@ export interface Product {
   visible: boolean;
   /** Número de WhatsApp específico para este producto (opcional). */
   contactNumber?: string;
+  /** Promoción por volumen, p. ej. { qty: 2, price: 1700 } = "2 por $1,700". */
+  promo?: { qty: number; price: number };
 }
 
 export const products: Product[] = [
@@ -64,6 +66,7 @@ export const products: Product[] = [
     availability: "consultar",
     stock: null,
     image: "/products/1800-cristalino.webp",
+    promo: { qty: 2, price: 1700 },
     model3d: null, // p. ej. "/models/1800-cristalino.glb"
     ambience: { key: "#e8ecf2", rim: "#ffffff", bg: "#0b0d11" },
     shape: "facet",
@@ -115,11 +118,12 @@ export const products: Product[] = [
   {
     id: "don-julio-blanco",
     name: "Don Julio Blanco",
-    price: 640,
+    price: 650,
     presentation: "700 ml",
     availability: "consultar",
     stock: null,
     image: "/products/don-julio-blanco.webp",
+    promo: { qty: 2, price: 1250 },
     model3d: null,
     ambience: { key: "#9fd4ff", rim: "#e6f5ff", bg: "#060b12" },
     shape: "squat",
@@ -134,6 +138,7 @@ export const products: Product[] = [
     availability: "consultar",
     stock: null,
     image: "/products/herradura-blanco.webp",
+    promo: { qty: 2, price: 1400 },
     model3d: null,
     ambience: { key: "#3fd6a0", rim: "#f2fff9", bg: "#040d0a" },
     shape: "tall",
@@ -143,7 +148,7 @@ export const products: Product[] = [
   {
     id: "maestro-dobel",
     name: "Maestro Dobel Diamante",
-    price: 850,
+    price: 900,
     presentation: "700 ml",
     availability: "consultar",
     stock: null,

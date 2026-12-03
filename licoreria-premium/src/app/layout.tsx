@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Bangers, Cormorant_Garamond, Inter } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" });
+const comic = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-comic", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-MX" className={`${display.variable} ${sans.variable}`}>
+    <html lang="es-MX" className={`${display.variable} ${sans.variable} ${comic.variable}`}>
       <body>{children}</body>
     </html>
   );

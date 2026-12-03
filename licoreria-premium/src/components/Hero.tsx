@@ -10,6 +10,7 @@ import { Stage, clampZoom } from "./Stage";
 import type { StageControls } from "./three/Scene";
 import { AvailabilityBadge } from "./ui/AvailabilityBadge";
 import { Price } from "./ui/Price";
+import { PromoBurst } from "./ui/PromoBurst";
 import { WhatsAppIcon } from "./ui/icons";
 import { ScrollCue, SplitText } from "./motion";
 
@@ -95,6 +96,7 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
             <div>
               <dt className="eyebrow">Precio</dt>
               <dd className="mt-1"><Price product={p} size="xl" /></dd>
+              {p.promo && <dd className="mt-3 flex justify-end"><PromoBurst product={p} variant="tag" className="!text-lg" /></dd>}
             </div>
             {p.presentation && (
               <div>
@@ -137,7 +139,10 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
                 <h2 className="font-display truncate text-[1.7rem] leading-tight text-white">{p.name}</h2>
                 <div className="mt-1.5"><AvailabilityBadge product={p} /></div>
               </div>
-              <Price product={p} size="lg" />
+              <div className="flex shrink-0 flex-col items-end gap-1.5">
+                <Price product={p} size="lg" />
+                <PromoBurst product={p} variant="tag" />
+              </div>
             </motion.div>
           </AnimatePresence>
           <div className="mt-4 flex items-center justify-between gap-2">

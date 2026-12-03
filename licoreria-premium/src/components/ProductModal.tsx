@@ -8,6 +8,7 @@ import { productWhatsappLink } from "@/lib/whatsapp";
 import { AvailabilityBadge } from "./ui/AvailabilityBadge";
 import { BottleArt } from "./ui/BottleArt";
 import { Price } from "./ui/Price";
+import { PromoBurst } from "./ui/PromoBurst";
 import { WhatsAppIcon } from "./ui/icons";
 
 export function ProductModal({ product, onClose, onView3D }: { product: Product | null; onClose: () => void; onView3D: () => void }) {
@@ -44,11 +45,12 @@ export function ProductModal({ product, onClose, onView3D }: { product: Product 
             <div className="relative h-52 sm:h-80">
               <div className="absolute inset-0 rounded-3xl bg-[radial-gradient(circle_at_50%_60%,var(--accent),transparent_65%)] opacity-20" />
               <BottleArt product={product} sizes="(max-width: 640px) 80vw, 360px" />
+              <PromoBurst product={product} size={100} className="absolute -left-1 top-0 z-10" />
             </div>
             <div className="flex flex-col">
               <p className="eyebrow">{product.note}</p>
               <h3 id="pm-title" className="font-display mt-2 text-4xl text-white">{product.name}</h3>
-              <div className="mt-5"><Price product={product} size="lg" /></div>
+              <div className="mt-5 flex flex-wrap items-center gap-3"><Price product={product} size="lg" /><PromoBurst product={product} variant="tag" /></div>
               <dl className="mt-6 space-y-3 text-sm">
                 <Row k="Disponibilidad"><AvailabilityBadge product={product} /></Row>
                 {product.presentation && <Row k="Presentación">{product.presentation}</Row>}
