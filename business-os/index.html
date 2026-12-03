@@ -545,6 +545,9 @@ team:'<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M2
 var ic=function(n,c){return '<svg class="ico'+(c?' '+c:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(I[n]||'')+'</svg>'};
 
 /* ═════════ datos (cada rubro guarda su propia base en este dispositivo · esquema v1 sin cambios) ═════════ */
+/* demo personalizada por enlace: ?rubro=solar&n=Nombre%20del%20negocio&c=%23E89B0C */
+var QP=new URLSearchParams(location.search),QR=QP.get('rubro'),QN=(QP.get('n')||'').trim().slice(0,60),QC=QP.get('c');
+if(QR&&P[QR])ls('vos:rubro',QR);
 var RK=ls('vos:rubro');if(!P[RK])RK='barberia';
 var DB;
 function key(){return 'vos:'+RK+':db'}
@@ -563,8 +566,8 @@ function seed(rk){
   var N2=['López','García','Hernández','Ruiz','Medina','Ortiz','Salas','Navarro','Torres','Ramírez','Flores','Castillo','Rivera','Domínguez'];
   N1.forEach(function(n,i){db.clientes.push({id:'c'+i,nombre:n+' '+pick(N2),tel:'311000'+pad(10+i)+pad(bt(10,99)),nota:'',alta:addDays(t,-bt(60,300))})});
   var svc=db.cat.filter(function(c){return c.tipo==='servicio'}),ag=agItems(db.cat),prod=db.cat.filter(function(c){return c.tipo==='producto'});
-  var multi=rk==='restaurante'||rk==='tienda';
-  var item=function(){return (svc.length&&(!prod.length||r()<.78)&&!(rk==='restaurante'&&r()<.85))?pick(svc):pick(prod.length?prod:svc)};
+  var multi=rk==='restaurante'||rk==='tienda'||rk==='materiales';
+  var item=function(){return (svc.length&&(!prod.length||r()<.78)&&!((rk==='restaurante'||rk==='materiales')&&r()<.85))?pick(svc):pick(prod.length?prod:svc)};
   var h0=p.horario[0],h1=p.horario[1],nd=new Date(),nowH=nd.getHours()+nd.getMinutes()/60;
   var hora=function(max){var top=Math.max(h0+.25,Math.min(h1,max==null?h1:max));var h=h0+r()*(top-h0);return pad(Math.floor(h))+':'+pad(Math.floor((h%1)*4)*15)};
   var metodo=function(){var x=r();return x<.48?'Efectivo':x<.8?'Tarjeta':'Transferencia'};
@@ -573,6 +576,7 @@ function seed(rk){
     var f=addDays(t,-k),dow=new Date(f+'T12:00:00').getDay();
     var goal=p.meta/30*(.62+r()*.55)*(dow===6?1.3:dow===0?.45:1);
     if(k===0)goal*=Math.max(0,Math.min(1,(nowH-h0)/(h1-h0)));
+    if(p.skip&&r()<p.skip)goal=0;
     var sum=0,g=0;
     while(sum<goal&&g++<90){
       var lines=[],nl=multi?bt(1,3):(r()<.18?2:1);
@@ -1329,7 +1333,8 @@ function palette(){
 }
 
 /* ═════════ arranque ═════════ */
-loadDB();shell();thBtn();render({enter:true,count:true});cloudInit();
+loadDB();
+if(QN&&DB.cfg.nombre!==QN){DB.cfg.nombre=QN;if(QC&&/^#[0-9a-f]{6}$/i.test(QC))DB.cfg.color=QC;persist()}shell();thBtn();render({enter:true,count:true});cloudInit();
 $('#biz').onclick=function(){bizMenu(this)};
 $('#qa').onclick=function(){go('vender')};
 $('#kbtn').innerHTML=ic('search','s')+'<span>Buscar o ejecutar…</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'⌘':'Ctrl ')+'K</kbd>';

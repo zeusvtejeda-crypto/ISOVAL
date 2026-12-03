@@ -84,5 +84,40 @@ window.VOS_PRESETS = {
       ['Bolsa', 549, 'producto'], ['Accesorio', 149, 'producto'], ['Tarjeta de regalo', 500, 'producto'], ['Envío local', 60, 'servicio', 30]
     ],
     gastos: ['Mercancía', 'Renta', 'Nómina', 'Empaque', 'Servicios (luz, agua, internet)', 'Publicidad', 'Otros']
+  },
+  solar: {
+    rubro: 'Energía solar', nombre: 'Solar Demo', color: '#E89B0C', meta: 900000, skip: .55,
+    t: { agenda: 'Visitas e instalaciones', unidad: 'visita', cliente: 'cliente', clientes: 'Clientes', staff: 'Técnico' },
+    staff: ['Cuadrilla 1', 'Cuadrilla 2', 'Asesor'],
+    horario: [8, 18],
+    cat: [
+      ['Visita técnica (se bonifica)', 500, 'servicio', 60], ['Sistema 6 paneles (3.3 kWp)', 62000, 'servicio', 360], ['Sistema 10 paneles (5.5 kWp)', 98000, 'servicio', 480],
+      ['Sistema 16 paneles (8.8 kWp)', 152000, 'servicio', 600], ['Mantenimiento y limpieza', 1500, 'servicio', 90], ['Trámite de interconexión CFE', 4500, 'servicio', 60],
+      ['Inversor adicional', 18000, 'producto'], ['Panel 550 W', 4200, 'producto'], ['Monitoreo wifi', 2500, 'producto']
+    ],
+    gastos: ['Equipos (paneles, inversores)', 'Estructura y cableado', 'Nómina', 'Viáticos y gasolina', 'Renta', 'Publicidad', 'Otros']
+  },
+  legal: {
+    rubro: 'Despacho jurídico', nombre: 'Despacho Demo', color: '#1E3A5F', meta: 180000,
+    t: { agenda: 'Consultas y audiencias', unidad: 'consulta', cliente: 'cliente', clientes: 'Clientes', staff: 'Abogado(a)' },
+    staff: ['Lic. Titular', 'Lic. Asociado'],
+    horario: [9, 19],
+    cat: [
+      ['Consulta inicial', 600, 'servicio', 45], ['Consulta en línea', 500, 'servicio', 40], ['Divorcio (anticipo)', 8000, 'servicio', 60],
+      ['Juicio laboral (anticipo)', 10000, 'servicio', 60], ['Contrato de arrendamiento', 2500, 'servicio', 60], ['Sucesión / testamento', 7000, 'servicio', 60],
+      ['Audiencia', 3000, 'servicio', 120], ['Copias certificadas', 350, 'producto']
+    ],
+    gastos: ['Renta', 'Nómina', 'Derechos y trámites', 'Servicios (luz, agua, internet)', 'Publicidad', 'Papelería', 'Otros']
+  },
+  materiales: {
+    rubro: 'Materiales de construcción', nombre: 'Materiales Demo', color: '#B91C1C', meta: 650000,
+    t: { agenda: 'Entregas', unidad: 'entrega', cliente: 'cliente', clientes: 'Clientes y obras', staff: 'Chofer' },
+    staff: ['Mostrador', 'Camión 1', 'Camión 2'],
+    horario: [8, 18],
+    cat: [
+      ['Cemento 50 kg', 245, 'producto'], ['Varilla 3/8 (pieza)', 165, 'producto'], ['Vigueta 4 m', 520, 'producto'], ['Bovedilla', 28, 'producto'],
+      ['Block 15x20x40', 16, 'producto'], ['Mortero 50 kg', 150, 'producto'], ['Malla electrosoldada', 980, 'producto'], ['Flete en Tepic', 450, 'servicio', 90]
+    ],
+    gastos: ['Mercancía', 'Diésel y fletes', 'Nómina', 'Renta', 'Mantenimiento de camiones', 'Publicidad', 'Otros']
   }
 };

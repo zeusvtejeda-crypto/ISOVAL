@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Demo de página web · VILLEDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--c:#1E3A5F;--bg:#F7F5F0;--card:#fff;--ink:#1A1A1A;--mid:#5B5B5B;--line:rgba(0,0,0,.09);--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.demo{background:#111;color:#eee;font-size:12.5px;text-align:center;padding:8px 14px}
+.demo b{color:#fff}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{text-decoration:none;font-family:Fraunces,serif;font-weight:600;font-size:19px;display:flex;align-items:center;gap:10px;min-width:0}
+.logo span.m{width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.logo b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .r{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--c);color:#fff;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.s{padding:9px 14px;font-size:13px}
+.lang{font:600 12px Inter;border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:#fff;cursor:pointer}
+.hero{padding:72px 0 56px}
+.kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:600}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(34px,6vw,60px);line-height:1.05;margin:14px 0 18px;max-width:14ch}
+.hero p{font-size:18px;color:var(--mid);max-width:56ch}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chip{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+section{padding:56px 0}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.1;margin-bottom:10px}
+.sub{color:var(--mid);margin-bottom:28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:var(--mid);font-size:14.5px}
+.card .pr{font-family:Fraunces,serif;font-size:26px;margin-top:12px}
+.card .pr small{font:500 13px Inter;color:var(--mid)}
+.ic{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;margin-bottom:14px;font-size:19px}
+.dark{background:#141414;color:#f2f2f2}
+.dark .sub,.dark .card p{color:#b5b5b5}
+.dark .card{background:#1d1d1d;border-color:#2c2c2c}
+form{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;font:15px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.dark input,.dark select,.dark textarea{background:#222;border-color:#333;color:#f2f2f2}
+.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.day b{display:block;margin-bottom:6px}
+.day span{display:block;font-size:13px;color:var(--mid);padding:3px 0}
+.cart{position:sticky;bottom:14px;margin-top:18px;background:#111;color:#fff;border-radius:16px;padding:14px 16px;display:none;align-items:center;justify-content:space-between;gap:12px}
+.cart.on{display:flex}
+.qty{display:flex;align-items:center;gap:8px;margin-top:12px}
+.qty button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:17px;cursor:pointer}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{color:var(--mid);margin-top:8px}
+footer{padding:36px 0 90px;color:var(--mid);font-size:13px;border-top:1px solid var(--line)}
+.fab{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);text-decoration:none;font-size:26px;z-index:9}
+.note{font-size:12.5px;color:var(--mid);margin-top:10px}
+@media(max-width:620px){.two{grid-template-columns:1fr}.nav .r .btn{display:none}.hero{padding:48px 0 36px}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo"></div>
+<header><div class="wrap nav"><a class="logo" href="#"><span class="m" id="mono"></span><b id="bn"></b></a><div class="r"><button class="lang" id="lang" hidden>EN</button><a class="btn s" id="hcta" href="#contacto"></a></div></div></header>
+<main id="app"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="fab" id="fab" aria-label="WhatsApp" target="_blank" rel="noopener">✆</a>
+<script>
+(function(){
+var Q=new URLSearchParams(location.search);
+var tipo=Q.get('tipo')||'legal',giro=Q.get('giro')||'materiales';
+var N=(Q.get('n')||'').trim().slice(0,70);
+var WA=(Q.get('wa')||'').replace(/\D/g,'');if(WA.length===10)WA='52'+WA;
+var CITY=(Q.get('ciudad')||(tipo==='pilates'?'Puerto Vallarta':'Tepic')).slice(0,40);
+var L=Q.get('lang')==='en'?'en':'es';
+var COL={legal:'#1E3A5F',pilates:'#7C8F6E',catalogo:giro==='solar'?'#E89B0C':'#B91C1C'};
+var c=Q.get('c');document.documentElement.style.setProperty('--c',/^#[0-9a-f]{6}$/i.test(c||'')?c:COL[tipo]||'#1E3A5F');
+function esc(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function wa(t){return 'https://wa.me/'+(WA||'')+'?text='+encodeURIComponent(t)}
+function $(s){return document.querySelector(s)}
+var name=N||({legal:'Despacho Jurídico',pilates:'Pilates Studio',catalogo:giro==='solar'?'Energía Solar':'Materiales para Construcción'})[tipo];
+$('#bn').textContent=name;$('#mono').textContent=name.charAt(0).toUpperCase();document.title=name+' · demo de página web';
+
+/* ───── contenido ───── */
+var V={};
+V.legal=function(){return {
+ cta:'Agendar consulta',
+ html:
+ '<section class="hero"><div class="wrap"><div class="kick">Abogados en '+esc(CITY)+', Nayarit</div><h1>Asesoría legal clara, presencial o a distancia.</h1><p>En '+esc(name)+' te explicamos tu caso en lenguaje sencillo, te decimos cuánto cuesta y cuánto tarda, y te acompañamos hasta resolverlo.</p><div class="cta"><a class="btn" href="#contacto">Agendar consulta</a><a class="btn g" href="'+wa('Hola, quiero información sobre una consulta legal.')+'" target="_blank" rel="noopener">Escribir por WhatsApp</a></div><div class="chips"><span class="chip">Consulta por videollamada</span><span class="chip">Respuesta en menos de 24 h</span><span class="chip">Confidencialidad total</span></div></div></section>'+
+ '<section><div class="wrap"><h2>Áreas de práctica</h2><p class="sub">Elige el área y agenda tu consulta inicial.</p><div class="grid">'+
+ [['⚖','Familiar','Divorcios, pensión alimenticia, guarda y custodia, reconocimiento de paternidad.'],['🏛','Civil','Contratos, arrendamientos, cobranza, juicios sucesorios y testamentos.'],['👷','Laboral','Despidos injustificados, finiquitos, demandas y defensa patronal.'],['🛡','Penal','Defensa, denuncias y acompañamiento ante el Ministerio Público.'],['🏢','Mercantil y empresas','Constitución de sociedades, contratos y pagarés.'],['📄','Amparo','Protección de tus derechos frente a actos de autoridad.']].map(function(a){return '<div class="card"><div class="ic">'+a[0]+'</div><h3>'+a[1]+'</h3><p>'+a[2]+'</p></div>'}).join('')+
+ '</div></div></section>'+
+ '<section class="dark"><div class="wrap"><h2>Cómo funciona la consulta a distancia</h2><p class="sub">Atendemos a clientes de todo Nayarit y de fuera del estado sin que tengan que trasladarse.</p><div class="grid">'+
+ [['1','Agenda','Eliges el día, la hora y el área. Recibes la confirmación por WhatsApp.'],['2','Envía tus documentos','Compártelos con anticipación por un canal seguro.'],['3','Videollamada','Revisamos tu caso y te damos opciones, costos y tiempos.'],['4','Seguimiento','Te avisamos de cada avance de tu asunto.']].map(function(a){return '<div class="card"><div class="ic">'+a[0]+'</div><h3>'+a[1]+'</h3><p>'+a[2]+'</p></div>'}).join('')+
+ '</div></div></section>'+
+ '<section id="contacto"><div class="wrap" style="max-width:680px"><h2>Agenda tu consulta</h2><p class="sub">Llena el formulario y se abrirá WhatsApp con tu solicitud lista para enviar.</p><form id="f"><div class="two"><div><label>Nombre</label><input name="nombre" required/></div><div><label>Teléfono</label><input name="tel" inputmode="tel" required/></div></div><div class="two"><div><label>Área</label><select name="area"><option>Familiar</option><option>Civil</option><option>Laboral</option><option>Penal</option><option>Mercantil</option><option>Amparo</option><option>No estoy seguro</option></select></div><div><label>Modalidad</label><select name="modo"><option>Presencial</option><option>Videollamada</option></select></div></div><div class="two"><div><label>Fecha preferida</label><input type="date" name="fecha"/></div><div><label>Horario</label><select name="hora"><option>Mañana</option><option>Tarde</option></select></div></div><div><label>Cuéntanos brevemente tu caso</label><textarea name="caso" rows="3"></textarea></div><button class="btn" type="submit">Solicitar consulta</button><p class="note">Tus datos solo se usan para darte seguimiento.</p></form></div></section>'+
+ '<section class="faq"><div class="wrap" style="max-width:760px"><h2>Preguntas frecuentes</h2>'+
+ [['¿Cuánto cuesta la consulta inicial?','Se informa al agendar. Si contratas el servicio, se puede bonificar al costo total.'],['¿Atienden fuera de '+esc(CITY)+'?','Sí. La consulta por videollamada tiene la misma validez para orientarte.'],['¿Cuánto tarda un divorcio?','Depende del tipo: uno voluntario puede resolverse en semanas. En la consulta te damos un tiempo estimado para tu caso.']].map(function(a){return '<details><summary>'+a[0]+'</summary><p>'+a[1]+'</p></details>'}).join('')+'</div></section>',
+ submit:function(d){return 'Hola, soy '+d.nombre+' ('+d.tel+'). Quiero agendar una consulta de '+d.area+' ('+d.modo.toLowerCase()+')'+(d.fecha?' para el '+d.fecha:'')+', horario: '+d.hora.toLowerCase()+'.'+(d.caso?' Mi caso: '+d.caso:'')}
+}};
+
+V.pilates=function(){var en=L==='en';var t=function(es,e){return en?e:es};return {
+ cta:t('Reservar clase','Book a class'),
+ html:
+ '<section class="hero"><div class="wrap"><div class="kick">Reformer Pilates · '+esc(CITY)+'</div><h1>'+t('Muévete mejor. Siéntete más fuerte.','Move better. Feel stronger.')+'</h1><p>'+t('Clases de Reformer en grupos pequeños, privadas y para principiantes. Reserva en segundos y llega a tu clase.','Small-group, private and beginner Reformer classes. Book in seconds and just show up.')+'</p><div class="cta"><a class="btn" href="#contacto">'+t('Reservar clase muestra','Book a trial class')+'</a><a class="btn g" href="#paquetes">'+t('Ver paquetes','See packages')+'</a></div><div class="chips"><span class="chip">'+t('Máximo 6 personas por clase','Max 6 people per class')+'</span><span class="chip">'+t('Instructoras certificadas','Certified instructors')+'</span><span class="chip">English spoken</span></div></div></section>'+
+ '<section><div class="wrap"><h2>'+t('Horario de la semana','Weekly schedule')+'</h2><p class="sub">'+t('Toca una clase para reservarla.','Tap a class to book it.')+'</p><div class="sched">'+
+ [[t('Lun','Mon'),['7:00 Reformer','9:00 Mat','19:00 Reformer']],[t('Mar','Tue'),['8:00 Reformer','18:00 '+t('Principiantes','Beginners')]],[t('Mié','Wed'),['7:00 Reformer','9:00 Mat','19:00 Reformer']],[t('Jue','Thu'),['8:00 Reformer','18:00 '+t('Principiantes','Beginners')]],[t('Vie','Fri'),['7:00 Reformer','17:00 Stretch']],[t('Sáb','Sat'),['9:00 Reformer','10:30 Reformer']]].map(function(d){return '<div class="day"><b>'+d[0]+'</b>'+d[1].map(function(h){return '<span><a href="#contacto" data-cls="'+esc(d[0]+' '+h)+'">'+esc(h)+'</a></span>'}).join('')+'</div>'}).join('')+
+ '</div></div></section>'+
+ '<section class="dark" id="paquetes"><div class="wrap"><h2>'+t('Paquetes','Packages')+'</h2><p class="sub">'+t('Precios de ejemplo para la demo.','Sample prices for this demo.')+'</p><div class="grid">'+
+ [[t('Clase muestra','Trial class'),'$250',t('Una sola vez','One time only')],[t('Paquete 8 clases','8-class pack'),'$1,900',t('Vigencia 30 días','Valid 30 days')],[t('Paquete 12 clases','12-class pack'),'$2,600',t('Vigencia 45 días','Valid 45 days')],[t('Ilimitado mensual','Unlimited monthly'),'$3,200',t('Clases grupales','Group classes')]].map(function(a){return '<div class="card"><h3>'+a[0]+'</h3><p>'+a[2]+'</p><div class="pr">'+a[1]+' <small>MXN</small></div></div>'}).join('')+
+ '</div></div></section>'+
+ '<section id="contacto"><div class="wrap" style="max-width:680px"><h2>'+t('Reserva tu lugar','Book your spot')+'</h2><p class="sub">'+t('Se abrirá WhatsApp con tu reserva lista para enviar.','WhatsApp will open with your booking ready to send.')+'</p><form id="f"><div class="two"><div><label>'+t('Nombre','Name')+'</label><input name="nombre" required/></div><div><label>'+t('Teléfono','Phone')+'</label><input name="tel" inputmode="tel" required/></div></div><div class="two"><div><label>'+t('Clase','Class')+'</label><input name="clase" id="clase" placeholder="'+t('Ej. Lun 7:00 Reformer','e.g. Mon 7:00 Reformer')+'"/></div><div><label>'+t('Paquete','Package')+'</label><select name="paq"><option>'+t('Clase muestra','Trial class')+'</option><option>'+t('Paquete 8 clases','8-class pack')+'</option><option>'+t('Paquete 12 clases','12-class pack')+'</option><option>'+t('Ilimitado mensual','Unlimited monthly')+'</option></select></div></div><div><label>'+t('¿Alguna lesión o comentario?','Any injury or comment?')+'</label><textarea name="caso" rows="2"></textarea></div><button class="btn" type="submit">'+t('Reservar','Book')+'</button></form></div></section>',
+ submit:function(d){return en?'Hi! I\'m '+d.nombre+' ('+d.tel+'). I\'d like to book '+(d.clase||'a class')+' – '+d.paq+'.'+(d.caso?' Note: '+d.caso:''):'Hola, soy '+d.nombre+' ('+d.tel+'). Quiero reservar '+(d.clase||'una clase')+' – '+d.paq+'.'+(d.caso?' Nota: '+d.caso:'')}
+}};
+
+V.catalogo=function(){var sol=giro==='solar';var items=sol?[
+ ['Panel solar 550 W','pieza',4200],['Inversor 5 kW','pieza',18500],['Microinversor 2 paneles','pieza',5600],['Estructura de aluminio (2 paneles)','juego',1900],['Cable solar 6 mm','metro',28],['Monitoreo wifi','pieza',2500],['Sistema 6 paneles instalado','sistema',62000],['Sistema 10 paneles instalado','sistema',98000]
+]:[
+ ['Cemento gris 50 kg','bulto',245],['Varilla 3/8"','pieza',165],['Vigueta 4 m','pieza',520],['Bovedilla','pieza',28],['Block 15x20x40','pieza',16],['Mortero 50 kg','bulto',150],['Malla electrosoldada 6x6','rollo',980],['Arena','m³',420],['Grava','m³',460],['Alambre recocido','kg',38]
+];return {
+ cta:'Cotizar por WhatsApp',
+ html:
+ '<section class="hero"><div class="wrap"><div class="kick">'+(sol?'Equipos e instalación solar':'Materiales para construcción')+' · '+esc(CITY)+'</div><h1>'+(sol?'Arma tu sistema y cotiza en un minuto.':'Arma tu pedido y cotiza en un minuto.')+'</h1><p>Elige productos y cantidades. Te llega la cotización por WhatsApp con disponibilidad'+(sol?' e instalación.':' y costo de flete.')+'</p><div class="cta"><a class="btn" href="#catalogo">Ver catálogo</a></div><div class="chips">'+(sol?'<span class="chip">Instalación certificada</span><span class="chip">Trámite CFE incluido</span><span class="chip">Financiamiento</span>':'<span class="chip">Entrega en obra</span><span class="chip">Precios para constructores</span><span class="chip">Facturamos</span>')+'</div></div></section>'+
+ '<section id="catalogo"><div class="wrap"><h2>Catálogo</h2><p class="sub">Precios de ejemplo para la demo. El negocio los actualiza desde su panel.</p><div class="grid">'+
+ items.map(function(a,i){return '<div class="card"><h3>'+esc(a[0])+'</h3><p>Precio por '+a[1]+'</p><div class="pr">$'+a[2].toLocaleString('es-MX')+'</div><div class="qty"><button data-m="'+i+'">−</button><b id="q'+i+'">0</b><button data-p="'+i+'">+</button></div></div>'}).join('')+
+ '</div><div class="cart" id="cart"><span id="ct"></span><button class="btn" id="send" style="background:#25D366">Pedir cotización</button></div></div></section>',
+ items:items
+}};
+
+var cur=(V[tipo]||V.legal)();
+$('#app').innerHTML=cur.html;
+$('#hcta').textContent=cur.cta;
+$('#fab').href=wa(tipo==='pilates'&&L==='en'?'Hi! I\'d like information about classes.':'Hola, quiero información.');
+$('#demo').innerHTML='Demo de propuesta para <b>'+esc(name)+'</b> · preparada por VILLEDA · no es un sitio oficial';
+$('#foot').innerHTML='© '+new Date().getFullYear()+' '+esc(name)+' · '+esc(CITY)+'<br/>Demo hecha con VILLEDA: página web + reservas por WhatsApp + panel administrativo.';
+if(tipo==='pilates'){var lb=$('#lang');lb.hidden=false;lb.textContent=L==='en'?'ES':'EN';lb.onclick=function(){Q.set('lang',L==='en'?'es':'en');location.search=Q.toString()};document.documentElement.lang=L}
+document.querySelectorAll('[data-cls]').forEach(function(a){a.onclick=function(){var i=$('#clase');if(i)i.value=a.dataset.cls}});
+var f=$('#f');if(f)f.onsubmit=function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});window.open(wa(cur.submit(d)),'_blank','noopener')};
+if(cur.items){var q=cur.items.map(function(){return 0});
+ var upd=function(){var tot=0,n=0;q.forEach(function(x,i){document.getElementById('q'+i).textContent=x;tot+=x*cur.items[i][2];n+=x});$('#cart').classList.toggle('on',n>0);$('#ct').innerHTML='<b>'+n+'</b> artículos · $'+tot.toLocaleString('es-MX')};
+ document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){q[+b.dataset.p]++;upd()}});
+ document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){var i=+b.dataset.m;if(q[i])q[i]--;upd()}});
+ $('#send').onclick=function(){var tot=0,t='Hola, quiero cotizar:\n';q.forEach(function(x,i){if(x){var it=cur.items[i];t+='• '+x+' '+it[1]+' – '+it[0]+'\n';tot+=x*it[2]}});t+='Total estimado: $'+tot.toLocaleString('es-MX')+'\n¿Tienen disponibilidad'+(giro==='solar'?' e instalación?':' y costo de envío?');window.open(wa(t),'_blank','noopener')};
+}
+})();
+</script>
+</body>
+</html>

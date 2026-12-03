@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Cotizador solar · demo VILLEDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--c:#E89B0C;--bg:#0E1116;--card:#161B22;--ink:#F2F4F7;--mid:#9AA4B2;--line:#262D37}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,color-mix(in srgb,var(--c) 22%,transparent),transparent),var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+.demo{background:#000;color:#ccc;font-size:12.5px;text-align:center;padding:8px 14px}.demo b{color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.m{width:40px;height:40px;border-radius:12px;background:var(--c);display:grid;place-items:center;font-weight:700;color:#111}
+.top b{font-size:18px}.top small{display:block;color:var(--mid);font-size:13px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin-bottom:10px}
+.lead{color:var(--mid);font-size:16.5px;max-width:58ch;margin-bottom:26px}
+.g{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:#cfd6df}
+label:first-child{margin-top:0}
+input,select{width:100%;font:16px Inter;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0E1116;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--c)}
+.val{font-size:30px;font-weight:700}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}
+.k{background:#0E1116;border:1px solid var(--line);border-radius:14px;padding:14px}
+.k small{display:block;color:var(--mid);font-size:12px;margin-bottom:4px}
+.k b{font-size:22px}
+.k.hl{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#0E1116)}
+.bar{height:10px;border-radius:9px;background:#0E1116;border:1px solid var(--line);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .4s}
+.row{display:flex;justify-content:space-between;font-size:13px;color:var(--mid)}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px;font:700 15px Inter;cursor:pointer;background:#25D366;color:#06210f;margin-top:16px}
+.note{font-size:12px;color:var(--mid);margin-top:12px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.steps .card{padding:18px}.steps b{display:block;margin-bottom:4px}.steps p{color:var(--mid);font-size:14px}
+@media(max-width:760px){.g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo"></div>
+<div class="wrap">
+  <div class="top"><span class="m" id="mono"></span><div><b id="bn"></b><small id="city"></small></div></div>
+  <h1>¿Cuánto ahorrarías con paneles solares?</h1>
+  <p class="lead">Mueve el monto de tu recibo de luz y ve al instante cuántos paneles necesitas, la inversión aproximada y en cuánto tiempo la recuperas.</p>
+  <div class="g">
+    <div class="card">
+      <label for="pago">¿Cuánto pagas de luz cada bimestre?</label>
+      <div class="val" id="pagoV"></div>
+      <input type="range" id="pago" min="800" max="30000" step="100" value="4500"/>
+      <label for="tipo">Tipo de inmueble</label>
+      <select id="tipo"><option value="casa">Casa habitación</option><option value="negocio">Negocio / comercio</option></select>
+      <label for="fin">Forma de pago</label>
+      <select id="fin"><option value="contado">Contado</option><option value="12">12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option></select>
+      <div class="two"><div><label for="nom">Tu nombre</label><input id="nom" autocomplete="name"/></div><div><label for="col">Colonia</label><input id="col"/></div></div>
+    </div>
+    <div class="card">
+      <div class="kpis">
+        <div class="k"><small>Paneles de 550 W</small><b id="pan"></b></div>
+        <div class="k"><small>Potencia del sistema</small><b id="kw"></b></div>
+        <div class="k hl"><small>Inversión estimada</small><b id="inv"></b></div>
+        <div class="k hl"><small id="mlab">Recuperas tu inversión en</small><b id="roi"></b></div>
+      </div>
+      <div class="row"><span>Recibo actual</span><span id="r1"></span></div><div class="bar"><i style="width:100%;background:#E5484D"></i></div>
+      <div class="row"><span>Recibo con paneles</span><span id="r2"></span></div><div class="bar"><i id="b2"></i></div>
+      <div class="row" style="margin-top:12px"><span>Ahorro en 25 años</span><b id="a25" style="color:var(--ink)"></b></div>
+      <button class="btn" id="send">Recibir cotización formal por WhatsApp</button>
+      <p class="note">Estimación con 5.4 horas de sol pico en Nayarit y una tarifa promedio. La cotización final se confirma en la visita técnica.</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="card"><b>1. Cotiza aquí</b><p>El cliente ve su ahorro en segundos, desde su celular.</p></div>
+    <div class="card"><b>2. Llega a tu WhatsApp</b><p>Con su nombre, recibo, sistema sugerido y forma de pago.</p></div>
+    <div class="card"><b>3. Se registra en tu CRM</b><p>Visita, instalación, trámite con CFE y mantenimiento, todo con seguimiento.</p></div>
+  </div>
+</div>
+<script>
+(function(){
+var Q=new URLSearchParams(location.search),$=function(s){return document.querySelector(s)};
+var N=(Q.get('n')||'Energía Solar').trim().slice(0,70),CITY=(Q.get('ciudad')||'Tepic, Nayarit').slice(0,40);
+var WA=(Q.get('wa')||'').replace(/\D/g,'');if(WA.length===10)WA='52'+WA;
+var c=Q.get('c');if(/^#[0-9a-f]{6}$/i.test(c||''))document.documentElement.style.setProperty('--c',c);
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})};
+$('#bn').textContent=N;$('#mono').textContent=N.charAt(0).toUpperCase();$('#city').textContent=CITY;document.title='Cotizador solar · '+N;
+$('#demo').innerHTML='Demo de propuesta para <b>'+esc(N)+'</b> · preparada por VILLEDA · no es un sitio oficial';
+var mx=function(n){return '$'+Math.round(n).toLocaleString('es-MX')};
+var st={};
+function calc(){
+  var pago=+$('#pago').value,neg=$('#tipo').value==='negocio';
+  var precioKwh=neg?5.2:(pago>2500?4.1:2.6);          // DAC/comercial vs. doméstico
+  var kwhBim=pago/precioKwh, kwhDia=kwhBim/60;
+  var kwp=kwhDia/(5.4*0.8);
+  var pan=Math.max(2,Math.ceil(kwp*1000/550)); kwp=pan*0.55;
+  var inv=Math.max(28000,kwp*17500+9000);
+  var reciboNuevo=neg?Math.max(180,pago*0.07):130;    // cargo mínimo / medidor bidireccional
+  var ahorroBim=pago-reciboNuevo, ahorroAnual=ahorroBim*6;
+  var fin=$('#fin').value,tasa={contado:0,'12':.10,'24':.18,'36':.26}[fin],invT=inv*(1+tasa);
+  var anios=invT/ahorroAnual;
+  st={pago:pago,pan:pan,kwp:kwp,inv:invT,nuevo:reciboNuevo,anios:anios,fin:fin,neg:neg};
+  $('#pagoV').textContent=mx(pago);$('#pan').textContent=pan;$('#kw').textContent=kwp.toFixed(2)+' kWp';
+  $('#inv').textContent=mx(invT)+(fin!=='contado'?'':'');
+  $('#mlab').textContent=fin==='contado'?'Recuperas tu inversión en':'Mensualidad aprox.';
+  $('#roi').textContent=fin==='contado'?(anios<1?Math.round(anios*12)+' meses':anios.toFixed(1)+' años'):mx(invT/+fin)+'/mes';
+  $('#r1').textContent=mx(pago);$('#r2').textContent=mx(reciboNuevo);$('#b2').style.width=Math.max(3,reciboNuevo/pago*100)+'%';
+  $('#a25').textContent=mx(ahorroAnual*25*1.35-invT);
+}
+['pago','tipo','fin'].forEach(function(id){$('#'+id).addEventListener('input',calc)});calc();
+$('#send').onclick=function(){
+  var nm=$('#nom').value.trim(),cl=$('#col').value.trim();
+  var t='Hola, usé su cotizador solar.\n'+(nm?'Nombre: '+nm+'\n':'')+(cl?'Colonia: '+cl+'\n':'')+'Inmueble: '+(st.neg?'negocio':'casa')+'\nPago bimestral: '+mx(st.pago)+'\nSistema sugerido: '+st.pan+' paneles ('+st.kwp.toFixed(2)+' kWp)\nInversión estimada: '+mx(st.inv)+'\nForma de pago: '+(st.fin==='contado'?'contado':st.fin+' meses')+'\nQuiero agendar la visita técnica.';
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener');
+};
+})();
+</script>
+</body>
+</html>

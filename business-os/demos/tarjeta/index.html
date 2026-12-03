@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Tarjeta digital NFC · demo VILLEDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--c:#1E3A5F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#EEF0F3;color:#15181D;min-height:100vh;-webkit-font-smoothing:antialiased}
+.demo{background:#111;color:#ccc;font-size:12px;text-align:center;padding:8px 14px}.demo b{color:#fff}
+.wrap{max-width:430px;margin:0 auto;padding:22px 16px 40px}
+.card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.12)}
+.cv{height:120px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000))}
+.av{width:92px;height:92px;border-radius:50%;margin:-46px auto 0;background:#fff;padding:5px}
+.av span{width:100%;height:100%;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 34px Fraunces,serif}
+.who{text-align:center;padding:12px 22px 6px}
+h1{font:600 25px Fraunces,serif;line-height:1.15}
+.role{color:#5B6472;font-size:14.5px;margin-top:4px}
+.org{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:6px 12px;border-radius:999px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 20px 6px}
+.a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#15181D;font-size:12.5px;font-weight:500}
+.a i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-size:22px;background:#F2F4F7}
+.a.wa i{background:#25D366;color:#fff}
+.list{padding:12px 20px 4px}
+.li{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #EEF0F3;text-decoration:none;color:inherit}
+.li i{font-style:normal;width:36px;height:36px;border-radius:11px;background:#F2F4F7;display:grid;place-items:center;flex:none}
+.li small{display:block;color:#5B6472;font-size:12px}
+.li b{font-weight:500;font-size:14.5px;word-break:break-word}
+.save{display:block;margin:16px 20px 22px;padding:15px;border-radius:16px;border:0;width:calc(100% - 40px);background:var(--c);color:#fff;font:600 15px Inter;cursor:pointer}
+.foot{text-align:center;color:#6B7280;font-size:12px;margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="demo" id="demo"></div>
+<div class="wrap">
+  <div class="card">
+    <div class="cv"></div>
+    <div class="av"><span id="ini"></span></div>
+    <div class="who"><h1 id="nm"></h1><p class="role" id="rl"></p><span class="org" id="org"></span></div>
+    <div class="acts" id="acts"></div>
+    <div class="list" id="list"></div>
+    <button class="save" id="save">Guardar contacto</button>
+  </div>
+  <p class="foot">Acerca el teléfono a la tarjeta NFC o escanea su QR para abrir este perfil.<br/>Se puede actualizar en cualquier momento sin reimprimir.</p>
+</div>
+<script>
+(function(){
+var Q=new URLSearchParams(location.search),$=function(s){return document.querySelector(s)};
+var g=function(k,d,m){return (Q.get(k)||d||'').trim().slice(0,m||80)};
+var nombre=g('nombre','Lic. Nombre Apellido'),cargo=g('cargo','Abogado'),org=g('n','Despacho Demo'),city=g('ciudad','Tepic, Nayarit');
+var tel=g('tel').replace(/\D/g,''),mail=g('mail'),web=g('web'),dir=g('dir',city,120);
+var wa=tel.length===10?'52'+tel:tel;
+var c=Q.get('c');if(/^#[0-9a-f]{6}$/i.test(c||''))document.documentElement.style.setProperty('--c',c);
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})};
+document.title=nombre+' · '+org;
+$('#demo').innerHTML='Demo de propuesta para <b>'+esc(org)+'</b> · preparada por VILLEDA';
+$('#ini').textContent=(nombre.replace(/^(Lic|Ing|Arq|Dr|Dra|Mtro|Mtra)\.?\s+/i,'').charAt(0)||'V').toUpperCase();
+$('#nm').textContent=nombre;$('#rl').textContent=cargo;$('#org').textContent=org;
+var fmt=tel.length===10?tel.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3'):tel;
+$('#acts').innerHTML=
+  '<a class="a" href="'+(tel?'tel:+'+wa:'#')+'"><i>✆</i>Llamar</a>'+
+  '<a class="a wa" href="https://wa.me/'+wa+'?text='+encodeURIComponent('Hola, vi su tarjeta digital y quiero información.')+'" target="_blank" rel="noopener"><i>💬</i>WhatsApp</a>'+
+  '<a class="a" href="https://www.google.com/maps/search/'+encodeURIComponent(org+' '+city)+'" target="_blank" rel="noopener"><i>📍</i>Ubicación</a>';
+var L=[];
+if(tel)L.push(['✆','Teléfono',fmt,'tel:+'+wa]);
+if(mail)L.push(['✉','Correo',mail,'mailto:'+mail]);
+if(web)L.push(['🌐','Sitio web',web.replace(/^https?:\/\//,''),/^https?:/.test(web)?web:'https://'+web]);
+L.push(['📍','Dirección',dir,'https://www.google.com/maps/search/'+encodeURIComponent(org+' '+city)]);
+L.push(['🗓','Agenda','Solicitar cita','https://wa.me/'+wa+'?text='+encodeURIComponent('Hola, quiero agendar una cita.')]);
+$('#list').innerHTML=L.map(function(x){return '<a class="li" href="'+esc(x[3])+'"'+(/^https/.test(x[3])?' target="_blank" rel="noopener"':'')+'><i>'+x[0]+'</i><span><small>'+x[1]+'</small><b>'+esc(x[2])+'</b></span></a>'}).join('');
+$('#save').onclick=function(){
+  var v=['BEGIN:VCARD','VERSION:3.0','FN:'+nombre,'ORG:'+org,'TITLE:'+cargo];
+  if(tel)v.push('TEL;TYPE=CELL:+'+wa);if(mail)v.push('EMAIL:'+mail);if(web)v.push('URL:'+web);v.push('ADR;TYPE=WORK:;;'+dir+';;;;','URL;TYPE=card:'+location.href,'END:VCARD');
+  var b=new Blob([v.join('\r\n')],{type:'text/vcard'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(nombre||'contacto').replace(/[^\w\s.-]/g,'')+'.vcf';document.body.appendChild(a);a.click();a.remove();
+};
+})();
+</script>
+</body>
+</html>
