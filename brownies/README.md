@@ -21,3 +21,5 @@ Importa el repo, **Root Directory = `brownies`**, define las 2 variables de ento
 - Preloader: progreso real (fuentes + load + imágenes configuradas), botón "Omitir", se salta en visitas repetidas de la sesión y con `prefers-reduced-motion`.
 - Scroll pinned/horizontal solo con movimiento permitido; en móvil la escena 3 se apila.
 - React Three Fiber no se incluye: no hay modelos 3D reales.
+
+Despliegue: Vercel, Root Directory `brownies`, variable `NEXT_PUBLIC_WHATSAPP`.
