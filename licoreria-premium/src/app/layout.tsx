@@ -8,7 +8,7 @@ const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500"],
 const comic = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-comic", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const SITE = "https://licoreria-premium-mocha.vercel.app";
+const SITE = "https://reservaagave.com";
 const TITLE = "Tequilas premium en Tepic, Nayarit · Reserva Agave";
 const DESC = "Tequilas premium en Tepic con precios publicados desde $340 MXN. Arma tu pedido y confírmalo por WhatsApp; entrega según tu zona. Venta solo a mayores de 18 años.";
 

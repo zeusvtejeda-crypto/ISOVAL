@@ -1,7 +1,7 @@
 import { visibleProducts } from "@/config/products";
 import { siteConfig } from "@/config/site";
 
-const SITE = "https://licoreria-premium-mocha.vercel.app";
+const SITE = "https://reservaagave.com";
 
 /** Datos estructurados: negocio local + productos con precio (sin inventar existencias). */
 export function JsonLd() {
