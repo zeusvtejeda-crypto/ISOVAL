@@ -8,7 +8,7 @@ export const siteConfig = {
   tagline: "Licorería de autor",
   city: "Tepic, Nayarit",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "523111038344",
-  whatsappGreeting: "Hola, me gustaría recibir información sobre su catálogo de tequilas.",
+  whatsappGreeting: "Hola, me gustaría recibir información sobre su catálogo de licores.",
   currency: "MXN",
   locale: "es-MX",
 } as const;

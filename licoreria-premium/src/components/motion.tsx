@@ -64,7 +64,7 @@ export function Intro({ brand, onDone }: { brand: string; onDone: () => void }) 
               animate={{ opacity: 1, letterSpacing: "0.32em" }}
               transition={{ delay: 1, duration: 1, ease }}
             >
-              Colección de tequilas
+              Colección de licores
             </motion.p>
           </div>
         </motion.div>

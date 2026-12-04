@@ -60,10 +60,10 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
       {/* Titular */}
       <motion.div style={{ y: textY, opacity: textOpacity }} className="pointer-events-none absolute inset-x-0 top-[calc(max(0.75rem,env(safe-area-inset-top))+4.25rem)] px-5 text-center md:top-28 md:left-10 md:right-auto md:max-w-sm md:px-0 md:text-left lg:left-16">
         <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0)} className="eyebrow">
-          Tequilas premium · Tepic, Nayarit
+          Licores premium · Tepic, Nayarit
         </motion.p>
         <h1 className="font-display mt-3 text-[2rem] leading-[1.05] text-white md:text-5xl">
-          <SplitText text="Tequilas premium" show={ready} delay={0.1} />{" "}
+          <SplitText text="Licores premium" show={ready} delay={0.1} />{" "}
           <SplitText text="en Tepic." show={ready} delay={0.3} wordClassName="italic text-gold" />
         </h1>
         <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0.55)} className="mt-3 text-sm text-white/70">
