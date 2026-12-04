@@ -20,7 +20,7 @@ function fly(from: HTMLElement) {
   if (!target || prefersReduced()) { target && gsap.fromTo(target, { scale: 1.2 }, { scale: 1, duration: 0.4 }); return; }
   const a = from.getBoundingClientRect(), b = target.getBoundingClientRect();
   const dot = document.createElement("div");
-  dot.style.cssText = "position:fixed;z-index:200;width:18px;height:18px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,#fff,#C5A477);box-shadow:0 0 24px #C5A477;left:0;top:0";
+  dot.style.cssText = "position:fixed;z-index:200;width:18px;height:18px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,#fff,#C9A45C);box-shadow:0 0 24px #C9A45C;left:0;top:0";
   document.body.appendChild(dot);
   const sx = a.left + a.width / 2 - 9, sy = a.top + a.height / 2 - 9, ex = b.left + b.width / 2 - 9, ey = b.top + b.height / 2 - 9;
   gsap.set(dot, { x: sx, y: sy });

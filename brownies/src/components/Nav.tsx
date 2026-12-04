@@ -16,7 +16,7 @@ export default function Nav() {
   const [hidden, setHidden] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
-  useEffect(() => onIntro(() => { gsap.fromTo(ref.current, { y: -80, opacity: 0, filter: "blur(12px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.2, ease: "fluid" }); }), []);
+  useEffect(() => onIntro(() => { gsap.fromTo(ref.current, { y: -80, opacity: 0, filter: "blur(12px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.2, ease: "silk" }); }), []);
   useEffect(() => { // oculta al bajar, muestra al subir
     let last = 0;
     const f = () => { const y = window.scrollY; setHidden(y > last && y > 300); last = y; };

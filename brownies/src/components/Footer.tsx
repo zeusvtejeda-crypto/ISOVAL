@@ -20,7 +20,7 @@ export default function Footer() {
     return () => mm.revert();
   }, []);
   return (
-    <footer ref={ref} data-theme="dark" className="relative overflow-hidden px-5 pb-24 pt-14 md:px-12 md:pb-10">
+    <footer ref={ref} data-theme="dark" className="wood relative overflow-hidden px-5 pb-24 pt-14 md:px-12 md:pb-10">
       <div data-foot-line className="mb-8 h-px origin-left bg-gradient-to-r from-gold via-gold/40 to-transparent" />
       <div className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-3">
         <div><p className="eyebrow mb-3">{site.brand.city}, {site.brand.state}</p><p className="max-w-xs opacity-70">{site.brand.claim}. Pedidos por WhatsApp, sujetos a confirmación de disponibilidad, costo y entrega.</p></div>

@@ -16,15 +16,15 @@ export function SceneCine() {
   useEffect(() => {
     const el = ref.current!, mm = gsap.matchMedia(el);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-tile]", { clipPath: "inset(100% 0 0 0)", y: 40, duration: 1.1, stagger: 0.12, ease: "fluid", scrollTrigger: { trigger: el, start: "top 85%", end: "bottom top" } });
-      gsap.from("[data-tile] img", { scale: 1.25, duration: 1.6, stagger: 0.12, ease: "fluid", scrollTrigger: { trigger: el, start: "top 85%", end: "bottom top" } });
+      gsap.from("[data-tile]", { clipPath: "inset(0 50% 0 50%)", opacity: 0, duration: 1.8, stagger: 0.2, ease: "silk", scrollTrigger: { trigger: el, start: "top 85%", end: "bottom top" } });
+      gsap.from("[data-tile] img", { scale: 1.18, duration: 2.4, stagger: 0.2, ease: "silk", scrollTrigger: { trigger: el, start: "top 85%", end: "bottom top" } });
     });
     return () => mm.revert();
   }, []);
   if (!items.length) return null;
   const cls = ["col-span-2 aspect-[4/3] md:col-span-2 md:row-span-2 md:aspect-auto", "aspect-square md:aspect-auto", "aspect-square md:aspect-auto"];
   return (
-    <section id="historia" ref={ref} data-theme="dark" className="px-4 py-10 md:px-12 md:py-16">
+    <section id="historia" ref={ref} data-theme="wood" className="wood px-4 py-10 md:px-12 md:py-16">
       <div className="mx-auto max-w-[1300px]">
         <h2 className="display mb-6 text-[clamp(2rem,5vw,4rem)] uppercase md:mb-8">Hechos a mano. <span className="italic text-gold">Listos para regalar.</span></h2>
         <div className="grid grid-cols-2 gap-3 md:h-[78svh] md:grid-cols-3 md:grid-rows-2 md:gap-4">

@@ -19,8 +19,8 @@ export default function Corporate() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-corp-title] [data-w]", { yPercent: 115, duration: 1.3, stagger: 0.06, ease: "fluid", scrollTrigger: { trigger: ref.current, start: "top 65%", end: "bottom top" } });
-      gsap.from("[data-chip]", { y: 16, opacity: 0, stagger: 0.06, duration: 0.55, ease: "fluid", scrollTrigger: { trigger: "[data-chips]", start: "top 85%", end: "bottom top" } });
+      gsap.from("[data-corp-title] [data-w]", { yPercent: 35, opacity: 0, filter: "blur(10px)", duration: 1.7, stagger: 0.08, ease: "silk", scrollTrigger: { trigger: ref.current, start: "top 65%", end: "bottom top" } });
+      gsap.from("[data-chip]", { y: 16, opacity: 0, stagger: 0.06, duration: 0.55, ease: "silk", scrollTrigger: { trigger: "[data-chips]", start: "top 85%", end: "bottom top" } });
       gsap.fromTo("[data-corp-img]", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.6, ease: "inout", scrollTrigger: { trigger: "[data-corp-img]", start: "top 80%", end: "bottom top" } });
     });
     return () => mm.revert();
@@ -30,11 +30,11 @@ export default function Corporate() {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <section id="empresas" ref={ref} data-theme="light" className="relative px-5 py-16 md:px-12 md:py-24">
+    <section id="empresas" ref={ref} data-theme="wood" className="wood relative px-5 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1400px]">
-        <p className="eyebrow flex items-center gap-2 !text-[#C5A477]"><Building2 size={14} aria-hidden />Escena IV — Regalos empresariales</p>
+        <p className="eyebrow flex items-center gap-2 !text-[#C9A45C]"><Building2 size={14} aria-hidden />Regalos empresariales</p>
         <h2 data-corp-title className="display mt-4 text-[clamp(1.9rem,7.5vw,7rem)] uppercase" aria-label="Los grandes detalles crean grandes relaciones.">
-          <Split text="LOS GRANDES DETALLES" as="span" className="block" /><Split text="CREAN GRANDES" as="span" className="block" /><Split text="RELACIONES." as="span" className="block italic text-[#C5A477]" />
+          <Split text="LOS GRANDES DETALLES" as="span" className="block" /><Split text="CREAN GRANDES" as="span" className="block" /><Split text="RELACIONES." as="span" className="block italic text-[#C9A45C]" />
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
@@ -54,9 +54,9 @@ export default function Corporate() {
               <div><label className="lbl" htmlFor="q-date">Fecha requerida</label><input id="q-date" type="date" min={today} className="field field-light" value={q.date} onChange={set("date")} /></div>
             </div>
             <div><label className="lbl" htmlFor="q-com">Comentarios</label><textarea id="q-com" rows={3} className="field field-light" value={q.comments} onChange={set("comments")} /></div>
-            {!hasPhone() && <p className="rounded-xl bg-[#C5A477]/25 p-3 text-xs">Configura <code>NEXT_PUBLIC_WHATSAPP</code> para activar el envío.</p>}
+            {!hasPhone() && <p className="rounded-xl bg-[#C9A45C]/25 p-3 text-xs">Configura <code>NEXT_PUBLIC_WHATSAPP</code> para activar el envío.</p>}
             <button type="submit" disabled={!hasPhone()} className="btn btn-dark w-full justify-center disabled:opacity-40" data-cursor><Send size={15} aria-hidden />Enviar cotización por WhatsApp</button>
-            {sent && <p role="status" className="text-center text-sm text-[#C5A477]">Se abrió WhatsApp con tu solicitud. ¡Gracias!</p>}
+            {sent && <p role="status" className="text-center text-sm text-[#C9A45C]">Se abrió WhatsApp con tu solicitud. ¡Gracias!</p>}
           </form>
         </div>
       </div>

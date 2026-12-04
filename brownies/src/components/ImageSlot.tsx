@@ -12,7 +12,7 @@ export default function ImageSlot({ pos, emblem, src, alt, hint, className = "",
         <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className="object-cover" style={pos ? { objectPosition: pos } : undefined} />
       ) : emblem ? (
         <div className="absolute inset-0 grid place-items-center" aria-hidden>
-          <div className="absolute h-[70%] w-[70%] rounded-full" style={{ background: "radial-gradient(circle, rgba(197,164,119,.22), transparent 65%)" }} />
+          <div className="absolute h-[70%] w-[70%] rounded-full" style={{ background: "radial-gradient(circle, rgba(201,164,92,.22), transparent 65%)" }} />
           <div className="relative grid h-28 w-28 place-items-center rounded-full border border-gold/40 text-gold">{(() => { const I = emblems[emblem]; return <I strokeWidth={1} className="h-12 w-12" />; })()}</div>
         </div>
       ) : (
