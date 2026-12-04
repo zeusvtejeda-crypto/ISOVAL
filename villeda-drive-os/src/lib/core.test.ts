@@ -195,3 +195,62 @@ describe("evaluaciones", () => {
     const s = { "Reversa": 1, "Dirección": 4 } as const; expect(reinforcement(s)).toEqual(["Reversa"]); expect(pending(s).length).toBe(COMPETENCIES.length - 2);
   });
 });
+
+import { toCSV, csvCell } from "./reports";
+import { prepayroll } from "./payroll";
+import { aging, bucket } from "./collections";
+import { cpl, cpa, roas, parseUtm, referralCode } from "./marketing";
+import { TEMPLATES, canSend, dispatch, reminderAt, render } from "./messaging";
+import { validarSolicitud } from "./cfdi";
+import { BANK, grade } from "./quiz";
+import { answer } from "./assistant";
+import { Inventory } from "./inventory";
+import { students as seedSt } from "./demo";
+
+describe("fase 3", () => {
+  it("CSV neutraliza fórmulas y escapa", () => {
+    expect(csvCell("=HYPERLINK(1)")).toBe("'=HYPERLINK(1)"); expect(csvCell('a,"b"')).toBe('"a,""b"""'); expect(csvCell(-5)).toBe("-5");
+    expect(toCSV(["a"], [["x"]], { title: "T", generated: "d", filters: "f" })).toContain("# Filtros: f");
+  });
+  it("prenómina por esquema", () => {
+    const p = { hours: 10, classes: 20, sales: 100000 };
+    expect(prepayroll({ kind: "fijo", monthly: 800000 }, p)).toBe(800000); expect(prepayroll({ kind: "hora", rate: 5000 }, p)).toBe(50000);
+    expect(prepayroll({ kind: "clase", rate: 7000 }, p)).toBe(140000); expect(prepayroll({ kind: "comision", bps: 1000 }, p)).toBe(10000);
+    expect(prepayroll({ kind: "mixto", base: 100000, perClass: 1000, bps: 500 }, { ...p, bonus: 100 })).toBe(100000 + 20000 + 5000 + 100);
+  });
+  it("antigüedad de saldos", () => {
+    expect(bucket("2026-12-10", "2026-12-01")).toBe("al_corriente"); expect(bucket("2026-10-01", "2026-12-01")).toBe("60+");
+    expect(aging([{ studentId: "a", amount: 100, due: "2026-11-20" }, { studentId: "b", amount: 50, due: "2027-01-01" }], "2026-12-01")).toMatchObject({ "1-30": 100, al_corriente: 50 });
+  });
+  it("marketing", () => {
+    expect(cpl(10000, 4)).toBe(2500); expect(cpa(10000, 0)).toBeNull(); expect(roas(30000, 10000)).toBe(3);
+    expect(parseUtm("/?utm_source=fb&utm_campaign=x")).toEqual({ source: "fb", medium: undefined, campaign: "x" }); expect(referralCode("Ñandú Ruiz", 7)).toBe("NAND-0007");
+  });
+  it("mensajería: consentimiento, ventana 24h y cola sin proveedor", async () => {
+    const now = "2026-12-07T12:00:00Z", t = TEMPLATES[0];
+    expect(canSend({ consent: false, now, template: { ...t, approved: true } }).ok).toBe(false);
+    expect(canSend({ consent: true, now, template: t }).why).toBe("requiere_plantilla_aprobada");
+    expect(canSend({ consent: true, now, template: { ...t, approved: true } }).ok).toBe(true);
+    expect(canSend({ consent: true, now, lastInboundAt: "2026-12-07T01:00:00Z" }).ok).toBe(true);
+    expect(render(t, { nombre: "A", fecha: "lun", hora: "9" })).toContain("A"); expect(() => render(t, {})).toThrow();
+    expect(reminderAt("2026-12-08T16:00:00Z")).toBe("2026-12-07T16:00:00.000Z");
+    const m = await dispatch({ id: 1, to: "52", template: "x", text: "t", status: "en_cola", attempts: 0 }, {});
+    expect(m.status).toBe("en_cola"); expect(m.why).toBe("proveedor_no_configurado");
+  });
+  it("CFDI: solo valida formato", () => {
+    const ok = { rfc: "XAXX010101000", nombre: "Público", cp: "63000", regimen: "612", usoCfdi: "G03", formaPago: "03", metodoPago: "PUE" as const, monto: 100 };
+    expect(validarSolicitud(ok)).toEqual([]); expect(validarSolicitud({ ...ok, rfc: "123", cp: "1" }).length).toBe(2);
+  });
+  it("quiz e inventario", () => {
+    expect(grade({ q1: 1, q2: 0, q3: 0, q4: 0 })).toMatchObject({ correct: 3, pct: 75, weak: ["Señalización"] }); expect(BANK.length).toBe(4);
+    const I = new Inventory(), L = new Ledger(); I.add({ sku: "k", name: "Kit", min: 2, branch: "b1" });
+    I.receive("k", 5, 50000, "OC1", L, "d"); I.receive("k", 5, 50000, "OC1", L, "d"); expect(L.balance("2200")).toBe(50000);
+    I.out("k", 4, "r"); expect(I.low().length).toBe(1); expect(() => I.out("k", 9, "r")).toThrow(); expect(L.trialBalanceOk()).toBe(true);
+  });
+  it("asistente respeta permisos y no inventa", () => {
+    const w = makeWorld("2026-12-04T20:00:00Z"), L = new Ledger();
+    expect(answer("¿Cuánto vendimos hoy?", "instructor", { ledger: L, world: w, students: seedSt })).toContain("permiso");
+    expect(answer("¿Cuánto vendimos hoy?", "propietario", { ledger: L, world: w, students: seedSt })).toContain("Ingreso");
+    expect(answer("qué vehículo gasta más", "propietario", { ledger: L, world: w, students: seedSt })).toContain("No tengo datos");
+  });
+});

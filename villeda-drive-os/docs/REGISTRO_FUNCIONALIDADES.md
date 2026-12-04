@@ -13,5 +13,14 @@ Leyenda: ✅ implementado y probado · 🟡 implementado sin probar contra servi
 | SQL: esquema, RLS, RPC atómicas, inmutabilidad | 🟡 escrito, no ejecutado (ver `PRUEBAS_SQL.md`) |
 | Web pública, panel, portales, CRM, flotilla, caja, finanzas | 🎭 datos ficticios |
 | Pagos reales, MFA/passkeys, backups, CMS | ⛔ requiere cuentas/credenciales y trabajo de integración |
-| WhatsApp oficial, IA, CFDI/PAC, marketing, inventario, LMS, GPS, Calendar, multisucursal UI, reportes PDF/Excel, PWA offline | ⛔ Fase 3 |
+| Reportes CSV (alumnos, clases, pólizas, rentabilidad) con filtro por permiso | ✅ · PDF vía imprimir del navegador |
+| Prenómina (fijo/hora/clase/comisión/mixto), cobranza por antigüedad, inventario con póliza, métricas de marketing | ✅ lógica probada · 🎭 datos ficticios |
+| Mensajería: plantillas, consentimiento, ventana 24 h, cola, adaptador WhatsApp Cloud API | ✅ reglas probadas · 🟡 envío real sin probar (sin credenciales) |
+| Facturación: validación de solicitud (RFC, CP, claves) | ✅ formato · ⛔ timbrado CFDI requiere PAC |
+| Asistente ejecutivo con permisos (sin LLM) | ✅ · ⛔ asistente conversacional con IA requiere clave API |
+| Aula virtual: examen de práctica | 🎭 banco genérico, por validar con reglamento local |
+| Constancias con QR y verificación firmada | ✅ firma/QR · 🎭 sin registro en BD (vigencia/revocación Fase 2) |
+| PWA: service worker solo de activos estáticos públicos | ✅ · ⛔ agenda sin conexión y sincronización no implementadas |
+| Integraciones Meta/Google Ads, Calendar, Maps, GPS, Search Console | ⛔ requieren cuentas y OAuth |
+| Multisucursal en UI, CMS editable, MFA/passkeys, backups automáticos, pagos reales | ⛔ requieren BD y credenciales |
 | Textos legales | ⛔ borradores por redactar con abogado |

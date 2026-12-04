@@ -8,7 +8,7 @@ export interface Entry { id: string; date: string; memo: string; lines: Line[]; 
 /** Catálogo gerencial base (a validar con el contador; no sustituye contabilidad fiscal). */
 export const CHART: Account[] = [
   { code: "1100", name: "Caja (efectivo)", type: "activo" }, { code: "1200", name: "Bancos", type: "activo" },
-  { code: "1300", name: "Cuentas por cobrar", type: "activo" }, { code: "2100", name: "Anticipos de clientes (servicio por prestar)", type: "pasivo" },
+  { code: "1300", name: "Cuentas por cobrar", type: "activo" }, { code: "1400", name: "Inventario", type: "activo" }, { code: "2100", name: "Anticipos de clientes (servicio por prestar)", type: "pasivo" },
   { code: "2200", name: "Cuentas por pagar", type: "pasivo" }, { code: "3100", name: "Capital", type: "capital" },
   { code: "4100", name: "Ingresos por clases", type: "ingreso" }, { code: "5100", name: "Combustible", type: "gasto" },
   { code: "5200", name: "Mantenimiento", type: "gasto" }, { code: "5300", name: "Nómina y comisiones", type: "gasto" },

@@ -22,7 +22,7 @@ export function Shell({ nav, title, children }: { nav: NavItem[]; title: string;
     <div className="min-h-screen md:flex">
       <aside className="glass m-3 hidden w-60 shrink-0 flex-col p-3 md:flex" aria-label="Navegación">
         <Link href="/" className="px-2 py-3 font-semibold leading-tight">VILLEDA Drive OS<div className="mut text-xs font-normal">{tenant.name}</div></Link>
-        <nav className="mt-2 flex-1 space-y-1">{nav.map((n) => (
+        <nav className="mt-2 flex-1 space-y-1 overflow-y-auto">{nav.map((n) => (
           <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined} className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition ${path === n.href ? "bg-[var(--acc)] text-white" : "mut hover:bg-white/5"}`}><span aria-hidden>{n.icon}</span>{n.label}</Link>))}</nav>
         <div className="mut px-2 text-[11px]">{tenant.signature}</div>
       </aside>
