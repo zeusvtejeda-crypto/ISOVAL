@@ -126,3 +126,72 @@ describe("dinero", () => {
     expect(mxn(96000)).toContain("960");
   });
 });
+
+import { can, needsStepUp, MATRIX } from "./rbac";
+import { verifyMercadoPago, verifyStripe } from "./webhooks";
+import { applyVerifiedPayment } from "./payments";
+import { certCode, certFolio, signUrl, verifySigned } from "./signing";
+import { limited } from "./ratelimit";
+import { COMPETENCIES, pending, progress, reinforcement } from "./evaluations";
+import { createHmac } from "node:crypto";
+
+describe("RBAC", () => {
+  it("mínimo privilegio", () => {
+    expect(can("instructor", "finanzas", "ver")).toBe(false);
+    expect(can("recepcion", "finanzas", "ver")).toBe(false);
+    expect(can("contador", "finanzas", "exportar")).toBe(true);
+    expect(can("contador", "caja", "crear")).toBe(false);
+    expect(can("superadmin_tecnico", "datos_personales", "ver")).toBe(false);
+    expect(can("superadmin_tecnico", "finanzas", "ver")).toBe(false);
+    expect(can("propietario", "finanzas", "administrar")).toBe(true);
+    expect(needsStepUp("finanzas", "exportar")).toBe(true);
+    expect(Object.keys(MATRIX).length).toBe(13);
+  });
+});
+describe("webhooks", () => {
+  const body = '{"id":"evt_1"}';
+  const stripeHdr = (t: number, s = "sk") => `t=${t},v1=${createHmac("sha256", s).update(`${t}.${body}`).digest("hex")}`;
+  it("Stripe: firma válida, alterada, caducada", () => {
+    expect(verifyStripe(body, stripeHdr(1000), "sk", 1100)).toBe(true);
+    expect(verifyStripe(body + " ", stripeHdr(1000), "sk", 1100)).toBe(false);
+    expect(verifyStripe(body, stripeHdr(1000, "otro"), "sk", 1100)).toBe(false);
+    expect(verifyStripe(body, stripeHdr(1000), "sk", 5000)).toBe(false);
+    expect(verifyStripe(body, null, "sk")).toBe(false);
+    expect(verifyStripe(body, stripeHdr(1000), "", 1100)).toBe(false);
+  });
+  it("Mercado Pago: manifest firmado", () => {
+    const ts = 1700000000000, v1 = createHmac("sha256", "s").update(`id:abc;request-id:rq1;ts:${ts};`).digest("hex");
+    const o = { xSignature: `ts=${ts},v1=${v1}`, xRequestId: "rq1", dataId: "ABC", secret: "s", nowMs: ts + 1000 };
+    expect(verifyMercadoPago(o)).toBe(true);
+    expect(verifyMercadoPago({ ...o, dataId: "zzz" })).toBe(false);
+    expect(verifyMercadoPago({ ...o, nowMs: ts + 9e6 })).toBe(false);
+  });
+  it("pago verificado es idempotente (evento repetido)", () => {
+    const L = new Ledger(), W = new CreditWallet(), seen = new Set<string>();
+    const ev = { provider: "stripe" as const, eventId: "evt_9", studentId: "a1", amountCents: 96000, creditsPurchased: 10, date: "2026-12-07" };
+    expect(applyVerifiedPayment(ev, L, W, seen).applied).toBe(true);
+    expect(applyVerifiedPayment(ev, L, W, seen).applied).toBe(false);
+    expect(L.balance("2100")).toBe(96000); expect(W.balance("a1")).toBe(10);
+    expect(() => applyVerifiedPayment({ ...ev, eventId: "x", amountCents: -5 }, L, W, seen)).toThrow();
+  });
+});
+describe("firmas y límites", () => {
+  it("URL firmada caduca y no se puede alterar", () => {
+    const u = signUrl("/docs/1", "k", 60, 1000); const q = new URL("http://x" + u).searchParams;
+    expect(verifySigned("/docs/1", q.get("exp"), q.get("sig"), "k", 1030)).toBe(true);
+    expect(verifySigned("/docs/1", q.get("exp"), q.get("sig"), "k", 1100)).toBe(false);
+    expect(verifySigned("/docs/2", q.get("exp"), q.get("sig"), "k", 1030)).toBe(false);
+  });
+  it("código de constancia verificable", () => {
+    const c = certCode("CERT-0001", "k"); expect(certFolio(c, "k")).toBe("CERT-0001");
+    expect(certFolio("CERT-0002." + c.split(".")[1], "k")).toBeNull(); expect(certFolio(c, "")).toBeNull();
+  });
+  it("rate limit", () => { let n = 0; for (let i = 0; i < 7; i++) if (limited("ip", 5, 1000, 1)) n++; expect(n).toBe(2); });
+});
+describe("evaluaciones", () => {
+  it("progreso, pendientes y refuerzo", () => {
+    expect(progress({})).toBe(0);
+    const all = Object.fromEntries(COMPETENCIES.map((c) => [c, 4])); expect(progress(all)).toBe(100);
+    const s = { "Reversa": 1, "Dirección": 4 } as const; expect(reinforcement(s)).toEqual(["Reversa"]); expect(pending(s).length).toBe(COMPETENCIES.length - 2);
+  });
+});

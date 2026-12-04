@@ -4,7 +4,7 @@ Sistema operativo empresarial para escuelas de manejo. Proyecto independiente. F
 ```bash
 npm install
 npm run dev        # http://localhost:3000  (/demo = selector de perfiles y recorrido guiado)
-npm test           # 14 pruebas: reservas simultáneas, contabilidad, créditos, zona horaria
+npm test           # 22 pruebas: reservas simultáneas, contabilidad, créditos, zona horaria
 npm run build
 ```
 Despliegue: Vercel (root directory `villeda-drive-os`). Variables en `.env.example`. En producción: `NEXT_PUBLIC_DEMO_MODE=false`.
