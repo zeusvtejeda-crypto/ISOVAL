@@ -26,7 +26,9 @@ export function Header({ ready = true }: { ready?: boolean }) {
           scrolled ? "max-w-3xl !bg-black/70" : "max-w-6xl"
         }`}
       >
-        <a href="#inicio" className="font-display text-lg tracking-wide text-white">
+        <a href="#inicio" className="font-display flex items-center gap-2.5 text-lg tracking-wide text-white">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="" width={32} height={32} className="-ml-3 h-8 w-8 rounded-full" />
           {siteConfig.brand}
         </a>
         <div className="flex items-center gap-1 text-[13px] text-white/65">

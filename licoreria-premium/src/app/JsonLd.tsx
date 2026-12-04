@@ -14,6 +14,7 @@ export function JsonLd() {
         name: siteConfig.brand,
         url: SITE,
         image: `${SITE}/og.jpg`,
+        logo: `${SITE}/logo.png`,
         telephone: `+${siteConfig.whatsappNumber}`,
         priceRange: "$$",
         currenciesAccepted: siteConfig.currency,
