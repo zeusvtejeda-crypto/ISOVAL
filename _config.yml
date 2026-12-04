@@ -2,6 +2,7 @@
 # beautyskin/ vive en Vercel (beautyskin-tepic.vercel.app); aquí solo se guarda el código.
 exclude:
   - beautyskin/
+  - villeda-drive-os/
   - Gemfile
   - Gemfile.lock
   - node_modules/
