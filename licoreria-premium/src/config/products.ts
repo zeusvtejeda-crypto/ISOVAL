@@ -63,6 +63,7 @@ export const products: Product[] = [
     name: "1800 Cristalino",
     price: 900,
     presentation: "700 ml",
+    promo: { qty: 2, price: 1700 },
     availability: "consultar",
     stock: null,
     image: "/products/1800-cristalino.webp",
@@ -122,7 +123,7 @@ export const products: Product[] = [
     availability: "disponible",
     stock: 1,
     image: "/products/don-julio-blanco.webp",
-    promo: { qty: 2, price: 1250 },
+    promo: { qty: 2, price: 1200 },
     model3d: null,
     ambience: { key: "#9fd4ff", rim: "#e6f5ff", bg: "#060b12" },
     shape: "squat",
@@ -137,7 +138,7 @@ export const products: Product[] = [
     availability: "consultar",
     stock: null,
     image: "/products/herradura-blanco.webp",
-    promo: { qty: 2, price: 1480 },
+    promo: { qty: 2, price: 1400 },
     model3d: null,
     ambience: { key: "#3fd6a0", rim: "#f2fff9", bg: "#040d0a" },
     shape: "tall",
@@ -216,3 +217,37 @@ export const availabilityLabel: Record<Availability, string> = {
   proximamente: "Próximamente",
   consultar: "Consultar disponibilidad",
 };
+
+/** Paquetes promocionales: se descuentan automáticamente en el pedido cuando se juntan las botellas. */
+export interface Deal {
+  id: string;
+  title: string;
+  items: { id: string; qty: number }[];
+  price: number;
+}
+
+export const bundles: Deal[] = [
+  { id: "3-cristalino", title: "3 × 1800 Cristalino", items: [{ id: "1800-cristalino", qty: 3 }], price: 2500 },
+  { id: "cristalino-dj70", title: "1800 Cristalino + Don Julio 70", items: [{ id: "1800-cristalino", qty: 1 }, { id: "don-julio-70", qty: 1 }], price: 1750 },
+  { id: "cristalino-djblanco", title: "1800 Cristalino + Don Julio Blanco", items: [{ id: "1800-cristalino", qty: 1 }, { id: "don-julio-blanco", qty: 1 }], price: 1450 },
+  { id: "cristalino-dobel", title: "1800 Cristalino + Maestro Dobel", items: [{ id: "1800-cristalino", qty: 1 }, { id: "maestro-dobel", qty: 1 }], price: 1700 },
+];
+
+/** Todas las promos: las de "2 por" de cada botella más los paquetes. */
+export function allDeals(list: Product[] = products): Deal[] {
+  const single: Deal[] = list
+    .filter((p) => p.promo)
+    .map((p) => ({ id: `${p.promo!.qty}-${p.id}`, title: `${p.promo!.qty} × ${p.name}`, items: [{ id: p.id, qty: p.promo!.qty }], price: p.promo!.price }));
+  return [...single, ...bundles];
+}
+
+/** Ahorro frente a comprar sueltas (0 si falta algún precio). */
+export function dealSaving(d: Deal, list: Product[] = products): number {
+  let sum = 0;
+  for (const it of d.items) {
+    const p = list.find((x) => x.id === it.id);
+    if (!p || p.price == null) return 0;
+    sum += p.price * it.qty;
+  }
+  return Math.max(0, sum - d.price);
+}

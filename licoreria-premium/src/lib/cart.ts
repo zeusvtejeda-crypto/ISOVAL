@@ -1,31 +1,40 @@
-import type { Product } from "@/config/products";
+import { allDeals, dealSaving, type Deal, type Product } from "@/config/products";
 import { money } from "@/lib/format";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export type Cart = Record<string, number>; // id → cantidad
 
-/** Subtotal de una línea aplicando la promo por volumen cuando alcanza la cantidad. */
-export function lineTotal(p: Product, qty: number): number | null {
-  if (p.price == null) return null;
-  if (p.promo && qty >= p.promo.qty) {
-    const packs = Math.floor(qty / p.promo.qty);
-    return packs * p.promo.price + (qty - packs * p.promo.qty) * p.price;
-  }
-  return p.price * qty;
+export interface Priced {
+  lines: { p: Product; qty: number; list: number | null }[];
+  applied: { deal: Deal; times: number; save: number }[];
+  subtotal: number;
+  saved: number;
+  total: number;
 }
 
-export function cartLines(cart: Cart, products: Product[]) {
-  return products.filter((p) => cart[p.id] > 0).map((p) => ({ p, qty: cart[p.id], total: lineTotal(p, cart[p.id]) }));
+/** Calcula el pedido aplicando, de mayor a menor ahorro, las promos que se completen. */
+export function priceCart(cart: Cart, products: Product[]): Priced {
+  const lines = products.filter((p) => cart[p.id] > 0).map((p) => ({ p, qty: cart[p.id], list: p.price == null ? null : p.price * cart[p.id] }));
+  const subtotal = lines.reduce((s, l) => s + (l.list ?? 0), 0);
+  const rem: Record<string, number> = { ...cart };
+  const deals = allDeals(products).map((d) => ({ d, s: dealSaving(d, products) })).filter((x) => x.s > 0);
+  const applied: Priced["applied"] = [];
+  for (;;) {
+    let best: { d: Deal; s: number } | null = null;
+    for (const x of deals) if (x.d.items.every((i) => (rem[i.id] ?? 0) >= i.qty) && (!best || x.s > best.s)) best = x;
+    if (!best) break;
+    for (const i of best.d.items) rem[i.id] -= i.qty;
+    const prev = applied.find((a) => a.deal.id === best!.d.id);
+    if (prev) { prev.times++; prev.save += best.s; } else applied.push({ deal: best.d, times: 1, save: best.s });
+  }
+  const saved = applied.reduce((s, a) => s + a.save, 0);
+  return { lines, applied, subtotal, saved, total: subtotal - saved };
 }
 
 /** Un solo mensaje de WhatsApp con el pedido completo (sin pago en línea). */
 export function cartWhatsappLink(cart: Cart, products: Product[]): string {
-  const lines = cartLines(cart, products);
-  const sum = lines.reduce((s, l) => s + (l.total ?? 0), 0);
-  const body = lines
-    .map(({ p, qty, total }) => `• ${qty} × ${p.name}${p.presentation ? ` (${p.presentation})` : ""}${total != null ? ` — ${money(total)}` : " — precio por confirmar"}`)
-    .join("\n");
-  return whatsappLink(
-    `Hola, quiero hacer este pedido:\n${body}\n\nTotal estimado: ${money(sum)} MXN\nZona de entrega: \n\n¿Me confirman disponibilidad y costo de envío?`,
-  );
+  const r = priceCart(cart, products);
+  const items = r.lines.map(({ p, qty, list }) => `• ${qty} × ${p.name}${p.presentation ? ` (${p.presentation})` : ""}${list != null ? ` — ${money(list)}` : " — precio por confirmar"}`).join("\n");
+  const promos = r.applied.length ? `\nPromos aplicadas:\n${r.applied.map((a) => `• ${a.times > 1 ? `${a.times} × ` : ""}${a.deal.title} (ahorro ${money(a.save)})`).join("\n")}\n` : "";
+  return whatsappLink(`Hola, quiero hacer este pedido:\n${items}\n${promos}\nTotal estimado: ${money(r.total)} MXN\nZona de entrega: \n\n¿Me confirman disponibilidad y costo de envío?`);
 }

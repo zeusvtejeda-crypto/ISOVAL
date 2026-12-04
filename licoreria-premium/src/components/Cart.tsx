@@ -4,15 +4,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Product } from "@/config/products";
-import { cartLines, cartWhatsappLink, type Cart as CartT } from "@/lib/cart";
+import { cartWhatsappLink, priceCart, type Cart as CartT } from "@/lib/cart";
 import { money } from "@/lib/format";
 import { WhatsAppIcon } from "./ui/icons";
 
 /** Botón flotante + panel del pedido. Genera UN mensaje de WhatsApp; no cobra en línea. */
 export function Cart({ cart, setQty, products, open, setOpen }: { cart: CartT; setQty: (id: string, q: number) => void; products: Product[]; open: boolean; setOpen: (o: boolean) => void }) {
-  const lines = cartLines(cart, products);
+  const priced = priceCart(cart, products);
+  const lines = priced.lines;
   const count = lines.reduce((s, l) => s + l.qty, 0);
-  const total = lines.reduce((s, l) => s + (l.total ?? 0), 0);
+  const total = priced.total;
   const [bump, setBump] = useState(0);
   useEffect(() => setBump((b) => b + 1), [count]);
 
@@ -69,13 +70,12 @@ export function Cart({ cart, setQty, products, open, setOpen }: { cart: CartT; s
                 <p className="mt-10 text-white/70">Aún no agregas botellas.</p>
               ) : (
                 <ul className="mt-6 flex-1 space-y-3 overflow-y-auto">
-                  {lines.map(({ p, qty, total: t }) => (
+                  {lines.map(({ p, qty, list: t }) => (
                     <li key={p.id} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3">
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm text-white">{p.name}</p>
                         <p className="text-xs text-white/65">
                           {t != null ? money(t) : "Precio por confirmar"}
-                          {p.promo && qty >= p.promo.qty ? " · promo aplicada" : ""}
                         </p>
                       </div>
                       <div className="flex items-center gap-1">
@@ -92,7 +92,17 @@ export function Cart({ cart, setQty, products, open, setOpen }: { cart: CartT; s
                 </ul>
               )}
 
-              <div className="mt-6 border-t border-white/10 pt-5">
+              {priced.applied.length > 0 && (
+                <ul className="mt-4 space-y-1.5 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.06] p-3 text-xs text-emerald-200">
+                  {priced.applied.map((a) => (
+                    <li key={a.deal.id} className="flex justify-between gap-3">
+                      <span>🔥 {a.times > 1 ? `${a.times} × ` : ""}{a.deal.title}</span>
+                      <span className="shrink-0">−{money(a.save)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="mt-4 border-t border-white/10 pt-5">
                 <div className="flex items-baseline justify-between text-white">
                   <span className="text-sm text-white/70">Total estimado</span>
                   <span className="font-display text-3xl">{money(total)}</span>

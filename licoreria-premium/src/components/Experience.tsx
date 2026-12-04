@@ -55,6 +55,17 @@ export function Experience() {
       return n;
     });
   }, []);
+  const addDeal = useCallback((items: { id: string; qty: number }[]) => {
+    setCart((c) => {
+      const n = { ...c };
+      for (const it of items) n[it.id] = Math.min((n[it.id] ?? 0) + it.qty, 24);
+      try {
+        localStorage.setItem("ra-cart", JSON.stringify(n));
+      } catch {}
+      return n;
+    });
+    setCartOpen(true);
+  }, []);
   const controls = useRef<StageControls>({ rotVel: 0, dragging: false, zoom: 1, autoRotate: true, reduced: false });
 
   // En móvil el panel del visor ya trae WhatsApp: el botón flotante aparece al salir del visor.
@@ -118,7 +129,7 @@ export function Experience() {
         />
         <Marquee items={["1800", "Don Julio", "Herradura", "Maestro Dobel", "Gran Centenario"]} />
         <InfoStrip />
-        <Promos products={products} />
+        <Promos products={products} onAddDeal={addDeal} />
         <Catalog products={products} onDetails={setDetail} onAdd={addToCart} />
         <Aging products={products} onDetails={setDetail} />
         <Contact />
