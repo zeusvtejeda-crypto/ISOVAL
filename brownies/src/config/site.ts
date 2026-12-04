@@ -19,8 +19,8 @@ export type Product = {
 
 export const site = {
   brand: {
-    name: "BROWNIES", // ← nombre real de la marca (aparece en preloader, nav y footer)
-    short: "Brownies",
+    name: "CACAO EN CAJA", // ← nombre real de la marca (aparece en preloader, nav y footer)
+    short: "Cacao en Caja",
     claim: "Brownies artesanales · Tepic, Nayarit",
     city: "Tepic",
     state: "Nayarit",
