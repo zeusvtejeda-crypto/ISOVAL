@@ -56,7 +56,7 @@ export default function Hero() {
   return (
     <section id="inicio" ref={root} className="relative flex min-h-[100svh] items-end overflow-hidden pb-20 pt-32 md:items-center md:pb-0" data-theme="dark">
       <div data-bgwrap className="absolute inset-0">
-        <div data-bg className="absolute inset-0"><ImageSlot src={site.images.hero} pos="50% 62%" alt="Brownies artesanales en caja de madera" hint="/fotos/caja-6.webp" priority sizes="100vw" rounded="rounded-none" className="h-full w-full" /></div>
+        <div data-bg className="absolute inset-0"><ImageSlot src={site.images.hero} pos="50% 62%" alt="Brownies artesanales en caja de madera" hint="/fotos/brownies-hero.webp" priority sizes="100vw" rounded="rounded-none" className="h-full w-full" /></div>
         <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-espresso/30" />
         <div className="pointer-events-none absolute inset-0 hidden md:block" style={{ background: "radial-gradient(420px circle at var(--lx,70%) var(--ly,30%), rgba(255,226,170,.16), transparent 70%)" }} />
       </div>

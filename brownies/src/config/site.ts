@@ -36,12 +36,11 @@ export const site = {
   showSlotHints: true, // muestra la ruta sugerida en los espacios vacíos de foto; pon false al tener todas las fotos
   // Solo fotografías reales del producto (/public/fotos). Nunca se sustituyen ni se generan productos.
   images: {
-    hero: "/fotos/caja-6.webp" as string | null,
-    // Collage (3 fotos reales). pos = encuadre al recortar.
+    hero: "/fotos/brownies-hero.webp" as string | null,
+    // Collage (2-3 fotos reales). pos = encuadre al recortar.
     collage: [
-      { src: "/fotos/caja-3.webp", pos: "55% 55%", text: "Madera clara con tapa abatible" },
-      { src: "/fotos/caja-9.webp", pos: "50% 55%", text: "Cobertura brillante de chocolate" },
-      { src: "/fotos/caja-5.webp", pos: "50% 78%", text: "Trocitos y líneas blancas" },
+      { src: "/fotos/brownies-caja-abierta.webp", pos: "50% 55%", text: "Cada brownie empacado y listo para regalar" },
+      { src: "/fotos/brownies-tapa-abierta.webp", pos: "50% 55%", text: "Moño rojo y celofán, uno por uno" },
     ],
   },
   products: [
@@ -73,8 +72,8 @@ export const site = {
       kicker: "El regalo definitivo",
       description: "Presentación premium en caja de madera natural con tapa abatible. 18 brownies, con dos acabados: líneas blancas y trocitos.",
       price: null,
-      image: "/fotos/caja-1.webp",
-      imagePos: "50% 72%",
+      image: "/fotos/brownies-caja-madera.webp",
+      imagePos: "50% 55%",
       kind: "cart",
       big: "★",
     },

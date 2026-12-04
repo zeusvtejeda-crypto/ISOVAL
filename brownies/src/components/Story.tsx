@@ -22,12 +22,13 @@ export function SceneCine() {
     return () => mm.revert();
   }, []);
   if (!items.length) return null;
-  const cls = ["col-span-2 aspect-[4/3] md:col-span-2 md:row-span-2 md:aspect-auto", "aspect-square md:aspect-auto", "aspect-square md:aspect-auto"];
+  const two = items.length === 2;
+  const cls = two ? ["col-span-2 aspect-[4/3] md:col-span-1 md:aspect-auto", "col-span-2 aspect-[4/3] md:col-span-1 md:aspect-auto"] : ["col-span-2 aspect-[4/3] md:col-span-2 md:row-span-2 md:aspect-auto", "aspect-square md:aspect-auto", "aspect-square md:aspect-auto"];
   return (
     <section id="historia" ref={ref} data-theme="wood" className="wood px-4 py-10 md:px-12 md:py-16">
       <div className="mx-auto max-w-[1300px]">
         <h2 className="display mb-6 text-[clamp(2rem,5vw,4rem)] uppercase md:mb-8">Hechos a mano. <span className="italic text-gold">Listos para regalar.</span></h2>
-        <div className="grid grid-cols-2 gap-3 md:h-[78svh] md:grid-cols-3 md:grid-rows-2 md:gap-4">
+        <div className={`grid grid-cols-2 gap-3 md:gap-4 ${two ? "md:h-[62svh] md:grid-cols-2" : "md:h-[78svh] md:grid-cols-3 md:grid-rows-2"}`}>
           {items.map((it, i) => (
             <Tilt key={it.src} max={4} className={`${cls[i] ?? ""}`}>
               <figure data-tile className="frame group relative h-full w-full overflow-hidden rounded-[20px] md:rounded-[28px]">
