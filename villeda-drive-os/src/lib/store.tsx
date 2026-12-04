@@ -1,10 +1,10 @@
 "use client";
 import { createContext, useContext, useMemo, useReducer, type ReactNode } from "react";
-import { commit, availableSlots, type CommitResult, type World } from "./booking";
+import { commit, availableSlots, slotGrid, type CommitResult, type World } from "./booking";
 import { makeWorld, students as seedStudents } from "./demo";
 import { Ledger, paymentEntry, recognizeEntry, D, C } from "./ledger";
 import { pctOf, toCents } from "./money";
-import type { Booking, Student } from "./types";
+import type { Booking, Student, Transmission } from "./types";
 
 export type Role = "propietario" | "recepcion" | "instructor" | "alumno";
 export interface Note { id: number; at: string; text: string; sim: true }
@@ -77,7 +77,8 @@ function reduce(s: State, a: Action): State {
 interface Ctx extends State {
   book(r: Omit<Parameters<typeof commit>[1], "source">, method: string): CommitResult;
   dispatch(a: Action): void;
-  slots(serviceId: string, date: string, instructorId?: string): string[];
+  slots(serviceId: string, date: string, opts?: { instructorId?: string; transmission?: Transmission }): string[];
+  grid(serviceId: string, date: string, opts?: { instructorId?: string; transmission?: Transmission }): ReturnType<typeof slotGrid>;
   depositFor(serviceId: string): number;
 }
 const C_ = createContext<Ctx | null>(null);
@@ -86,7 +87,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reduce, undefined, init);
   const value = useMemo<Ctx>(() => ({
     ...state, dispatch,
-    slots: (sv, d, i) => availableSlots(state.world, sv, d, { instructorId: i }),
+    slots: (sv, d, o) => availableSlots(state.world, sv, d, o),
+    grid: (sv, d, o) => slotGrid(state.world, sv, d, o),
     depositFor: (sv) => { const x = state.world.services.find((q) => q.id === sv)!; return pctOf(x.price, x.depositBps); },
     book: (r, method) => {
       const svc = state.world.services.find((x) => x.id === r.serviceId)!;

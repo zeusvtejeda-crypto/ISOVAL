@@ -1,24 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PublicNav, Footer } from "@/components/PublicNav";
-import { Demo } from "@/components/ui";
+import { DxRoot, Footer, GlassNavbar, PremiumButton } from "@/components/dx/ui";
 import { services } from "@/lib/demo";
 import { mxn, pctOf } from "@/lib/money";
-
 export const metadata: Metadata = { title: "Cursos y paquetes de manejo en Tepic", description: "Compara cursos de manejo para principiantes, perfeccionamiento y personas con miedo a conducir en Tepic, Nayarit." };
-
 export default function Cursos() {
-  return (
-    <main><PublicNav />
-      <section className="mx-auto max-w-6xl px-4 pb-10 pt-28">
-        <div className="flex flex-wrap items-center gap-3"><h1 className="text-4xl font-semibold tracking-tight">Cursos y paquetes</h1><Demo>Precios demostrativos configurables</Demo></div>
-        <div className="glass mt-8 overflow-x-auto p-2">
-          <table className="t"><caption className="sr-only">Comparador de paquetes</caption>
-            <thead><tr><th>Curso</th><th>Clases</th><th>Transmisión</th><th>Anticipo</th><th>Precio</th><th /></tr></thead>
-            <tbody>{services.map((s) => (
-              <tr key={s.id}><td><b>{s.name}</b><div className="mut text-xs">{s.description}</div></td><td>{s.classes}</td><td className="capitalize">{s.transmission}</td>
-                <td>{mxn(pctOf(s.price, s.depositBps))}</td><td><b>{mxn(s.price)}</b></td><td><Link className="btn btn-p" href={`/reservar?s=${s.id}`}>Reservar</Link></td></tr>))}</tbody></table>
-        </div>
-      </section><Footer /></main>
-  );
+  return (<DxRoot><GlassNavbar /><main className="dx-wrap" style={{ padding: "8rem 0 4rem" }}>
+    <div className="dx-kicker">Cursos <span className="dx-tag" style={{ marginLeft: ".6rem" }}>Precios demostrativos</span></div>
+    <h1 className="dx-display dx-h2" style={{ margin: ".7rem 0 2rem" }}>Cursos y modalidades</h1>
+    <div className="dx-glass" style={{ overflowX: "auto", padding: ".5rem" }}><table style={{ width: "100%", borderCollapse: "collapse", fontSize: ".9rem" }}><caption className="sr-only">Comparador de paquetes</caption>
+      <thead><tr style={{ textAlign: "left", color: "#A9B6C7" }}>{["Curso", "Clases", "Transmisión", "Anticipo", "Precio", ""].map((h) => <th key={h} style={{ padding: "1rem", fontWeight: 600 }}>{h}</th>)}</tr></thead>
+      <tbody>{services.map((s) => <tr key={s.id} style={{ borderTop: "1px solid rgba(169,182,199,.14)" }}><td style={{ padding: "1rem" }}><b>{s.name.replace(" (demo)", "")}</b><div className="dx-muted" style={{ fontSize: ".78rem" }}>{s.description}</div></td><td>{s.classes}</td><td style={{ textTransform: "capitalize" }}>{s.transmission}</td><td>{mxn(pctOf(s.price, s.depositBps))}</td><td><b>{mxn(s.price)}</b></td><td style={{ padding: "1rem" }}><PremiumButton href={`/reservar?s=${s.id}`} size="sm" arrow>Reservar</PremiumButton></td></tr>)}</tbody></table></div>
+  </main><Footer /></DxRoot>);
 }

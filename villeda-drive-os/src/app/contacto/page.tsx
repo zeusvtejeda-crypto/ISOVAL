@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { PublicNav, Footer } from "@/components/PublicNav";
-import { Demo } from "@/components/ui";
+import { DxRoot, Footer, GlassNavbar } from "@/components/dx/ui";
 import { tenant } from "@/lib/tenant";
 export const metadata: Metadata = { title: "Contacto" };
 export default function Contacto() {
-  return (
-    <main><PublicNav />
-      <section className="mx-auto max-w-3xl px-4 pb-10 pt-28">
-        <h1 className="text-4xl font-semibold tracking-tight">Contacto</h1>
-        <div className="glass mt-6 space-y-3 p-6">
-          <p><b>{tenant.name}</b> · {tenant.city}</p>
-          <p className="mut">Dirección, teléfono, WhatsApp y horarios: <Demo>por configurar con datos reales del cliente</Demo></p>
-          <p className="mut text-sm">El botón de WhatsApp se activará al configurar el número oficial; no se muestra ningún número inventado.</p>
-        </div>
-      </section><Footer /></main>
-  );
+  return (<DxRoot><GlassNavbar /><main className="dx-wrap" style={{ padding: "8rem 0 4rem", maxWidth: 760 }}>
+    <div className="dx-kicker">Contacto</div><h1 className="dx-display dx-h2" style={{ margin: ".7rem 0 1.6rem" }}>Hablemos.</h1>
+    <div className="dx-glass" style={{ padding: "2rem", display: "grid", gap: ".8rem" }}><p><b>{tenant.name}</b> · {tenant.city}</p>
+      <p className="dx-muted">Dirección, teléfono, WhatsApp y horarios: <span className="dx-tag">por configurar con datos reales del cliente</span></p>
+      <p className="dx-muted" style={{ fontSize: ".85rem" }}>El botón de WhatsApp se activará al configurar el número oficial; no se muestra ningún número inventado.</p></div>
+  </main><Footer /></DxRoot>);
 }

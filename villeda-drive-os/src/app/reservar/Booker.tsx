@@ -1,142 +1,116 @@
 "use client";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
-import { Demo, fmtDT, fmtT } from "@/components/ui";
-import { useDemo } from "@/lib/store";
-import { mxn } from "@/lib/money";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AvailabilityCalendar, BookingConfirmation, BookingStepper, BookingSummary, CourseSelectionCard, TransmissionSelector, type Draft } from "@/components/dx/booking";
+import { PremiumButton, PremiumInput, StatusIndicator } from "@/components/dx/ui";
+import { fmtDT } from "@/components/ui";
 import { reasonText, type CommitResult } from "@/lib/booking";
+import { mxn } from "@/lib/money";
+import { motion, reduced } from "@/lib/motion";
+import { useDemo } from "@/lib/store";
 import { toLocal } from "@/lib/time";
-import type { Booking } from "@/lib/types";
+import type { Booking, Transmission } from "@/lib/types";
 
-const COLORS = ["#2f6bff", "#7c5cff", "#22d3ee", "#f472b6", "#f59e0b"];
-const ICON: Record<string, string> = { principiante: "🚗", intermedio: "🛣️", avanzado: "⚙️", especial: "💙" };
-const STEPS = ["Curso", "Horario", "Tus datos", "Pago"];
+const LABELS = ["Experiencia", "Personaliza", "Agenda", "Tus datos", "Confirmar"];
+const IDLE_MS = 20 * 60 * 1000;
+const vName = (v: string) => (v.trim().length < 3 ? "Escribe tu nombre completo" : null);
+const vPhone = (v: string) => (v.replace(/\D/g, "").length === 10 ? null : "Teléfono de 10 dígitos");
+const vMail = (v: string) => (/^\S+@\S+\.\S+$/.test(v) ? null : "Correo no válido");
 
 export function Booker() {
-  const { world, slots, depositFor, book } = useDemo();
+  const { world, grid, depositFor, book } = useDemo();
   const q = useSearchParams();
-  const [sid, setSid] = useState(q.get("s") ?? "s2");
-  const [date, setDate] = useState("");
-  const [slot, setSlot] = useState("");
-  const [form, setForm] = useState({ name: "", email: "", phone: "", ok: false });
+  const services = world.services.filter((s) => s.active);
+  const [sid, setSid] = useState(() => (services.find((s) => s.id === q.get("s")) ?? services.find((s) => s.id === "s2") ?? services[0]).id);
+  const [tx, setTx] = useState<Transmission | "cualquiera">("cualquiera");
+  const [ins, setIns] = useState<string>("");
+  const [point, setPoint] = useState(world.branch.meetingPoints[0] ?? "");
+  const [date, setDate] = useState(""); const [slot, setSlot] = useState("");
+  const [f, setF] = useState({ name: "", phone: "", email: "", ok: false });
   const [method, setMethod] = useState("tarjeta");
-  const [res, setRes] = useState<CommitResult | null>(null);
   const [step, setStep] = useState(1);
-  const svc = world.services.find((s) => s.id === sid)!;
-  const tz = world.branch.timezone;
-  const days = useMemo(() => Array.from({ length: 12 }, (_, i) => toLocal(new Date(Date.parse(world.now) + i * 86400000), tz).date), [world.now, tz]);
-  const counts = useMemo(() => Object.fromEntries(days.map((d) => [d, slots(sid, d).length])), [days, slots, sid]);
-  const free = date ? slots(sid, date) : [];
+  const [busy, setBusy] = useState(false); const [res, setRes] = useState<CommitResult | null>(null); const [err, setErr] = useState(false);
+  const [expired, setExpired] = useState(false); const [sheet, setSheet] = useState(false);
+  const svc = services.find((s) => s.id === sid)!; const tz = world.branch.timezone; const today = toLocal(world.now, tz).date;
   const dep = depositFor(sid);
-  const valid = form.name.trim().length > 2 && /\S+@\S+\.\S+/.test(form.email) && form.ok;
-  const pay = () => { setRes(book({ studentId: `web_${form.name.trim().toLowerCase().replace(/\W+/g, "_")}`, serviceId: sid, start: slot }, method)); setStep(5); };
+  const opts = useMemo(() => ({ instructorId: ins || undefined, transmission: tx === "cualquiera" ? undefined : tx }), [ins, tx]);
+  const getGrid = useCallback((d: string) => grid(sid, d, opts), [grid, sid, opts]);
+  const draft: Draft = { service: svc, transmission: tx, point, slot, tz };
+  const body = useRef<HTMLDivElement>(null);
 
-  if (step === 5 && res) {
-    return res.ok ? <Success b={res.booking} dep={dep} /> : (
-      <div className="gborder step-in mt-8 p-6"><h2 className="text-2xl font-semibold">Ese horario se acaba de ocupar 😮</h2>
-        <p className="mut mt-1 text-sm">{res.reasons.map((r) => reasonText[r]).join(" ")} Otra persona lo reservó un instante antes. Te ofrecemos alternativas:</p>
-        <div className="mt-4 flex flex-wrap gap-2">{res.alternatives.map((a) => <button key={a} className="slot" onClick={() => { setSlot(a); setRes(null); setStep(4); }}>{fmtDT(a, tz)}</button>)}</div>
-        <button className="btn mt-5" onClick={() => { setStep(2); setRes(null); }}>Elegir otro horario</button></div>
-    );
-  }
+  // sesión: la selección caduca tras 20 min sin actividad (la disponibilidad se revalida siempre al confirmar)
+  const last = useRef(Date.now());
+  useEffect(() => { last.current = Date.now(); }, [sid, tx, ins, point, date, slot, f, step]);
+  useEffect(() => { const t = setInterval(() => { if (Date.now() - last.current > IDLE_MS && !res) setExpired(true); }, 15000); return () => clearInterval(t); }, [res]);
 
-  const wd = (d: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("es-MX", { ...o, timeZone: "UTC" }).format(new Date(d + "T12:00:00Z"));
+  // transición entre pasos (máscara + desplazamiento)
+  useEffect(() => { const el = body.current; if (!el || reduced()) return; const { gsap } = motion(); const ctx = gsap.context(() => { gsap.fromTo(el, { opacity: 0, x: 40, clipPath: "inset(0 0 12% 0 round 24px)" }, { opacity: 1, x: 0, clipPath: "inset(0 0 0% 0 round 24px)", duration: 0.6, ease: "power3.out", clearProps: "clipPath" }); gsap.from(el.querySelectorAll(".dx-card"), { y: 30, opacity: 0, stagger: 0.07, duration: 0.7, ease: "power3.out", delay: 0.1 }); }, el); return () => ctx.revert(); }, [step]);
+
+  const formOk = !vName(f.name) && !vPhone(f.phone) && !vMail(f.email);
+  const canNext = step === 1 ? !!sid : step === 2 ? true : step === 3 ? !!slot : step === 4 ? formOk : f.ok;
+  useEffect(() => { if (step === 3 && !date) { for (let i = 0; i < 21; i++) { const d = toLocal(new Date(Date.parse(world.now) + i * 86400000), tz).date; if (getGrid(d).some((x) => x.available)) { setDate(d); break; } } } }, [step, date, getGrid, world.now, tz]);
+  const go = (n: number) => { setStep(n); window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); };
+
+  const confirm = async () => {
+    setBusy(true); setErr(false);
+    try {
+      await new Promise((r) => setTimeout(r, 250)); // pasada asíncrona real: el servidor/BD revalida y confirma
+      const r = book({ studentId: `web_${f.name.trim().toLowerCase().replace(/\W+/g, "_")}`, serviceId: sid, start: slot, instructorId: ins || undefined, transmission: tx === "cualquiera" ? undefined : tx, meetingPoint: point }, method);
+      setRes(r);
+    } catch { setErr(true); } finally { setBusy(false); }
+  };
+  const restart = () => { setExpired(false); setStep(1); setDate(""); setSlot(""); setRes(null); last.current = Date.now(); };
+
+  if (expired) return (<div className="dx-panel dx-glass"><StatusIndicator kind="warn" title="Tu sesión expiró" action={<PremiumButton onClick={restart}>Empezar de nuevo</PremiumButton>}>Por seguridad y para liberar horarios, la selección caduca tras 20 minutos sin actividad.</StatusIndicator></div>);
+
+  if (res?.ok) { const b: Booking = res.booking; const i = world.instructors.find((x) => x.id === b.instructorId); const v = world.vehicles.find((x) => x.id === b.vehicleId);
+    return (<BookingConfirmation title="Reservación confirmada." actions={<><PremiumButton href="/demo?go=instructor" arrow>Ver en la agenda del instructor</PremiumButton><PremiumButton href="/" variant="ghost">Inicio</PremiumButton></>}>
+      <p className="dx-muted">Folio <b style={{ color: "#F6F8FC" }}>{b.id}</b> · {fmtDT(b.start, tz)}</p>
+      <div style={{ display: "grid", gap: ".6rem", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", width: "100%", maxWidth: 560, textAlign: "left" }}>
+        <div className="dx-glass" style={{ padding: "1rem" }}><div className="dx-kicker">Instructor</div><b>{i?.name}</b></div><div className="dx-glass" style={{ padding: "1rem" }}><div className="dx-kicker">Vehículo</div><b>{v?.label}</b></div>
+        <div className="dx-glass" style={{ padding: "1rem", gridColumn: "1/-1" }}><div className="dx-kicker">Anticipo {mxn(dep)}</div><span className="dx-muted" style={{ fontSize: ".82rem" }}>PAGO DE PRUEBA (demo): sin cobro real. En producción la reserva se confirma solo tras el webhook autenticado del proveedor.</span></div></div></BookingConfirmation>); }
 
   return (
-    <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="min-w-0">
-        {/* Stepper */}
-        <div className="stepper mb-6" role="list" aria-label="Progreso de la reservación">
-          {STEPS.map((t, i) => (
-            <div key={t} className="flex flex-1 items-center gap-1 last:flex-none" role="listitem">
-              <div className="flex flex-col items-center gap-1"><div className={`dot ${step >= i + 1 ? "on" : ""} ${step === i + 1 ? "cur pulse-ring" : ""}`}>{step > i + 1 ? "✓" : i + 1}</div><span className="mut hidden text-[11px] sm:block">{t}</span></div>
-              {i < STEPS.length - 1 && <div className={`bar ${step > i + 1 ? "on" : ""}`}><i /></div>}
-            </div>))}
+    <div>
+      <BookingStepper step={step} labels={LABELS} />
+      <div className="dx-layout">
+        <div ref={body} className="dx-glass dx-panel" style={{ minWidth: 0 }}>
+          {step === 1 && <><div className="dx-kicker">Paso 1</div><h2 className="dx-display dx-h3" style={{ fontSize: "clamp(1.7rem,4vw,2.4rem)", margin: ".5rem 0 1.4rem" }}>Elige tu experiencia</h2>
+            <div className="dx-cards">{services.map((s, i) => <CourseSelectionCard key={s.id} s={s} i={i} selected={sid === s.id} onSelect={() => { setSid(s.id); if (s.transmission !== "ambas") setTx(s.transmission); setSlot(""); }} />)}</div>
+            <p className="dx-muted" style={{ fontSize: ".75rem", marginTop: "1rem" }}>Precios y cursos demostrativos; se configuran desde el panel de la academia.</p></>}
+          {step === 2 && <><div className="dx-kicker">Paso 2</div><h2 className="dx-display dx-h3" style={{ fontSize: "clamp(1.7rem,4vw,2.4rem)", margin: ".5rem 0 1.4rem" }}>Personaliza tu clase</h2>
+            <TransmissionSelector value={tx} onChange={(v) => { setTx(v); setSlot(""); }} allowed={svc.transmission === "ambas" ? "ambas" : [svc.transmission]} />
+            <div className="dx-label">Modalidad</div><div className="dx-meta"><span className="dx-tag" style={{ color: "#F6F8FC", borderColor: "var(--electric)" }}>✓ Clase práctica en vehículo con doble control</span></div>
+            <div className="dx-label">Instructor</div><div className="dx-cards" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(190px,1fr))" }} role="radiogroup" aria-label="Instructor">
+              {[{ id: "", name: "Cualquiera disponible", r: 0 }, ...world.instructors.map((i) => ({ id: i.id, name: i.name, r: i.rating }))].map((i) => <button key={i.id || "any"} role="radio" aria-checked={ins === i.id} className="dx-card" style={{ minHeight: "5.5rem" }} onClick={() => { setIns(i.id); setSlot(""); }}><b>{i.name}</b>{i.r > 0 && <span className="dx-muted" style={{ fontSize: ".78rem" }}>★ {i.r}</span>}</button>)}</div>
+            {world.branch.meetingPoints.length > 0 && <><div className="dx-label">Punto de encuentro</div><div className="dx-meta">{world.branch.meetingPoints.map((p) => <button key={p} className="dx-tag" aria-pressed={point === p} onClick={() => setPoint(p)} style={{ cursor: "pointer", padding: ".6rem 1rem", ...(point === p ? { background: "var(--electric)", color: "#06101f", borderColor: "transparent" } : {}) }}>{p.replace(" (demo)", "")}</button>)}</div></>}</>}
+          {step === 3 && <><div className="dx-kicker">Paso 3</div><h2 className="dx-display dx-h3" style={{ fontSize: "clamp(1.7rem,4vw,2.4rem)", margin: ".5rem 0 1.4rem" }}>Elige tu horario</h2>
+            <AvailabilityCalendar today={today} tz={tz} holidays={world.branch.holidays} getGrid={getGrid} value={date} onChange={(d) => { setDate(d); setSlot(""); }} slot={slot} onSlot={setSlot} /></>}
+          {step === 4 && <><div className="dx-kicker">Paso 4</div><h2 className="dx-display dx-h3" style={{ fontSize: "clamp(1.7rem,4vw,2.4rem)", margin: ".5rem 0 1.4rem" }}>¿Quién tomará la clase?</h2>
+            <div style={{ display: "grid", gap: ".6rem", maxWidth: 520 }}><PremiumInput id="n" label="Nombre completo" value={f.name} onChange={(v) => setF({ ...f, name: v })} validate={vName} autoComplete="name" /><PremiumInput id="p" label="Teléfono (10 dígitos)" value={f.phone} onChange={(v) => setF({ ...f, phone: v })} validate={vPhone} inputMode="tel" autoComplete="tel" /><PremiumInput id="e" label="Correo electrónico" type="email" value={f.email} onChange={(v) => setF({ ...f, email: v })} validate={vMail} inputMode="email" autoComplete="email" /></div>
+            <p className="dx-muted" style={{ fontSize: ".78rem", marginTop: ".6rem" }}>🔒 Solo pedimos lo necesario para tu reservación.</p></>}
+          {step === 5 && <><div className="dx-kicker">Paso 5</div><h2 className="dx-display dx-h3" style={{ fontSize: "clamp(1.7rem,4vw,2.4rem)", margin: ".5rem 0 1.4rem" }}>Confirma y paga tu anticipo</h2>
+            <div className="dx-meta" role="radiogroup" aria-label="Método de pago">{[["tarjeta", "💳 Tarjeta"], ["spei", "🏦 SPEI"], ["efectivo", "💵 Efectivo en oficina"]].map(([v, l]) => <button key={v} role="radio" aria-checked={method === v} className="dx-tag" onClick={() => setMethod(v)} style={{ cursor: "pointer", padding: ".7rem 1.1rem", fontSize: ".85rem", ...(method === v ? { background: "var(--electric)", color: "#06101f", borderColor: "transparent" } : {}) }}>{l}</button>)}</div>
+            <div style={{ margin: "1.2rem 0", display: "grid", gap: ".8rem" }}><StatusIndicator kind="warn" title="Pago de prueba (demo)">No se realiza ningún cobro. En producción, la reserva solo se confirma cuando el proveedor de pagos notifica por webhook autenticado.</StatusIndicator>
+              {res && !res.ok && <StatusIndicator kind="bad" title="Ese horario ya no está disponible" action={<div className="dx-meta">{res.alternatives.map((a) => <button key={a} className="dx-tag" style={{ cursor: "pointer", padding: ".55rem .9rem" }} onClick={() => { setSlot(a); setRes(null); }}>{fmtDT(a, tz)}</button>)}<PremiumButton size="sm" variant="ghost" onClick={() => { setRes(null); go(3); }}>Elegir otra fecha</PremiumButton></div>}>{res.reasons.map((r) => reasonText[r]).join(" ")} La disponibilidad se verifica de nuevo al confirmar.</StatusIndicator>}
+              {err && <StatusIndicator kind="bad" title="Error de conexión" action={<PremiumButton size="sm" onClick={confirm}>Reintentar</PremiumButton>}>No pudimos completar la validación. No se hizo ningún cargo ni reserva.</StatusIndicator>}</div>
+            <label style={{ display: "flex", gap: ".6rem", fontSize: ".88rem" }}><input type="checkbox" checked={f.ok} onChange={(e) => setF({ ...f, ok: e.target.checked })} style={{ marginTop: ".2rem", accentColor: "#568EF9", width: 18, height: 18 }} />Acepto el aviso de privacidad, los términos y las condiciones de cancelación/reprogramación (borradores pendientes de revisión profesional).</label></>}
+
+          <div style={{ display: "flex", gap: ".7rem", marginTop: "1.8rem", flexWrap: "wrap" }} className="dx-desk-actions">
+            {step > 1 && <PremiumButton variant="ghost" onClick={() => go(step - 1)}>← Atrás</PremiumButton>}
+            {step < 5 ? <PremiumButton disabled={!canNext} onClick={() => go(step + 1)} arrow>Continuar</PremiumButton> : <PremiumButton disabled={!canNext || busy} onClick={confirm}>{busy ? "Validando…" : `Confirmar · ${mxn(dep)}`}</PremiumButton>}
+          </div>
         </div>
-
-        <div key={step} className="step-in">
-          {step === 1 && <div>
-            <h2 className="mb-3 text-xl font-semibold">¿Qué quieres aprender?</h2>
-            <div className="grid gap-3 sm:grid-cols-2">{world.services.filter((s) => s.active).map((s, i) => (
-              <button key={s.id} aria-pressed={sid === s.id} className="svc" onClick={() => { setSid(s.id); setSlot(""); setDate(""); }}>
-                <span className="glow" style={{ background: COLORS[i % 5] }} />
-                <div className="flex items-start justify-between"><span className="text-3xl">{ICON[s.level]}</span>{sid === s.id && <span className="pop chip" style={{ background: "var(--acc)", color: "#fff", borderColor: "transparent" }}>Elegido</span>}</div>
-                <div className="relative mt-2 font-semibold leading-snug">{s.name.replace(" (demo)", "")}</div>
-                <div className="mut relative mt-1 text-xs">{s.description}</div>
-                <div className="relative mt-3 flex items-end justify-between"><span className="text-xl font-semibold">{mxn(s.price)}</span><span className="mut text-xs">{s.classes} clase{s.classes > 1 ? "s" : ""} · {s.transmission === "ambas" ? "Auto/Std" : s.transmission}</span></div>
-              </button>))}</div>
-            <p className="mut mt-3 text-xs"><Demo>Precios demostrativos</Demo> configurables desde el panel.</p>
-            <button className="btn btn-p mt-5" onClick={() => setStep(2)}>Continuar →</button>
-          </div>}
-
-          {step === 2 && <div>
-            <h2 className="text-xl font-semibold">Elige día y hora</h2>
-            <div className="mt-3 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Fechas">{days.map((d) => (
-              <button key={d} className="day" aria-pressed={date === d} disabled={counts[d] === 0} onClick={() => { setDate(d); setSlot(""); }}>
-                <span className="text-[11px] uppercase opacity-70">{wd(d, { weekday: "short" })}</span><span className="text-xl font-semibold">{wd(d, { day: "numeric" })}</span>
-                <span className="text-[10px] opacity-70">{counts[d] ? `${counts[d]} libres` : "—"}</span></button>))}</div>
-            {date && <div className="mt-4"><div className="text-sm font-medium">Horarios disponibles <span className="mut font-normal">· hora de Tepic</span></div>
-              <div className="mt-2 flex flex-wrap gap-2">{free.map((s, i) => <button key={s} aria-pressed={slot === s} className="slot" style={{ animationDelay: `${i * 40}ms` }} onClick={() => setSlot(s)}>{fmtT(s, tz)}</button>)}</div></div>}
-            <div className="mt-6 flex gap-2"><button className="btn" onClick={() => setStep(1)}>← Atrás</button><button className="btn btn-p" disabled={!slot} onClick={() => setStep(3)}>Continuar →</button></div>
-          </div>}
-
-          {step === 3 && <div className="gborder p-5">
-            <h2 className="text-xl font-semibold">Tus datos</h2>
-            <div className="mt-3 grid gap-3 md:grid-cols-2">
-              <div><label htmlFor="n" className="text-sm">Nombre completo</label><input id="n" className="inp mt-1" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" /></div>
-              <div><label htmlFor="p" className="text-sm">Teléfono</label><input id="p" className="inp mt-1" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" inputMode="tel" /></div>
-              <div className="md:col-span-2"><label htmlFor="e" className="text-sm">Correo</label><input id="e" type="email" className="inp mt-1" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" /></div></div>
-            <label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" checked={form.ok} onChange={(e) => setForm({ ...form, ok: e.target.checked })} className="mt-1" />Acepto el aviso de privacidad y términos (<i>borradores pendientes de revisión profesional</i>).</label>
-            <p className="mut mt-2 text-xs">🔒 Solo pedimos lo necesario para tu reservación.</p>
-            <div className="mt-5 flex gap-2"><button className="btn" onClick={() => setStep(2)}>← Atrás</button><button className="btn btn-p" disabled={!valid} onClick={() => setStep(4)}>Continuar →</button></div>
-          </div>}
-
-          {step === 4 && <div className="gborder p-5">
-            <h2 className="text-xl font-semibold">Paga tu anticipo</h2>
-            <div className="mt-3 grid grid-cols-3 gap-2">{[["tarjeta", "💳", "Tarjeta"], ["spei", "🏦", "SPEI"], ["efectivo", "💵", "Efectivo"]].map(([v, ic, l]) => (
-              <button key={v} aria-pressed={method === v} className="day !min-w-0 !py-3" onClick={() => setMethod(v)}><span className="text-2xl">{ic}</span><span className="text-sm font-semibold">{l}</span></button>))}</div>
-            <div className="mt-4 rounded-2xl p-4 text-sm" style={{ background: "rgba(245,158,11,.12)", border: "1px solid rgba(245,158,11,.4)", color: "#f59e0b" }}>⚠ PAGO DE PRUEBA SIMULADO. En producción el pago se confirma solo por webhook autenticado del proveedor, nunca por la pantalla del navegador.</div>
-            <div className="mt-5 flex gap-2"><button className="btn" onClick={() => setStep(3)}>← Atrás</button><button className="btn btn-p pulse-ring" onClick={pay}>Pagar {mxn(dep)} (simulado)</button></div>
-          </div>}
-        </div>
+        <aside className="dx-hide-m" aria-label="Resumen"><BookingSummary d={draft} depositC={dep} /></aside>
       </div>
 
-      {/* Resumen */}
-      <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Resumen de tu reservación">
-        <div className="gborder float p-5">
-          <div className="mut text-xs uppercase tracking-wide">Tu reservación</div>
-          <div className="mt-2 font-semibold">{svc.name.replace(" (demo)", "")}</div>
-          <dl className="mt-3 space-y-2 text-sm">
-            <div className="flex justify-between"><dt className="mut">Fecha y hora</dt><dd className="text-right font-medium">{slot ? fmtDT(slot, tz) : "—"}</dd></div>
-            <div className="flex justify-between"><dt className="mut">Sucursal</dt><dd className="text-right">{world.branch.name.replace(" (demo)", "")}</dd></div>
-            <div className="flex justify-between"><dt className="mut">Precio total</dt><dd>{mxn(svc.price)}</dd></div>
-          </dl>
-          <div className="mt-4 rounded-xl p-3" style={{ background: "linear-gradient(135deg,rgba(47,107,255,.18),rgba(124,92,255,.18))" }}>
-            <div className="mut text-xs">Anticipo hoy</div><div className="grad-t text-3xl font-semibold" key={dep}>{mxn(dep)}</div></div>
-          <ul className="mut mt-4 space-y-1 text-xs"><li>✓ Confirmación automática</li><li>✓ Instructor y vehículo asignados</li><li>✓ Reprograma según políticas</li></ul>
-        </div>
-      </aside>
-    </div>
-  );
-}
-
-function Success({ b, dep }: { b: Booking; dep: number }) {
-  const { world, notes } = useDemo();
-  const ins = world.instructors.find((i) => i.id === b.instructorId)!, veh = world.vehicles.find((v) => v.id === b.vehicleId)!;
-  const cols = ["#2f6bff", "#7c5cff", "#22d3ee", "#f472b6", "#f59e0b", "#22c55e"];
-  return (
-    <div className="gborder step-in relative mt-8 overflow-hidden p-8 text-center" aria-live="polite">
-      {Array.from({ length: 28 }, (_, i) => <i key={i} className="confetti" aria-hidden style={{ left: `${(i * 37) % 100}%`, background: cols[i % 6], animationDelay: `${(i % 9) * 0.12}s` }} />)}
-      <svg className="pop mx-auto" width="84" height="84" viewBox="0 0 52 52" aria-hidden><circle cx="26" cy="26" r="24" fill="none" stroke="#22c55e" strokeWidth="3" opacity=".35" /><path className="draw" d="M14 27l9 9 16-18" fill="none" stroke="#22c55e" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      <h2 className="mt-3 text-3xl font-semibold">¡Reservación confirmada!</h2>
-      <p className="mut mt-1">Folio <b className="text-[var(--fg)]">{b.id}</b> · {fmtDT(b.start)}</p>
-      <div className="mx-auto mt-5 grid max-w-md gap-2 text-left text-sm sm:grid-cols-2">
-        <div className="glass p-3"><div className="mut text-xs">Instructor</div><b>{ins.name}</b></div><div className="glass p-3"><div className="mut text-xs">Vehículo</div><b>{veh.label}</b></div>
-        <div className="glass p-3 sm:col-span-2"><div className="mut text-xs">Anticipo registrado <Demo>simulado</Demo></div><b>{mxn(dep)}</b></div></div>
-      <div className="mx-auto mt-6 max-w-md text-left"><div className="mb-2 text-sm font-semibold">Lo que acaba de pasar automáticamente</div>
-        <ul className="tl space-y-3 text-sm">{["Validamos instructor, vehículo y horario", "Registramos tu pago como anticipo (pasivo, aún no ingreso)", ...notes.slice(0, 2).map((n) => n.text)].map((t, i) => <li key={t} className="mut" style={{ animationDelay: `${0.2 + i * 0.25}s` }}>{t}</li>)}</ul></div>
-      <div className="mt-7 flex flex-wrap justify-center gap-2"><Link href="/demo?go=instructor" className="btn btn-p pulse-ring">Ver cómo aparece en la agenda del instructor →</Link><Link href="/" className="btn">Inicio</Link></div>
+      {/* móvil: barra fija + resumen plegable */}
+      <div className="dx-bar">
+        <button className="dx-btn dx-glass" style={{ borderRadius: 18, flexDirection: "column", gap: ".15rem", padding: "0 .9rem", letterSpacing: 0, textTransform: "none" }} onClick={() => setSheet(true)} aria-label="Ver resumen"><small className="dx-muted" style={{ fontSize: ".6rem", letterSpacing: ".12em", textTransform: "uppercase" }}>Anticipo</small><b>{mxn(dep)}</b></button>
+        {step > 1 && <PremiumButton variant="ghost" onClick={() => go(step - 1)} aria-label="Atrás">←</PremiumButton>}
+        {step < 5 ? <PremiumButton className="grow" disabled={!canNext} onClick={() => go(step + 1)} arrow>Continuar</PremiumButton> : <PremiumButton className="grow" disabled={!canNext || busy} onClick={confirm}>{busy ? "Validando…" : "Confirmar"}</PremiumButton>}
+      </div>
+      {sheet && <div role="dialog" aria-modal="true" aria-label="Resumen de la reservación" style={{ position: "fixed", inset: 0, zIndex: 79, background: "rgba(0,0,0,.55)" }} onClick={() => setSheet(false)}><div className="dx-sheet" onClick={(e) => e.stopPropagation()}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: ".6rem" }}><b>Tu reservación</b><button className="dx-icon-btn" onClick={() => setSheet(false)} aria-label="Cerrar">×</button></div><BookingSummary d={draft} depositC={dep} compact /></div></div>}
     </div>
   );
 }

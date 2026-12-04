@@ -1,4 +1,4 @@
-import type { Block, Booking, Branch, Instructor, Service, Vehicle } from "./types";
+import type { Block, Booking, Branch, Instructor, Service, Transmission, Vehicle } from "./types";
 import { addMin, fromLocal, overlaps, toLocal } from "./time";
 
 export interface World {
@@ -8,7 +8,7 @@ export interface World {
   rules: { bufferMin: number; minNoticeMin: number; slotStepMin: number };
 }
 export interface Request {
-  studentId: string; serviceId: string; instructorId?: string; vehicleId?: string; start: string; creditsLeft?: number;
+  studentId: string; serviceId: string; instructorId?: string; vehicleId?: string; start: string; creditsLeft?: number; transmission?: Transmission; meetingPoint?: string;
   source?: Booking["source"];
 }
 export type Reason =
@@ -37,7 +37,8 @@ function checkPair(w: World, r: Request, svc: Service, ins: Instructor, veh: Veh
   if (mine.some((b) => b.vehicleId === veh.id && overlaps(bS, bE, b.start, b.end))) out.push("vehiculo_ocupado");
   if (veh.status === "mantenimiento" || veh.status === "fuera_de_servicio") out.push("vehiculo_no_disponible");
   if (veh.criticalFault) out.push("falla_critica");
-  if (svc.transmission !== "ambas" && (veh.transmission !== svc.transmission || !ins.transmissions.includes(svc.transmission))) out.push("vehiculo_incompatible");
+  const need: Transmission | undefined = r.transmission ?? (svc.transmission === "ambas" ? undefined : svc.transmission);
+  if ((svc.transmission !== "ambas" && r.transmission && r.transmission !== svc.transmission) || (need && (veh.transmission !== need || !ins.transmissions.includes(need)))) out.push("vehiculo_incompatible");
   const day = s.date;
   if (veh.insuranceExpires < day || veh.circulationCardExpires < day || ins.licenseExpires < day) out.push("documentacion_vencida");
   if (w.blocks.some((b) => (b.scope === "branch" || (b.scope === "instructor" && b.refId === ins.id) || (b.scope === "vehicle" && b.refId === veh.id)) && overlaps(r.start, end, b.start, b.end))) out.push("bloqueo_administrativo");
@@ -63,17 +64,23 @@ export function check(w: World, r: Request): Check {
 }
 
 /** Horarios libres de un día local (YYYY-MM-DD). */
-export function availableSlots(w: World, serviceId: string, date: string, opts: { instructorId?: string } = {}): string[] {
+export function availableSlots(w: World, serviceId: string, date: string, opts: { instructorId?: string; transmission?: Transmission } = {}): string[] {
+  return slotGrid(w, serviceId, date, opts).filter((x) => x.available).map((x) => x.start);
+}
+
+/** Rejilla completa del día: cada horario operativo con su disponibilidad real (los ocupados se muestran deshabilitados). */
+export function slotGrid(w: World, serviceId: string, date: string, opts: { instructorId?: string; transmission?: Transmission } = {}): { start: string; available: boolean; reasons: Reason[] }[] {
   const svc = w.services.find((s) => s.id === serviceId);
   if (!svc) return [];
   const tz = w.branch.timezone;
   const wd = toLocal(fromLocal(date, 12 * 60, tz), tz).weekday;
   const ob = w.branch.opHours[wd];
   if (!ob) return [];
-  const out: string[] = [];
+  const out: { start: string; available: boolean; reasons: Reason[] }[] = [];
   for (let m = ob[0]; m + svc.durationMin <= ob[1]; m += w.rules.slotStepMin) {
     const start = fromLocal(date, m, tz).toISOString();
-    if (check(w, { studentId: "_", serviceId, start, instructorId: opts.instructorId }).ok) out.push(start);
+    const c = check(w, { studentId: "_", serviceId, start, instructorId: opts.instructorId, transmission: opts.transmission });
+    out.push({ start, available: c.ok, reasons: c.ok ? [] : c.reasons });
   }
   return out;
 }
@@ -86,14 +93,14 @@ export type CommitResult = { ok: true; booking: Booking } | { ok: false; reasons
  * la restricción EXCLUDE USING gist en Postgres (ver supabase/migrations/0001) dentro de una transacción.
  */
 export function commit(w: World, r: Request, id: string): CommitResult {
-  const c = check(w, r);
+  const c = check(w, r); // se revalida SIEMPRE al confirmar (nunca se confía en la disponibilidad mostrada)
   if (!c.ok) {
     const date = toLocal(r.start, w.branch.timezone).date;
-    return { ok: false, reasons: c.reasons, alternatives: availableSlots(w, r.serviceId, date).slice(0, 6) };
+    return { ok: false, reasons: c.reasons, alternatives: availableSlots(w, r.serviceId, date, { transmission: r.transmission }).slice(0, 6) };
   }
   const booking: Booking = {
     id, studentId: r.studentId, serviceId: r.serviceId, instructorId: c.instructorId, vehicleId: c.vehicleId,
-    branchId: w.branch.id, start: r.start, end: c.end, status: "pendiente", source: r.source ?? "web", createdAt: w.now,
+    branchId: w.branch.id, start: r.start, end: c.end, status: "pendiente", source: r.source ?? "web", createdAt: w.now, notes: r.meetingPoint,
   };
   w.bookings.push(booking);
   return { ok: true, booking };

@@ -1,64 +1,75 @@
+"use client";
 import Link from "next/link";
-import { PublicNav, Footer } from "@/components/PublicNav";
-import { Reveal, Demo } from "@/components/ui";
+import { useEffect, useRef } from "react";
+import { CinematicIntro } from "@/components/dx/Intro";
+import { RoadScene } from "@/components/dx/scene";
+import { AnimatedSection, DxRoot, Footer, FloatingSupport, GlassNavbar, PremiumButton, SplitReveal } from "@/components/dx/ui";
 import { services } from "@/lib/demo";
 import { mxn } from "@/lib/money";
-import { tenant } from "@/lib/tenant";
+import { motion, reduced } from "@/lib/motion";
 
-const steps = [["Elige tu curso", "Compara paquetes y precios."], ["Reserva a cualquier hora", "El sistema valida instructor, vehículo y horario al instante."], ["Paga tu anticipo", "Confirmación automática, sin esperar a recepción."], ["Aprende y avanza", "Sigue tu progreso y tus clases desde el celular."]];
-const placeholders = ["Foto real de la academia", "Foto real de vehículos", "Foto real de instructores"];
+const STEPS = [["01", "Elige tu curso", "Cursos y paquetes con precio claro."], ["02", "Reserva a cualquier hora", "El sistema valida instructor, vehículo y horario al instante."], ["03", "Aprende y avanza", "Tu progreso y tus clases, desde el celular."]];
 
 export default function Home() {
-  const ld = { "@context": "https://schema.org", "@type": "DrivingSchool", name: tenant.name, areaServed: "Tepic, Nayarit", address: { "@type": "PostalAddress", addressLocality: "Tepic", addressRegion: "Nayarit", addressCountry: "MX" } };
+  const hero = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = hero.current; if (!el) return; const items = el.querySelectorAll<HTMLElement>("[data-hero]");
+    if (reduced()) { items.forEach((i) => { i.style.opacity = "1"; i.style.transform = "none"; }); return; }
+    const { gsap } = motion(); const intro = !document.documentElement.classList.contains("no-pl");
+    const ctx = gsap.context(() => { gsap.fromTo(items, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out", stagger: 0.12, delay: intro ? 1.55 : 0.5 }); }, el);
+    return () => ctx.revert();
+  }, []);
+  const lead = typeof document === "undefined" ? 0 : 0;
   return (
-    <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <PublicNav />
-      <section className="relative isolate flex min-h-[92vh] items-center overflow-hidden px-4 pt-24">
-        <div className="aurora -z-10" aria-hidden />
-        <div className="mx-auto max-w-6xl">
-          <div className="rise"><Demo>Contenido demostrativo · editable desde el CMS</Demo></div>
-          <h1 className="rise mt-5 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-tight md:text-7xl" style={{ animationDelay: ".08s" }}>
-            Aprende a manejar en Tepic. <span className="grad-t">Reserva hoy, a cualquier hora.</span>
-          </h1>
-          <p className="rise mut mt-6 max-w-xl text-lg" style={{ animationDelay: ".16s" }}>Clases prácticas y teóricas, automático o estándar. Reserva en línea las 24 horas: sin llamadas, sin esperas.</p>
-          <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: ".24s" }}>
-            <Link href="/reservar" className="btn btn-p">Reservar mi clase</Link>
-            <Link href="/cursos" className="btn">Ver cursos y precios</Link>
+    <DxRoot>
+      <CinematicIntro />
+      <GlassNavbar />
+      <section ref={hero} className="dx-hero">
+        <RoadScene />
+        <div className="dx-wrap dx-hero-grid" style={{ position: "relative", zIndex: 3 }}>
+          <div>
+            <div data-hero className="dx-rv dx-chip"><i className="dx-dot" /> Reservaciones abiertas 24/7 · Tepic, Nayarit</div>
+            <h1 className="dx-display dx-h1" style={{ margin: "1.2rem 0 1.4rem" }}>
+              <SplitReveal text="TU CAMINO" delay={lead} afterIntro /><br /><span className="dx-grad"><SplitReveal text="COMIENZA AQUÍ." delay={lead + 0.15} afterIntro /></span>
+            </h1>
+            <p data-hero className="dx-rv dx-lead">Aprende a manejar con confianza. Reserva tu próxima clase desde cualquier lugar.</p>
+            <div data-hero className="dx-rv" style={{ display: "flex", flexWrap: "wrap", gap: ".8rem", marginTop: "2rem" }}>
+              <PremiumButton href="/reservar" arrow>Reservar mi clase</PremiumButton><PremiumButton href="/cursos" variant="ghost">Cursos y modalidades</PremiumButton>
+            </div>
           </div>
-          <dl className="rise mt-12 grid max-w-xl grid-cols-3 gap-4 text-sm" style={{ animationDelay: ".32s" }}>
-            {[["24/7", "Reservaciones"], ["2", "Transmisiones"], ["100%", "Seguimiento digital"]].map(([a, b]) => (
-              <div key={b} className="glass p-3"><dt className="text-2xl font-semibold">{a}</dt><dd className="mut">{b}</dd></div>))}
-          </dl>
+          <aside data-hero className="dx-rv dx-glass dx-photo" aria-label="Espacio para fotografía real">
+            <div>📷<br /><b style={{ color: "#F6F8FC" }}>Fotografía real de la academia o del vehículo</b><br />Pendiente de material real del cliente. No se muestran imágenes inventadas.</div>
+          </aside>
         </div>
       </section>
 
-      <section id="como" className="mx-auto max-w-6xl px-4 py-20">
-        <Reveal><h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Así de simple</h2></Reveal>
-        <div className="mt-8 grid gap-4 md:grid-cols-4">
-          {steps.map(([t, d], i) => (<Reveal key={t}><div className="glass lift h-full p-5"><div className="text-sm font-semibold text-[var(--acc)]">0{i + 1}</div><h3 className="mt-2 font-semibold">{t}</h3><p className="mut mt-1 text-sm">{d}</p></div></Reveal>))}
+      <AnimatedSection className="dx-sec">
+        <div className="dx-wrap">
+          <div data-rv className="dx-kicker dx-rv">Así funciona</div>
+          <h2 data-rv className="dx-display dx-h2 dx-rv" style={{ margin: ".8rem 0 2.2rem" }}>Reservar es parte de la experiencia.</h2>
+          <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}>
+            {STEPS.map(([n, t, d]) => <div data-rv key={n} className="dx-rv dx-glass dx-feature"><span className="dx-kicker">{n}</span><h3 className="dx-h3">{t}</h3><p className="dx-muted">{d}</p></div>)}
+          </div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="mx-auto max-w-6xl px-4 py-10">
-        <Reveal><div className="flex items-end justify-between"><h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Cursos</h2><Demo>Precios demostrativos</Demo></div></Reveal>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {services.filter((s) => s.active).slice(0, 3).map((s) => (
-            <Reveal key={s.id}><div className="glass lift flex h-full flex-col p-5">
-              <h3 className="font-semibold">{s.name}</h3><p className="mut mt-1 flex-1 text-sm">{s.description}</p>
-              <div className="mt-4 text-2xl font-semibold">{mxn(s.price)}</div>
-              <Link href={`/reservar?s=${s.id}`} className="btn btn-p mt-4">Reservar</Link></div></Reveal>))}
+      <AnimatedSection className="dx-sec" >
+        <div className="dx-wrap">
+          <div data-rv className="dx-kicker dx-rv">Cursos <span className="dx-tag" style={{ marginLeft: ".6rem" }}>Precios demostrativos</span></div>
+          <h2 data-rv className="dx-display dx-h2 dx-rv" style={{ margin: ".8rem 0 2.2rem" }}>Elige tu experiencia.</h2>
+          <div className="dx-cards">
+            {services.filter((s) => s.active).slice(0, 3).map((s, i) => (
+              <Link data-rv key={s.id} href={`/reservar?s=${s.id}`} className="dx-rv dx-card"><span className="num">0{i + 1}</span><h3 className="dx-h3">{s.name.replace(" (demo)", "")}</h3><p className="dx-muted" style={{ fontSize: ".9rem", flex: 1 }}>{s.description}</p><div className="dx-price">{mxn(s.price)}</div></Link>))}
+          </div>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-20">
-        <Reveal><h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Conoce la academia</h2></Reveal>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {placeholders.map((p) => (<div key={p} className="glass grid aspect-[4/3] place-items-center p-4 text-center text-sm mut" style={{ borderStyle: "dashed" }}>📷 {p}<br />(pendiente de material real)</div>))}
+      </AnimatedSection>
+      <AnimatedSection className="dx-sec">
+        <div className="dx-wrap dx-glass" style={{ padding: "clamp(2rem,6vw,4rem)", textAlign: "center" }}>
+          <h2 data-rv className="dx-display dx-h2 dx-rv">Tu próxima clase está a un minuto.</h2>
+          <div data-rv className="dx-rv" style={{ marginTop: "1.8rem" }}><PremiumButton href="/reservar" arrow>Reservar mi clase</PremiumButton></div>
         </div>
-        <p className="mut mt-4 text-sm">Instructores, vehículos, testimonios y reseñas se publicarán únicamente con material y opiniones reales del cliente.</p>
-      </section>
-      <Footer />
-    </main>
+      </AnimatedSection>
+      <Footer /><FloatingSupport />
+    </DxRoot>
   );
 }

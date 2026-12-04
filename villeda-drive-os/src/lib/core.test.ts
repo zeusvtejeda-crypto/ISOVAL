@@ -254,3 +254,23 @@ describe("fase 3", () => {
     expect(answer("qué vehículo gasta más", "propietario", { ledger: L, world: w, students: seedSt })).toContain("No tengo datos");
   });
 });
+
+import { slotGrid } from "./booking";
+describe("rejilla y preferencia de transmisión", () => {
+  const W = () => makeWorld(NOW);
+  it("la rejilla marca ocupados como no disponibles con motivo", () => {
+    const g = slotGrid(W(), "s2", "2026-12-07"); // i1/v1 tienen clase 9:00 → sigue habiendo alternativas con i2/i3
+    expect(g.length).toBe(12); expect(g.every((x) => typeof x.available === "boolean")).toBe(true);
+    const w = W(); w.instructors.forEach((i) => (i.timeOff.push({ from: "2026-12-08", to: "2026-12-08", reason: "x", approved: true })));
+    const all = slotGrid(w, "s2", "2026-12-08"); expect(all.every((x) => !x.available)).toBe(true); expect(all[0].reasons).toContain("instructor_ausente");
+  });
+  it("transmisión elegida filtra vehículo e instructor y se revalida al confirmar", () => {
+    const w = W();
+    const std = check(w, { studentId: "z", serviceId: "s2", start: day("2026-12-08", 9), transmission: "estandar" });
+    expect(std.ok && std.vehicleId === "v2").toBe(true);
+    expect(check(w, { studentId: "z", serviceId: "s4", start: day("2026-12-08", 9), transmission: "estandar" }).ok).toBe(false); // curso solo automático
+    const a = commit(w, { studentId: "a", serviceId: "s2", start: day("2026-12-08", 14), transmission: "estandar", meetingPoint: "Oficina" }, "RA");
+    const b = commit(w, { studentId: "b", serviceId: "s2", start: day("2026-12-08", 14), transmission: "estandar" }, "RB"); // v2 estándar ya ocupado
+    expect(a.ok && a.booking.notes === "Oficina").toBe(true); expect(b.ok).toBe(false);
+  });
+});
