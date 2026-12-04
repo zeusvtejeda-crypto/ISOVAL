@@ -22,15 +22,15 @@ export default function Conversion() {
     return () => mm.revert();
   }, []);
   return (
-    <section id="ordenar" ref={ref} data-theme="dark" className="relative grid min-h-[70svh] place-items-center overflow-hidden px-5 py-20 text-center">
+    <section id="ordenar" ref={ref} data-theme="dark" className="relative grid place-items-center overflow-hidden px-5 py-16 md:py-24 text-center">
       <div data-conv-img className="absolute inset-0" style={{ background: "radial-gradient(60% 50% at 50% 45%, rgba(197,164,119,.28), transparent 70%)" }} />
       <div className="absolute inset-0 bg-gradient-to-b from-espresso via-espresso/60 to-espresso" />
       <div className="relative z-10 max-w-5xl">
         <p className="eyebrow mb-6">Escena V</p>
-        <h2 data-conv-title className="display text-[clamp(2.6rem,8.5vw,8rem)] uppercase" aria-label="Haz que tu próximo regalo sea inolvidable.">
+        <h2 data-conv-title className="display text-[clamp(2rem,8.5vw,8rem)] uppercase" aria-label="Haz que tu próximo regalo sea inolvidable.">
           <Split text="HAZ QUE TU PRÓXIMO" as="span" className="block" /><Split text="REGALO SEA" as="span" className="block" /><Split text="INOLVIDABLE." as="span" className="block italic text-gold" />
         </h2>
-        <div data-conv-cta className="mt-12"><Magnetic strength={0.4}><button onClick={() => setOpen(true)} className="btn btn-gold !px-12 !py-6 text-sm" data-cursor>Ordenar ahora</button></Magnetic></div>
+        <div data-conv-cta className="mt-8"><Magnetic strength={0.4}><button onClick={() => setOpen(true)} className="btn btn-gold !px-12 !py-6 text-sm" data-cursor>Ordenar ahora</button></Magnetic></div>
       </div>
     </section>
   );

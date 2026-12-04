@@ -94,5 +94,4 @@ label.lbl { display: block; font-size: .66rem; letter-spacing: .2em; text-transf
 /* indicador de scroll */
 @keyframes cueDrop { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(200%); } }
 
-@media (prefers-reduced-motion: reduce) { .cine { height: auto !important; padding: 5rem 0; } .cine > div:first-child > [data-layer]:not(:first-child) { display: none; } .cine-cap { position: static !important; opacity: 1 !important; margin-bottom: 1rem; } }
 }

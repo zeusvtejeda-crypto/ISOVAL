@@ -37,15 +37,11 @@ export const site = {
   // Solo fotografías reales del producto (/public/fotos). Nunca se sustituyen ni se generan productos.
   images: {
     hero: "/fotos/caja-6.webp" as string | null,
-    // Secuencia cinematográfica del scroll: una foto real por escena (pos = encuadre al recortar con object-fit).
-    sequence: [
-      { src: "/fotos/caja-7.webp", pos: "50% 55%", kicker: "I · La caja", text: "Madera clara con tapa abatible." },
-      { src: "/fotos/caja-3.webp", pos: "55% 55%", kicker: "II · El gesto", text: "Se abre para mostrar su contenido." },
-      { src: "/fotos/caja-9.webp", pos: "50% 60%", kicker: "III · El brownie", text: "Cuadrado, con cobertura brillante de chocolate." },
-      { src: "/fotos/caja-5.webp", pos: "50% 75%", kicker: "IV · Acabado", text: "Pequeños trocitos sobre el chocolate." },
-      { src: "/fotos/caja-2.webp", pos: "50% 62%", kicker: "V · Acabado", text: "Decoración de líneas blancas." },
-      { src: "/fotos/caja-8.webp", pos: "50% 55%", kicker: "VI · El detalle", text: "Papel natural. Apariencia artesanal." },
-      { src: "/fotos/caja-4.webp", pos: "50% 62%", kicker: "VII · Listo para regalar", text: "Hecho a mano, en Tepic." },
+    // Collage (3 fotos reales). pos = encuadre al recortar.
+    collage: [
+      { src: "/fotos/caja-3.webp", pos: "55% 55%", text: "Madera clara con tapa abatible" },
+      { src: "/fotos/caja-9.webp", pos: "50% 55%", text: "Cobertura brillante de chocolate" },
+      { src: "/fotos/caja-5.webp", pos: "50% 78%", text: "Trocitos y líneas blancas" },
     ],
   },
   products: [

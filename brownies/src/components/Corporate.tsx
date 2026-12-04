@@ -33,13 +33,13 @@ export default function Corporate() {
     <section id="empresas" ref={ref} data-theme="light" className="relative px-5 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1400px]">
         <p className="eyebrow flex items-center gap-2 !text-[#C5A477]"><Building2 size={14} aria-hidden />Escena IV — Regalos empresariales</p>
-        <h2 data-corp-title className="display mt-6 text-[clamp(2.6rem,7.5vw,7rem)] uppercase" aria-label="Los grandes detalles crean grandes relaciones.">
+        <h2 data-corp-title className="display mt-4 text-[clamp(1.9rem,7.5vw,7rem)] uppercase" aria-label="Los grandes detalles crean grandes relaciones.">
           <Split text="LOS GRANDES DETALLES" as="span" className="block" /><Split text="CREAN GRANDES" as="span" className="block" /><Split text="RELACIONES." as="span" className="block italic text-[#C5A477]" />
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <div data-corp-img className="frame"><ImageSlot emblem="building" src={null} alt="Regalos corporativos" hint="/fotos/corporativo.jpg" className="aspect-[4/5] w-full max-md:aspect-[16/7]" sizes="(max-width:1024px) 90vw, 45vw" /></div>
-            <ul data-chips className="mt-8 flex flex-wrap gap-2">{site.sectors.map((s) => <li data-chip key={s} className="glass glass-light rounded-full px-5 py-3 text-xs uppercase tracking-[.18em]">{s}</li>)}</ul>
+            <div data-corp-img className="frame hidden md:block"><ImageSlot emblem="building" src={null} alt="Regalos corporativos" hint="/fotos/corporativo.jpg" className="aspect-[4/5] w-full max-md:aspect-[16/7]" sizes="(max-width:1024px) 90vw, 45vw" /></div>
+            <ul data-chips className="mt-4 flex md:mt-8 flex-wrap gap-2">{site.sectors.map((s) => <li data-chip key={s} className="glass glass-light rounded-full px-5 py-3 text-xs uppercase tracking-[.18em]">{s}</li>)}</ul>
           </div>
           <form id="cotizar" onSubmit={submit} className="glass glass-light scroll-mt-28 space-y-5 rounded-[32px] p-6 md:p-10">
             <h3 className="display text-4xl md:text-5xl">Solicita tu cotización</h3>

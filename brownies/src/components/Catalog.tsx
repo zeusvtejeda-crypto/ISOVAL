@@ -21,13 +21,13 @@ function Card({ p }: { p: Product }) {
   return (
     <div data-card>
       <Tilt className="glass glass-light group flex h-full flex-col overflow-hidden rounded-[32px] p-3 [transform-style:preserve-3d]">
-        <div className="frame relative overflow-hidden rounded-[24px] [transform:translateZ(30px)]">
+        <div className={`frame relative overflow-hidden rounded-[24px] [transform:translateZ(30px)] ${p.image ? "" : "hidden md:block"}`}>
           <ImageSlot pos={p.imagePos} emblem={p.emblem} src={p.image} alt={p.name} hint={`/fotos/${p.id}.jpg`} className={`${p.image ? "aspect-[4/3]" : "aspect-[16/7]"} w-full transition-transform duration-700 group-hover:scale-105`} sizes="(max-width:768px) 90vw, 33vw" rounded="rounded-[24px]" />
         </div>
-        <div className="flex flex-1 flex-col gap-3 p-4 [transform:translateZ(50px)]">
+        <div className="flex flex-1 flex-col gap-2 p-3 md:gap-3 md:p-4 [transform:translateZ(50px)]">
           <p className="eyebrow !text-[#C5A477]">{p.kicker}</p>
-          <h3 className="display text-3xl">{p.name}</h3>
-          <p className="flex-1 text-sm leading-relaxed opacity-70">{p.description}</p>
+          <h3 className="display text-2xl md:text-3xl">{p.name}</h3>
+          <p className="line-clamp-2 flex-1 text-sm leading-relaxed opacity-70 md:line-clamp-none">{p.description}</p>
           <p className="display text-2xl">{money(p.price)}</p>
           {p.kind === "cart" ? (
             <div className="flex items-center gap-3">
@@ -62,8 +62,8 @@ export default function Catalog() {
     <section id="catalogo" ref={ref} data-theme="light" className="relative px-5 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1400px]">
         <p className="eyebrow !text-[#C5A477]">Catálogo</p>
-        <h2 data-cat-title className="display mb-4 mt-4 text-[clamp(3rem,8vw,7.5rem)] uppercase"><Split text="Elige tu" as="span" className="block" /><Split text="experiencia" as="span" className="block italic text-[#C5A477]" /></h2>
-        <p className="mb-10 max-w-xl opacity-70">Precios y disponibilidad se confirman al enviar tu pedido por WhatsApp.</p>
+        <h2 data-cat-title className="display mb-4 mt-4 text-[clamp(2.2rem,8vw,7.5rem)] uppercase"><Split text="Elige tu" as="span" className="block" /><Split text="experiencia" as="span" className="block italic text-[#C5A477]" /></h2>
+        <p className="mb-6 max-w-xl text-sm opacity-70 md:mb-10">Precios y disponibilidad se confirman al enviar tu pedido por WhatsApp.</p>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{site.products.map((p) => <Card key={p.id} p={p} />)}</div>
       </div>
     </section>
