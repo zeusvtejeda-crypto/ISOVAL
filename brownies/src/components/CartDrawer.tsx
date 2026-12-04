@@ -1,10 +1,11 @@
 "use client";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Minus, Plus, Send, Trash2, X } from "lucide-react";
+import { Minus, Plus, Receipt, Send, Trash2, X } from "lucide-react";
 import { productById, site } from "@/config/site";
 import { useCart } from "@/lib/cart";
 import { money } from "@/lib/format";
+import { deliverTicket } from "@/lib/ticket";
 import { hasPhone, orderMessage, waLink } from "@/lib/whatsapp";
 
 export default function CartDrawer() {
@@ -17,6 +18,7 @@ export default function CartDrawer() {
   }, [open, setOpen]);
   const today = new Date().toISOString().slice(0, 10);
   const send = () => { window.open(waLink(orderMessage(lines, order)), "_blank", "noopener"); };
+  const ticket = () => { deliverTicket(lines, order); };
   const missing = !hasPhone();
 
   return (
@@ -71,6 +73,7 @@ export default function CartDrawer() {
               <div className="flex items-baseline justify-between"><span className="eyebrow">Total</span><span className="display text-3xl">{count === 0 ? "—" : total != null ? money(total) : "Por confirmar"}</span></div>
               {missing && <p className="rounded-xl bg-gold/15 p-3 text-xs text-gold">Configura el número en <code>NEXT_PUBLIC_WHATSAPP</code> para enviar pedidos.</p>}
               <button disabled={lines.length === 0 || missing} onClick={send} className="btn btn-gold w-full justify-center disabled:opacity-40"><Send size={16} aria-hidden />Enviar pedido por WhatsApp</button>
+              {lines.length > 0 && <button onClick={ticket} className="btn btn-ghost glass w-full justify-center"><Receipt size={16} aria-hidden />Descargar ticket</button>}
               {lines.length > 0 && <button onClick={clear} className="w-full text-center text-xs uppercase tracking-widest opacity-50 hover:opacity-100">Vaciar pedido</button>}
               <p className="text-center text-[.7rem] opacity-50">{site.brand.name} confirmará disponibilidad, costo y entrega por WhatsApp.</p>
             </footer>

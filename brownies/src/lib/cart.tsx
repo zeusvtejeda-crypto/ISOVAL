@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { productById } from "@/config/site";
 import type { Line, Order } from "./whatsapp";
 import { prefersReduced } from "./scroll";
+import { resetFolio } from "./ticket";
 
 const emptyOrder: Order = { name: "", dedication: "", date: "", delivery: "entrega", address: "", notes: "" };
 type Ctx = {
@@ -52,7 +53,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
   const setQty = useCallback((id: string, qty: number) => setLines((ls) => qty <= 0 ? ls.filter((l) => l.id !== id) : ls.map((l) => l.id === id ? { ...l, qty: Math.min(99, qty) } : l)), []);
   const setNote = useCallback((id: string, note: string) => setLines((ls) => ls.map((l) => l.id === id ? { ...l, note } : l)), []);
-  const clear = useCallback(() => { setLines([]); setOrderState(emptyOrder); }, []);
+  const clear = useCallback(() => { resetFolio(); setLines([]); setOrderState(emptyOrder); }, []);
   const setOrder = useCallback((o: Partial<Order>) => setOrderState((s) => ({ ...s, ...o })), []);
 
   const value = useMemo<Ctx>(() => {
