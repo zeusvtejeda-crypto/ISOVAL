@@ -374,7 +374,7 @@ input:invalid:not(:placeholder-shown)+.err-msg{display:block}
   </div>
 </section>
 
-<div class="mq" aria-hidden="true"><div class="mq-t"><span>Toxina botulínica</span><span>Aumento de labios</span><span>Rinomodelación</span><span>Radiesse®</span><span>Hollywood Peel</span><span>Dermaplaning</span><span>Dermapen</span><span>Limpieza facial profunda</span><span>Despigmentante</span><span>Moldeo corporal</span><span>Toxina botulínica</span><span>Aumento de labios</span><span>Rinomodelación</span><span>Radiesse®</span><span>Hollywood Peel</span><span>Dermaplaning</span><span>Dermapen</span><span>Limpieza facial profunda</span><span>Despigmentante</span><span>Moldeo corporal</span></div></div>
+<div class="mq" aria-hidden="true"><div class="mq-t"><span>Toxina botulínica</span><span>Aumento de labios</span><span>Rinomodelación</span><span>Radiesse®</span><span>Hollywood Peel</span><span>Dermaplaning</span><span>Dermapen</span><span>Limpieza facial profunda</span><span>PDRN de salmón</span><span>Despigmentante de axilas</span><span>Toxina botulínica</span><span>Aumento de labios</span><span>Rinomodelación</span><span>Radiesse®</span><span>Hollywood Peel</span><span>Dermaplaning</span><span>Dermapen</span><span>Limpieza facial profunda</span><span>PDRN de salmón</span><span>Despigmentante de axilas</span></div></div>
 <section class="promo" id="promo">
   <span class="stamp">Vigente</span>
   <div class="wrap">
@@ -668,7 +668,7 @@ document.querySelectorAll('.rl').forEach(function(el){setTimeout(function(){el.c
  row.querySelectorAll('[data-to]').forEach(function(n){var to=+n.dataset.to,dec=+(n.dataset.dec||0),suf=n.dataset.suf||'',t0=null;
   (function st(ts){if(!t0)t0=ts;var p=RM?1:Math.min((ts-t0)/1400,1),e=1-Math.pow(1-p,4);n.textContent=(e*to).toFixed(dec)+suf;if(p<1)requestAnimationFrame(st)})(performance.now())})},{threshold:.4});io.observe(row)})();
 // selector de objetivo
-(function(){var G=[['rostro','Rejuvenecer','toxina,babybotox,radiesse'],['arrugas','Líneas de expresión','toxina,babybotox'],['labios','Labios','labios'],['nariz','Perfil nasal','rino'],['manchas','Manchas y tono','despig,hollywood,electro'],['firmeza','Firmeza y textura','radiesse,dermapen,dermapen-cic'],['cuerpo','Cuerpo','corporal,axilas']];
+(function(){var G=[['rostro','Rejuvenecer','toxina,babybotox,radiesse'],['arrugas','Líneas de expresión','toxina,babybotox'],['labios','Labios','labios'],['nariz','Perfil nasal','rino'],['manchas','Manchas y tono','hollywood,electro,axilas'],['firmeza','Firmeza y textura','radiesse,pdrn,dermapen,dermapen-cic'],['cuerpo','Cuerpo','axilas']];
  var cur='rostro';function draw(){$('#goals').innerHTML=G.map(function(g){return '<button class="gch'+(g[0]===cur?' on':'')+'" data-g="'+g[0]+'">'+g[1]+'</button>'}).join('');
   document.querySelectorAll('.goal-art .zone').forEach(function(z){z.classList.toggle('on',z.dataset.z===cur)});
   var g=G.filter(function(x){return x[0]===cur})[0];$('#rec').innerHTML=g[2].split(',').map(byId).filter(Boolean).map(function(x,i){return '<div class="ri" style="animation-delay:'+(i*90)+'ms"><div><b>'+esc(x.nombre)+'</b><br><span>'+esc(x.desc)+'</span></div><button class="add'+(sel.indexOf(x.id)>-1?' on':'')+'" data-id="'+x.id+'">'+(sel.indexOf(x.id)>-1?'✓':'+ Agregar')+'</button></div>'}).join('')}
