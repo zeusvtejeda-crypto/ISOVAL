@@ -7,7 +7,7 @@ export type Line = { id: string; qty: number; note?: string };
 export const hasPhone = () => site.contact.whatsapp.replace(/\D/g, "").length >= 10;
 export const waLink = (text: string) => {
   const phone = site.contact.whatsapp.replace(/\D/g, "");
-  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(`${text}\n(Pedido de Caja)`)}`;
 };
 const fmtDate = (d: string) => (d ? new Date(d + "T12:00:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "Por acordar");
 
