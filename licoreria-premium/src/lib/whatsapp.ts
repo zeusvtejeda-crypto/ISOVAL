@@ -2,9 +2,12 @@ import { siteConfig } from "@/config/site";
 import type { Product } from "@/config/products";
 import { promoInfo } from "@/lib/format";
 
+/** Marca al final de cada mensaje para saber que el cliente llegó desde la página. */
+export const SOURCE_TAG = "📲 Mensaje enviado desde reservaagave.com";
+
 export function whatsappLink(message: string, number: string = siteConfig.whatsappNumber): string {
   const digits = number.replace(/\D/g, "");
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(`${message}\n\n${SOURCE_TAG}`)}`;
 }
 
 export function productMessage(p: Product): string {
