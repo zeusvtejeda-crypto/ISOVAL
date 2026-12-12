@@ -6,6 +6,8 @@ import { visibleProducts } from "@/config/products";
 import { useDeviceTier } from "@/lib/useDeviceTier";
 import { Catalog } from "./Catalog";
 import { Promos } from "./Promos";
+import { Extras } from "./Extras";
+import { extras } from "@/config/extras";
 import { Aging } from "./Aging";
 import { Cart } from "./Cart";
 import { InfoStrip } from "./InfoStrip";
@@ -131,13 +133,14 @@ export function Experience() {
         <InfoStrip />
         <Promos products={products} onAddDeal={addDeal} />
         <Catalog products={products} onDetails={setDetail} onAdd={addToCart} />
+        <Extras onAdd={addToCart} />
         <Aging products={products} onDetails={setDetail} />
         <Contact />
         <Responsible />
       </main>
       <Footer />
       <WhatsAppFloat product={products[active]} hideOnMobile={heroVisible} />
-      <Cart cart={cart} setQty={setQty} products={products} open={cartOpen} setOpen={setCartOpen} />
+      <Cart cart={cart} setQty={setQty} products={[...products, ...extras]} open={cartOpen} setOpen={setCartOpen} />
       <ProductModal
         product={detail === null ? null : products[detail]}
         onClose={closeDetail}
