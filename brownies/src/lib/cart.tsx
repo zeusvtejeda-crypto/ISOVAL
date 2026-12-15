@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { productById } from "@/config/site";
 import type { Line, Order } from "./whatsapp";
 import { prefersReduced } from "./scroll";
+import { resetFolio } from "./ticket";
 
 const emptyOrder: Order = { name: "", dedication: "", date: "", delivery: "entrega", address: "", notes: "" };
 type Ctx = {
@@ -20,7 +21,7 @@ function fly(from: HTMLElement) {
   if (!target || prefersReduced()) { target && gsap.fromTo(target, { scale: 1.2 }, { scale: 1, duration: 0.4 }); return; }
   const a = from.getBoundingClientRect(), b = target.getBoundingClientRect();
   const dot = document.createElement("div");
-  dot.style.cssText = "position:fixed;z-index:200;width:18px;height:18px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,#fff,#C5A477);box-shadow:0 0 24px #C5A477;left:0;top:0";
+  dot.style.cssText = "position:fixed;z-index:200;width:18px;height:18px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,#fff,#C9A45C);box-shadow:0 0 24px #C9A45C;left:0;top:0";
   document.body.appendChild(dot);
   const sx = a.left + a.width / 2 - 9, sy = a.top + a.height / 2 - 9, ex = b.left + b.width / 2 - 9, ey = b.top + b.height / 2 - 9;
   gsap.set(dot, { x: sx, y: sy });
@@ -52,7 +53,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
   const setQty = useCallback((id: string, qty: number) => setLines((ls) => qty <= 0 ? ls.filter((l) => l.id !== id) : ls.map((l) => l.id === id ? { ...l, qty: Math.min(99, qty) } : l)), []);
   const setNote = useCallback((id: string, note: string) => setLines((ls) => ls.map((l) => l.id === id ? { ...l, note } : l)), []);
-  const clear = useCallback(() => { setLines([]); setOrderState(emptyOrder); }, []);
+  const clear = useCallback(() => { resetFolio(); setLines([]); setOrderState(emptyOrder); }, []);
   const setOrder = useCallback((o: Partial<Order>) => setOrderState((s) => ({ ...s, ...o })), []);
 
   const value = useMemo<Ctx>(() => {

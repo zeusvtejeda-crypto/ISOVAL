@@ -5,18 +5,20 @@ import ThemeShift from "@/components/ThemeShift";
 import Cursor from "@/components/Cursor";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import { SceneBrownie, SceneGift, ScenePresentations } from "@/components/Story";
+import { SceneCine } from "@/components/Story";
 import Catalog from "@/components/Catalog";
 import Corporate from "@/components/Corporate";
 import Conversion from "@/components/Conversion";
-import Marquee from "@/components/Marquee";
+import Occasions from "@/components/Occasions";
+import Trust from "@/components/Trust";
+import { OccasionProvider } from "@/lib/occasion";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import FloatingCTA from "@/components/FloatingCTA";
 
 export default function Home() {
   return (
-    <CartProvider>
+    <CartProvider><OccasionProvider>
       <Preloader />
       <SmoothScroll />
       <ThemeShift />
@@ -24,17 +26,16 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
-        <SceneBrownie />
-        <SceneGift />
-        <ScenePresentations />
+        <SceneCine />
+        <Occasions />
         <Catalog />
+        <Trust />
         <Corporate />
         <Conversion />
       </main>
       <Footer />
       <CartDrawer />
       <FloatingCTA />
-    </CartProvider>
+    </OccasionProvider></CartProvider>
   );
 }

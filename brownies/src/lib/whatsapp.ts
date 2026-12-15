@@ -7,7 +7,7 @@ export type Line = { id: string; qty: number; note?: string };
 export const hasPhone = () => site.contact.whatsapp.replace(/\D/g, "").length >= 10;
 export const waLink = (text: string) => {
   const phone = site.contact.whatsapp.replace(/\D/g, "");
-  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(`${text}\n(Pedido de Caja)`)}`;
 };
 const fmtDate = (d: string) => (d ? new Date(d + "T12:00:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "Por acordar");
 
@@ -37,10 +37,10 @@ export function orderMessage(lines: Line[], o: Order) {
   ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
 }
 
-export type Quote = { name: string; company: string; phone: string; qty: string; product: string; date: string; comments: string };
+export type Quote = { interest: string; name: string; company: string; phone: string; qty: string; product: string; date: string; comments: string };
 export const quoteMessage = (q: Quote) =>
   [
-    `Hola, ${site.brand.name} 👋 Solicito cotización por volumen:`,
+    `Hola, ${site.brand.name} 👋 ${q.interest || "Solicito cotización por volumen"}:`,
     "",
     `Nombre: ${q.name}`,
     `Empresa: ${q.company}`,
