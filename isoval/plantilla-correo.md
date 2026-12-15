@@ -8,9 +8,11 @@ Soy de ISOVAL, empresa de arquitectura y construcción en Tepic con más de 12 a
 
 {Párrafo por giro}
 
-Hacemos reparaciones, impermeabilización, pintura, instalaciones eléctricas e hidráulicas, adecuación de locales y remodelaciones completas, con presupuesto cerrado y sin costos ocultos. La visita de diagnóstico y la cotización son gratuitas.
+Hacemos reparaciones, impermeabilización, pintura, instalaciones eléctricas e hidráulicas, adecuación de locales y remodelaciones completas, con presupuesto cerrado y sin costos ocultos. Nos gustaría ser su proveedor externo de mantenimiento, para que tengan a quién llamar cuando surja cualquier necesidad en sus instalaciones.
 
-¿Les parece si agendamos una visita esta semana?
+Pueden ver nuestros trabajos aquí: https://isoval.com.mx/#trabajos
+
+La visita de diagnóstico y la cotización son gratuitas. ¿Con quién podríamos agendarla?
 
 Saludos,
 ISOVAL · Arquitectura & Construcción
