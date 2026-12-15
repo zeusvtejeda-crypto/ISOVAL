@@ -27,10 +27,10 @@ export default function Conversion() {
       <div className="absolute inset-0 bg-gradient-to-b from-espresso via-espresso/60 to-espresso" />
       <div className="relative z-10 max-w-5xl">
         <p className="eyebrow mb-6">Pedido</p>
-        <h2 data-conv-title className="display text-[clamp(2rem,8.5vw,8rem)] uppercase" aria-label="Haz que tu próximo regalo sea inolvidable.">
-          <Split text="HAZ QUE TU PRÓXIMO" as="span" className="block" /><Split text="REGALO SEA" as="span" className="block" /><Split text="INOLVIDABLE." as="span" className="block italic text-gold" />
+        <h2 data-conv-title className="display text-[clamp(1.8rem,6.5vw,6rem)] uppercase" aria-label="Hay detalles que se olvidan y otros que se disfrutan hasta el último bocado.">
+          <Split text="HAY DETALLES QUE SE OLVIDAN" as="span" className="block" /><Split text="Y OTROS QUE SE DISFRUTAN" as="span" className="block" /><Split text="HASTA EL ÚLTIMO BOCADO." as="span" className="block italic text-gold" />
         </h2>
-        <div data-conv-cta className="mt-8"><Magnetic strength={0.4}><button onClick={() => setOpen(true)} className="btn btn-gold !px-12 !py-6 text-sm" data-cursor>Ordenar ahora</button></Magnetic></div>
+        <div data-conv-cta className="mt-8"><Magnetic strength={0.4}><button onClick={() => setOpen(true)} className="btn btn-gold !px-12 !py-6 text-sm" data-cursor>Hacer mi pedido</button></Magnetic></div>
       </div>
     </section>
   );

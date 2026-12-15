@@ -76,9 +76,9 @@ export default function Preloader() {
           <div data-product-inner className="h-full w-full rounded-[28px] border border-gold/50" style={{ background: "radial-gradient(120% 90% at 30% 10%, #4a3322, #1a0f09)" }} />
         </div>
         <div className="relative flex flex-col items-center gap-6 px-4 mix-blend-normal">
-          <h1 data-word className="display flex text-[clamp(2.6rem,11vw,9rem)] tracking-[.12em] [perspective:800px]" aria-label={name}>
+          <div role="heading" aria-level={2} data-word className="display flex text-[clamp(2.6rem,11vw,9rem)] tracking-[.12em] [perspective:800px]" aria-label={name}>
             {name.split("").map((c, i) => <span key={i} className="mask !pb-[.15em]" aria-hidden><span data-letter className="opacity-0">{c === " " ? " " : c}</span></span>)}
-          </h1>
+          </div>
           <p data-claim className="eyebrow opacity-0">{site.brand.claim}</p>
           <div data-line className="h-px w-[min(60vw,420px)] bg-gold/20 opacity-0">
             <div data-bar className="h-full origin-left bg-gradient-to-r from-gold/40 via-gold to-warm shadow-[0_0_14px_#C9A45C]" style={{ transform: "scaleX(0)" }} />

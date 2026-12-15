@@ -9,14 +9,12 @@ import { scrollToId } from "@/lib/scroll";
 import ImageSlot from "./ImageSlot";
 import Magnetic from "./Magnetic";
 import Split from "./Split";
-import { useCart } from "@/lib/cart";
 
 gsap.registerPlugin(ScrollTrigger);
 const dust = Array.from({ length: 18 }, (_, i) => ({ l: (i * 53) % 100, t: (i * 37) % 100, s: 2 + (i % 4) * 2, d: 0.2 + (i % 5) * 0.25 }));
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const { setOpen } = useCart();
 
   useEffect(() => {
     const el = root.current!;
@@ -70,13 +68,13 @@ export default function Hero() {
 
       <div data-copy className="relative z-10 mx-auto w-full max-w-[1500px] px-5 md:px-12">
         <p className="eyebrow mb-6">{site.brand.city}, {site.brand.state} · Artesanal</p>
-        <h2 data-title className="display text-[clamp(3.4rem,13.5vw,13rem)] uppercase leading-[.86]" aria-label="No es solo un brownie.">
-          <Split text="NO ES SOLO" as="span" className="block" /><Split text="UN BROWNIE." as="span" className="block text-gold" />
-        </h2>
-        <p data-sub className="display mt-6 text-[clamp(1.6rem,4.6vw,4rem)] font-normal italic text-cream/90"><Split text="ES UNA EXPERIENCIA." /></p>
+        <h1 data-title className="display text-[clamp(2.6rem,9.5vw,9rem)] uppercase leading-[.9]" aria-label="¿Buscas un detalle que realmente se disfrute?">
+          <Split text="¿BUSCAS UN DETALLE" as="span" className="block" /><Split text="QUE REALMENTE" as="span" className="block" /><Split text="SE DISFRUTE?" as="span" className="block text-gold" />
+        </h1>
+        <p data-sub className="display mt-6 max-w-3xl text-[clamp(1.3rem,3.4vw,2.6rem)] font-normal italic text-cream/90"><Split text="Brownies artesanales para regalar, compartir y convertir cualquier momento en algo especial." /></p>
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <div data-cta><Magnetic><button onClick={() => scrollToId("catalogo")} className="btn btn-gold pulse-gold w-full sm:w-auto" data-cursor>Descubrir nuestras cajas</button></Magnetic></div>
-          <div data-cta><Magnetic><button onClick={() => setOpen(true)} className="btn btn-ghost glass w-full sm:w-auto" data-cursor>Hacer mi pedido</button></Magnetic></div>
+          <div data-cta><Magnetic><button onClick={() => scrollToId("ocasiones")} className="btn btn-gold pulse-gold w-full sm:w-auto" data-cursor>Elegir mi caja</button></Magnetic></div>
+          <div data-cta><Magnetic><button onClick={() => scrollToId("empresas")} className="btn btn-ghost glass w-full sm:w-auto" data-cursor>Pedidos empresariales</button></Magnetic></div>
         </div>
       </div>
       <div data-hint className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 opacity-0 md:flex" aria-hidden>

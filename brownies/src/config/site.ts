@@ -5,6 +5,8 @@
  */
 export type Product = {
   id: string;
+  pieces?: number; // brownies por presentación (solo si se conoce)
+  presentation?: string;
   name: string;
   kicker: string;
   description: string;
@@ -31,7 +33,7 @@ export const site = {
     instagram: "", // ej. https://instagram.com/tumarca
     email: "",
   },
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://cacaoencaja.com",
   currency: "MXN",
   showSlotHints: true, // muestra la ruta sugerida en los espacios vacíos de foto; pon false al tener todas las fotos
   // Solo fotografías reales del producto (/public/fotos). Nunca se sustituyen ni se generan productos.
@@ -46,6 +48,8 @@ export const site = {
   products: [
     {
       id: "caja-6",
+      pieces: 6,
+      presentation: "Caja de presentación",
       emblem: "gift",
       name: "Caja de 6 brownies",
       kicker: "Para compartir",
@@ -57,6 +61,8 @@ export const site = {
     },
     {
       id: "caja-12",
+      pieces: 12,
+      presentation: "Caja premium",
       emblem: "gift",
       name: "Caja de 12 brownies",
       kicker: "Para celebrar",
@@ -68,6 +74,8 @@ export const site = {
     },
     {
       id: "caja-madera",
+      pieces: 18,
+      presentation: "Caja de madera con tapa abatible",
       name: "Caja de madera · 18 brownies",
       kicker: "El regalo definitivo",
       description: "Presentación premium en caja de madera natural con tapa abatible. 18 brownies, con dos acabados: líneas blancas y trocitos.",
@@ -79,6 +87,7 @@ export const site = {
     },
     {
       id: "regalo-personalizado",
+      presentation: "A tu medida",
       emblem: "pen",
       name: "Regalo personalizado",
       kicker: "Hecho para ellos",
@@ -90,6 +99,7 @@ export const site = {
     },
     {
       id: "pedido-empresarial",
+      presentation: "Cotización por volumen",
       emblem: "building",
       name: "Pedido empresarial por volumen",
       kicker: "Para empresas",
@@ -99,10 +109,32 @@ export const site = {
       kind: "quote",
     },
   ] as Product[],
-  sectors: ["Empresas", "Agencias inmobiliarias", "Florerías", "Organizadores de eventos", "Cafeterías", "Hoteles", "Despachos y oficinas"],
+  sectors: ["Cafeterías", "Fruterías", "Restaurantes", "Tiendas", "Eventos", "Empresas", "Agencias inmobiliarias", "Florerías", "Hoteles", "Despachos y oficinas"],
+  // Ocasiones → productos sugeridos (solo ids del catálogo real)
+  occasions: [
+    { id: "regalar", label: "Para regalar", note: "El detalle que se agradece", products: ["caja-6", "caja-12", "caja-madera", "regalo-personalizado"] },
+    { id: "compartir", label: "Para compartir", note: "Una mesa, varias manos", products: ["caja-6", "caja-12"] },
+    { id: "consentirte", label: "Para consentirte", note: "Porque sí, también se vale", products: ["caja-6", "caja-12"] },
+    { id: "cumpleanos", label: "Para cumpleaños", note: "Con dedicatoria incluida", products: ["caja-12", "caja-madera", "regalo-personalizado"] },
+    { id: "eventos", label: "Para eventos", note: "Cantidad y fecha a tu medida", products: ["caja-12", "caja-madera", "pedido-empresarial"] },
+    { id: "empresariales", label: "Regalos empresariales", note: "Clientes, equipos, aliados", products: ["caja-madera", "regalo-personalizado", "pedido-empresarial"] },
+  ] as { id: string; label: string; note: string; products: string[] }[],
+  why: [
+    { title: "Elaboración artesanal", text: "Brownies hechos a mano en Tepic, Nayarit." },
+    { title: "Presentación cuidada", text: "Cada brownie empacado uno por uno, con moño rojo y celofán, listo para regalar." },
+    { title: "Un regalo con tu toque", text: "Agrega dedicatoria, elige fecha y pide personalización." },
+    { title: "Atención directa", text: "Confirmamos disponibilidad, costo y entrega contigo por WhatsApp." },
+  ],
+  process: [
+    { title: "Elige tu presentación", text: "Caja de 6, 12, madera o personalizada." },
+    { title: "Personaliza tu pedido", text: "Dedicatoria, fecha y modalidad de entrega." },
+    { title: "Confirma disponibilidad y pago", text: "Lo acordamos contigo por WhatsApp." },
+    { title: "Recibe tus brownies", text: "Entrega o recolección, según lo confirmado." },
+  ],
   nav: [
-    { id: "historia", label: "La caja" },
+    { id: "ocasiones", label: "Ocasiones" },
     { id: "catalogo", label: "Catálogo" },
+    { id: "como-pedir", label: "Cómo pedir" },
     { id: "empresas", label: "Empresas" },
   ],
 };

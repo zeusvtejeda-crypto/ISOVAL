@@ -6,11 +6,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Building2, Send } from "lucide-react";
 import { site } from "@/config/site";
 import { hasPhone, quoteMessage, waLink, type Quote } from "@/lib/whatsapp";
+import { scrollToId } from "@/lib/scroll";
 import ImageSlot from "./ImageSlot";
 import Split from "./Split";
 
 gsap.registerPlugin(ScrollTrigger);
-const empty: Quote = { name: "", company: "", phone: "", qty: "", product: "", date: "", comments: "" };
+const empty: Quote = { interest: "Solicito cotización por volumen", name: "", company: "", phone: "", qty: "", product: "", date: "", comments: "" };
 
 export default function Corporate() {
   const ref = useRef<HTMLElement>(null);
@@ -36,6 +37,11 @@ export default function Corporate() {
         <h2 data-corp-title className="display mt-4 text-[clamp(1.9rem,7.5vw,7rem)] uppercase" aria-label="Los grandes detalles crean grandes relaciones.">
           <Split text="LOS GRANDES DETALLES" as="span" className="block" /><Split text="CREAN GRANDES" as="span" className="block" /><Split text="RELACIONES." as="span" className="block italic text-[#C9A45C]" />
         </h2>
+        <p className="mt-6 max-w-2xl text-base opacity-80 md:text-lg">Para cafeterías, fruterías, restaurantes, tiendas, eventos y empresas. Cuéntanos tu negocio y te decimos qué esquema aplica: pedido por volumen, distribución u otro.</p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button type="button" onClick={() => { setQ((s) => ({ ...s, interest: "Quiero vender sus brownies en mi negocio" })); scrollToId("cotizar"); }} className="btn btn-gold justify-center" data-cursor>Quiero vender sus brownies</button>
+          <button type="button" onClick={() => { setQ((s) => ({ ...s, interest: "Solicito cotización de pedido empresarial" })); scrollToId("cotizar"); }} className="btn btn-ghost glass justify-center" data-cursor>Cotizar pedido empresarial</button>
+        </div>
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
             <div data-corp-img className="frame hidden md:block"><ImageSlot emblem="building" src={null} alt="Regalos corporativos" hint="/fotos/corporativo.jpg" className="aspect-[4/5] w-full max-md:aspect-[16/7]" sizes="(max-width:1024px) 90vw, 45vw" /></div>
@@ -43,8 +49,9 @@ export default function Corporate() {
           </div>
           <form id="cotizar" onSubmit={submit} className="glass glass-light scroll-mt-28 space-y-5 rounded-[32px] p-6 md:p-10">
             <h3 className="display text-4xl md:text-5xl">Solicita tu cotización</h3>
-            <p className="text-sm opacity-70">Pedidos por volumen. Respondemos por WhatsApp.</p>
+            <p className="text-sm opacity-70">Respondemos por WhatsApp.</p>
             <div className="grid gap-5 sm:grid-cols-2">
+              <div className="sm:col-span-2"><label className="lbl" htmlFor="q-int">¿Qué necesitas?</label><select id="q-int" className="field field-light" value={q.interest} onChange={set("interest")}><option>Solicito cotización por volumen</option><option>Quiero vender sus brownies en mi negocio</option><option>Solicito cotización de pedido empresarial</option></select></div>
               <div><label className="lbl" htmlFor="q-name">Nombre</label><input id="q-name" required autoComplete="name" className="field field-light" value={q.name} onChange={set("name")} /></div>
               <div><label className="lbl" htmlFor="q-co">Empresa</label><input id="q-co" required autoComplete="organization" className="field field-light" value={q.company} onChange={set("company")} /></div>
               <div><label className="lbl" htmlFor="q-tel">Teléfono</label><input id="q-tel" required type="tel" inputMode="tel" autoComplete="tel" className="field field-light" value={q.phone} onChange={set("phone")} /></div>

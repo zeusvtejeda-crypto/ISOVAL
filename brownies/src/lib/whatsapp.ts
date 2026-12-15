@@ -37,10 +37,10 @@ export function orderMessage(lines: Line[], o: Order) {
   ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
 }
 
-export type Quote = { name: string; company: string; phone: string; qty: string; product: string; date: string; comments: string };
+export type Quote = { interest: string; name: string; company: string; phone: string; qty: string; product: string; date: string; comments: string };
 export const quoteMessage = (q: Quote) =>
   [
-    `Hola, ${site.brand.name} 👋 Solicito cotización por volumen:`,
+    `Hola, ${site.brand.name} 👋 ${q.interest || "Solicito cotización por volumen"}:`,
     "",
     `Nombre: ${q.name}`,
     `Empresa: ${q.company}`,
