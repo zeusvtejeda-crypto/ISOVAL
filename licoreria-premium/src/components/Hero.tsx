@@ -10,7 +10,6 @@ import type { StageControls } from "./three/Scene";
 import { AvailabilityBadge } from "./ui/AvailabilityBadge";
 import { Price } from "./ui/Price";
 import { PromoBurst } from "./ui/PromoBurst";
-import { money } from "@/lib/format";
 import { ScrollCue, SplitText } from "./motion";
 
 interface Props {
@@ -30,7 +29,6 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero({ products, active, setActive, autoRotate, toggleRotate, controls, tier, ready, onAdd }: Props) {
   const p = products[active];
-  const fromPrice = money(Math.min(...products.map((q) => q.price ?? Infinity)));
   const n = products.length;
   const prev = () => setActive((active - 1 + n) % n);
   const next = () => setActive((active + 1) % n);
@@ -58,20 +56,23 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
       <div className="pointer-events-none absolute inset-0 hidden md:block bg-[linear-gradient(90deg,rgba(5,5,5,.88)_0%,rgba(5,5,5,.55)_22%,transparent_40%,transparent_62%,rgba(5,5,5,.6)_82%,rgba(5,5,5,.85)_100%)]" />
 
       {/* Titular */}
-      <motion.div style={{ y: textY, opacity: textOpacity }} className="pointer-events-none absolute inset-x-0 top-[calc(max(0.75rem,env(safe-area-inset-top))+4.25rem)] px-5 text-center md:top-28 md:left-10 md:right-auto md:max-w-sm md:px-0 md:text-left lg:left-16">
+      <motion.div style={{ y: textY, opacity: textOpacity }} className="pointer-events-none absolute inset-x-0 top-[calc(max(0.75rem,env(safe-area-inset-top))+4.25rem)] px-5 text-center md:top-28 md:left-10 md:right-auto md:max-w-md md:px-0 md:text-left lg:left-16">
         <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0)} className="eyebrow">
           Licores premium · Tepic, Nayarit
         </motion.p>
-        <h1 className="font-display mt-3 text-[2rem] leading-[1.05] text-white md:text-5xl">
-          <SplitText text="Licores premium" show={ready} delay={0.1} />{" "}
-          <SplitText text="en Tepic." show={ready} delay={0.3} wordClassName="italic text-gold" />
+        <h1 className="font-display mt-3 text-[1.6rem] leading-[1.1] text-white md:text-[2.6rem] md:leading-[1.05]">
+          <SplitText text="¿Buscas una botella especial" show={ready} delay={0.1} />{" "}
+          <SplitText text="para una ocasión importante?" show={ready} delay={0.35} wordClassName="italic text-gold" />
         </h1>
-        <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0.55)} className="mt-3 text-sm text-white/70">
-          Precios publicados · desde {fromPrice}<span className="hidden md:inline"> · entrega según zona</span>.
+        <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0.6)} className="mt-3 text-xs leading-relaxed text-white/75 md:text-sm">
+          Descubre nuestra selección de destilados y encuentra la presentación adecuada para cada ocasión.
         </motion.p>
-        <motion.a href="#catalogo" initial={{ opacity: 0, y: 18 }} animate={show(0.7)} className="btn-glass pointer-events-auto mt-6 hidden md:inline-flex">
-          Explorar catálogo
+        <motion.a href="#catalogo" initial={{ opacity: 0, y: 18 }} animate={show(0.75)} className="btn-gold pointer-events-auto mt-4 inline-flex md:mt-6">
+          Explorar selección
         </motion.a>
+        <motion.p initial={{ opacity: 0 }} animate={show(0.9)} className="mt-2 text-[10px] uppercase tracking-[0.18em] text-white/55 md:mt-3">
+          Exclusivo para mayores de 18 años<span className="hidden md:inline"> · Consumo responsable</span>
+        </motion.p>
       </motion.div>
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: ready ? 1 : 0, transition: { delay: 1.2, duration: 1 } }} className="absolute bottom-8 left-10 hidden md:block lg:left-16">

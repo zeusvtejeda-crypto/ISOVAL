@@ -1,5 +1,6 @@
 import { visibleProducts } from "@/config/products";
 import { siteConfig } from "@/config/site";
+import { productBrand } from "@/lib/catalogMeta";
 
 const SITE = "https://reservaagave.com";
 
@@ -8,6 +9,21 @@ export function JsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE}/#organizacion`,
+        name: siteConfig.brand,
+        url: SITE,
+        logo: `${SITE}/logo.png`,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE}/#sitio`,
+        url: SITE,
+        name: siteConfig.brand,
+        inLanguage: "es-MX",
+        publisher: { "@id": `${SITE}/#organizacion` },
+      },
       {
         "@type": "LiquorStore",
         "@id": `${SITE}/#negocio`,
@@ -26,6 +42,7 @@ export function JsonLd() {
         .map((p) => ({
           "@type": "Product",
           name: p.name,
+          brand: { "@type": "Brand", name: productBrand(p) },
           description: [p.note, p.presentation].filter(Boolean).join(" · "),
           ...(p.image ? { image: `${SITE}${p.image}` } : {}),
           offers: {

@@ -28,11 +28,12 @@ export function Header({ ready = true }: { ready?: boolean }) {
       >
         <a href="#inicio" className="font-display flex items-center gap-2.5 text-lg tracking-wide text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="" width={32} height={32} className="-ml-3 h-8 w-8 rounded-full" />
+          <img src="/logo-112.png" alt="" width={32} height={32} className="-ml-3 h-8 w-8 rounded-full" />
           {siteConfig.brand}
         </a>
         <div className="flex items-center gap-1 text-[13px] text-white/65">
           <a href="#catalogo" className="hidden rounded-full px-3 py-1.5 hover:text-white sm:block">Catálogo</a>
+          <a href="#destilados" className="hidden rounded-full px-3 py-1.5 hover:text-white sm:block">Destilados</a>
           <a href="#contacto" className="hidden rounded-full px-3 py-1.5 hover:text-white sm:block">Contacto</a>
           <a href="#catalogo" className="rounded-full bg-white/10 px-4 py-1.5 text-white hover:bg-white/15 sm:hidden">Catálogo</a>
         </div>
@@ -93,6 +94,7 @@ export function Contact() {
         <br />
         <SplitText text="por WhatsApp." inView delay={0.2} wordClassName="italic text-gold" />
       </h2>
+      <p className="relative mx-auto mt-6 max-w-lg text-sm text-white/70">Cuéntanos tu ocasión y qué presentación buscas: te ayudamos a elegir y confirmamos existencia, total y entrega.</p>
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.4 }} className="relative mt-10 flex flex-col items-center gap-4">
         <a href={href} target="_blank" rel="noopener noreferrer" className="btn-gold pulse-gold !h-14 !px-8 !text-base">
           <WhatsAppIcon className="h-5 w-5" /> Escríbenos · {whatsappDisplay}

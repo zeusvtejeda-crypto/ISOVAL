@@ -9,6 +9,9 @@ import { Promos } from "./Promos";
 import { Extras } from "./Extras";
 import { extras } from "@/config/extras";
 import { Aging } from "./Aging";
+import { AgeGate } from "./AgeGate";
+import { Guide } from "./Guide";
+import { Why } from "./Why";
 import { Cart } from "./Cart";
 import { InfoStrip } from "./InfoStrip";
 import type { Product } from "@/config/products";
@@ -114,6 +117,7 @@ export function Experience() {
   return (
     <>
       <Intro brand={siteConfig.brand} onDone={() => setReady(true)} />
+      <AgeGate ready={ready} />
       <ScrollProgress />
       <Cursor />
       <Header ready={ready} />
@@ -134,7 +138,9 @@ export function Experience() {
         <Promos products={products} onAddDeal={addDeal} />
         <Catalog products={products} onDetails={setDetail} onAdd={addToCart} />
         <Extras onAdd={addToCart} />
+        <Why />
         <Aging products={products} onDetails={setDetail} />
+        <Guide />
         <Contact />
         <Responsible />
       </main>

@@ -23,7 +23,7 @@ export function Intro({ brand, onDone }: { brand: string; onDone: () => void }) 
     } catch {
       /* sin almacenamiento: se muestra igual */
     }
-    const ms = reduced || seen ? 350 : 2300;
+    const ms = reduced || seen ? 350 : 1500;
     const t = setTimeout(() => setShow(false), ms);
     return () => clearTimeout(t);
   }, [reduced]);

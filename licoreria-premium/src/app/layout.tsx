@@ -9,15 +9,18 @@ const comic = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-com
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 const SITE = "https://reservaagave.com";
-const TITLE = "Licores premium en Tepic, Nayarit · Reserva Agave";
-const DESC = "Licores premium en Tepic con precios publicados desde $340 MXN. Arma tu pedido y confírmalo por WhatsApp; entrega según tu zona. Venta solo a mayores de 18 años.";
+const TITLE = "Reserva Agave | Selección de Tequilas y Destilados en Tepic";
+const DESC = "Conoce el catálogo de Reserva Agave, nuestra selección de tequilas y destilados, sus características y disponibilidad en Tepic, Nayarit. Exclusivo para mayores de edad.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: TITLE,
   description: DESC,
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  applicationName: siteConfig.brand,
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  // Token real de Google Search Console (Vercel → Environment Variables). Si no existe, no se emite nada.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
   openGraph: {
     title: TITLE,
     description: DESC,
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.brand,
     locale: "es_MX",
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Licores premium en Tepic — Reserva Agave" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Reserva Agave — selección de tequilas y destilados en Tepic" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og.jpg"] },
 };

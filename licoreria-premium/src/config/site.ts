@@ -11,6 +11,8 @@ export const siteConfig = {
   whatsappGreeting: "Hola, me gustaría recibir información sobre su catálogo de licores.",
   currency: "MXN",
   locale: "es-MX",
+  /** Fecha de la última modificación real del contenido (sitemap). */
+  lastModified: "2026-12-15",
 } as const;
 
 export const isPlaceholderWhatsApp = siteConfig.whatsappNumber === "5210000000000";
