@@ -1,0 +1,695 @@
+{
+  "name": "VILLEDA AI OS · diarias (America/Mazatlan)",
+  "nodes": [
+    {
+      "id": "t0",
+      "name": "06:30 Resumen de mi día",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 6 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h0",
+      "name": "Encolar 06:30",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 06:30] Resumen de mi día\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t1",
+      "name": "07:00 Resumen financiero",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        160
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h1",
+      "name": "Encolar 07:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        160
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 07:00] Resumen financiero\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t2",
+      "name": "08:00 Prospección comercial (hasta 30, solo datos públicos)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        320
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h2",
+      "name": "Encolar 08:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 08:00] Prospección comercial (hasta 30, solo datos públicos)\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t3",
+      "name": "09:00 Generación de contenido (borrador)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        480
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h3",
+      "name": "Encolar 09:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        480
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 09:00] Generación de contenido (borrador)\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t4",
+      "name": "10:00 Producción audiovisual (borrador)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        640
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 10 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h4",
+      "name": "Encolar 10:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        640
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 10:00] Producción audiovisual (borrador)\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t5",
+      "name": "12:00 Seguimiento de clientes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        800
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 12 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h5",
+      "name": "Encolar 12:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        800
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 12:00] Seguimiento de clientes\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t6",
+      "name": "14:00 Actualización de inventario",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        960
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 14 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h6",
+      "name": "Encolar 14:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        960
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 14:00] Actualización de inventario\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t7",
+      "name": "16:00 Revisión de páginas web",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1120
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 16 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h7",
+      "name": "Encolar 16:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        1120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 16:00] Revisión de páginas web\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t8",
+      "name": "18:00 Reporte de ventas",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1280
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 18 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h8",
+      "name": "Encolar 18:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        1280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 18:00] Reporte de ventas\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t9",
+      "name": "20:00 Cierre financiero preliminar",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1440
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 20 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h9",
+      "name": "Encolar 20:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        1440
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 20:00] Cierre financiero preliminar\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t10",
+      "name": "21:00 Organización del día siguiente",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1600
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 21 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h10",
+      "name": "Encolar 21:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        1600
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 21:00] Organización del día siguiente\",\"empresa\":\"villeda\"}"
+      }
+    },
+    {
+      "id": "t11",
+      "name": "23:00 Respaldos automáticos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1760
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 23 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h11",
+      "name": "Encolar 23:00",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        1760
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/api/commands",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{$env.VAIOS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"[auto 23:00] Respaldos automáticos\",\"empresa\":\"villeda\"}"
+      }
+    }
+  ],
+  "connections": {
+    "06:30 Resumen de mi día": {
+      "main": [
+        [
+          {
+            "node": "Encolar 06:30",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07:00 Resumen financiero": {
+      "main": [
+        [
+          {
+            "node": "Encolar 07:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08:00 Prospección comercial (hasta 30, solo datos públicos)": {
+      "main": [
+        [
+          {
+            "node": "Encolar 08:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09:00 Generación de contenido (borrador)": {
+      "main": [
+        [
+          {
+            "node": "Encolar 09:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10:00 Producción audiovisual (borrador)": {
+      "main": [
+        [
+          {
+            "node": "Encolar 10:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12:00 Seguimiento de clientes": {
+      "main": [
+        [
+          {
+            "node": "Encolar 12:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14:00 Actualización de inventario": {
+      "main": [
+        [
+          {
+            "node": "Encolar 14:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "16:00 Revisión de páginas web": {
+      "main": [
+        [
+          {
+            "node": "Encolar 16:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "18:00 Reporte de ventas": {
+      "main": [
+        [
+          {
+            "node": "Encolar 18:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "20:00 Cierre financiero preliminar": {
+      "main": [
+        [
+          {
+            "node": "Encolar 20:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "21:00 Organización del día siguiente": {
+      "main": [
+        [
+          {
+            "node": "Encolar 21:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "23:00 Respaldos automáticos": {
+      "main": [
+        [
+          {
+            "node": "Encolar 23:00",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/Mazatlan"
+  },
+  "active": false
+}

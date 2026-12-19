@@ -1,0 +1,27 @@
+# iMac: PostgreSQL + n8n. NADA se publica a la red: solo 127.0.0.1. El iPhone entra por Tailscale (ver docs/ARQUITECTURA.md).
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment: { POSTGRES_USER: vaios, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?define en .env}", POSTGRES_DB: vaios }
+    volumes: [ "pgdata:/var/lib/postgresql/data", "../db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro" ]
+    ports: [ "127.0.0.1:5432:5432" ]
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    depends_on: [ postgres ]
+    environment:
+      GENERIC_TIMEZONE: America/Mazatlan      # horario de Tepic
+      TZ: America/Mazatlan
+      N8N_ENCRYPTION_KEY: "${N8N_ENCRYPTION_KEY:?define en .env}"
+      N8N_SECURE_COOKIE: "false"              # acceso solo local/Tailscale
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_DATABASE: vaios
+      DB_POSTGRESDB_USER: vaios
+      DB_POSTGRESDB_PASSWORD: "${POSTGRES_PASSWORD}"
+      VAIOS_TOKEN: "${VAIOS_TOKEN}"
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    volumes: [ "n8ndata:/home/node/.n8n" ]
+    ports: [ "127.0.0.1:5678:5678" ]
+volumes: { pgdata: {}, n8ndata: {} }

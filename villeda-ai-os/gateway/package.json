@@ -1,0 +1,2 @@
+{ "name": "villeda-ai-os-gateway", "private": true, "type": "module", "engines": { "node": ">=22.5" },
+  "scripts": { "start": "node server.mjs", "test": "node --test test/*.test.mjs" } }

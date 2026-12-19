@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VILLEDA AI OS</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#000;--fg:#f5f5f7;--mut:#8e8e93;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--ok:#30d158;--warn:#ffd60a;--bad:#ff453a}
+@media(prefers-color-scheme:light){:root{--bg:#f5f5f7;--fg:#111;--mut:#6e6e73;--card:rgba(0,0,0,.05);--line:rgba(0,0,0,.1)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}
+header{padding:20px 20px 8px}h1{font-size:30px;margin:0;letter-spacing:-.02em}.sub{color:var(--mut);font-size:14px}
+main{padding:0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);animation:in .25s ease}
+button.card{color:inherit;font:inherit;text-align:left;min-height:64px;cursor:pointer}.card small{color:var(--mut);display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.badge{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+.s-done{color:var(--ok)}.s-needs_clarification,.s-awaiting_approval{color:var(--warn)}.s-failed,.s-rejected{color:var(--bad)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
+nav button{background:none;border:0;color:var(--mut);font-size:11px;min-width:56px;min-height:48px}nav button[aria-current=true]{color:var(--fg)}
+#cmd{width:64px;height:64px;border-radius:50%;border:0;background:var(--fg);color:var(--bg);font-size:28px;margin-top:-28px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+dialog{border:1px solid var(--line);border-radius:24px;background:var(--bg);color:var(--fg);width:min(560px,94vw);padding:16px}dialog::backdrop{background:rgba(0,0,0,.6)}
+textarea,input,select{width:100%;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}.btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}.btn.p{background:var(--fg);color:var(--bg);border:0}
+</style></head><body>
+<header><h1 id="title">Inicio</h1><div class="sub" id="sub"></div></header>
+<main id="view"></main>
+<nav id="nav"></nav>
+<dialog id="dlg"><form method="dialog" id="f">
+  <textarea id="txt" rows="3" placeholder="Ej.: registrar venta de $1,200 de cacao" aria-label="Comando"></textarea>
+  <select id="emp" aria-label="Empresa"></select>
+  <div class="row"><button type="button" class="btn" id="mic">🎙 Voz</button><label class="btn" style="display:grid;place-items:center">📷 Foto<input id="img" type="file" accept="image/*" multiple hidden></label></div>
+  <div class="sub" id="att"></div>
+  <div class="row"><button class="btn" value="x">Cancelar</button><button class="btn p" id="send" type="button">Enviar</button></div>
+</form></dialog>
+<script src="app.js"></script></body></html>
