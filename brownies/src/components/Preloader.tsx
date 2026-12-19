@@ -21,46 +21,15 @@ export default function Preloader() {
     if (reduced || seen) { // alternativa accesible / visitas repetidas: sin retraso
       gsap.to(el, { opacity: 0, duration: reduced ? 0.01 : 0.4, onComplete: done }); return;
     }
-    window.dispatchEvent(new Event("scroll:lock"));
-    document.body.style.overflow = "hidden";
-
-    // ---- Progreso REAL: fuentes + window.load + cada imagen configurada ----
-    const total = 2 + assets.length;
-    let loaded = 0;
-    const bar = el.querySelector<HTMLElement>("[data-bar]")!;
-    const prog = { v: 0 };
-    const tick = () => { loaded++; gsap.to(prog, { v: loaded / total, duration: 1.1, ease: "silk", overwrite: true, onUpdate: () => { bar.style.transform = `scaleX(${prog.v})`; } }); if (loaded >= total) ready(); };
-    let isReady = false, introPlayed = false, finished = false;
-    const ready = () => { isReady = true; reveal(); };
-    document.fonts.ready.then(tick);
-    if (document.readyState === "complete") tick(); else window.addEventListener("load", tick, { once: true });
-    assets.forEach((src) => { const i = new window.Image(); i.onload = i.onerror = tick; i.src = src; });
-    const safety = setTimeout(() => { if (!isReady) { loaded = total; gsap.to(prog, { v: 1, duration: .3, onUpdate: () => { bar.style.transform = `scaleX(${prog.v})`; } }); ready(); } }, 6000);
-
-    // ---- Fase 1: introducción ----
+    // Intro breve (≈0.9 s): no bloquea el scroll ni espera imágenes; el hero ya está visible debajo.
     const letters = el.querySelectorAll("[data-letter]");
-    const tl1 = gsap.timeline({ onComplete: () => { introPlayed = true; reveal(); } });
-    tl1.fromTo(letters, { yPercent: 110, opacity: 0, rotateX: -60 }, { yPercent: 0, opacity: 1, rotateX: 0, duration: 1.1, stagger: 0.07, ease: "silk" })
-       .fromTo("[data-light]", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.6, ease: "power2.out" }, 0)
-       .fromTo("[data-line]", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.4)
-       .fromTo("[data-claim]", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8 }, 0.9);
-
-    // ---- Fases 2 y 3: revelación + apertura ----
-    function reveal() {
-      if (!isReady || !introPlayed || finished) return;
-      finished = true;
-      const tl = gsap.timeline({ onComplete: done });
-      tl.to({}, { duration: 0.45 }) // pausa: la barra termina de frenar en 100%
-        .to(bar.parentElement, { opacity: 0, duration: 0.3 })
-        .to("[data-product]", { clipPath: "inset(0% 0% 0% 0% round 28px)", scale: 1, duration: 1.3, ease: "inout" }, 0.45)
-        .fromTo("[data-product-inner]", { scale: 1.4 }, { scale: 1, duration: 1.4, ease: "silk" }, 0.55)
-        .to("[data-word]", { y: -30, duration: 1, ease: "inout" }, 0.65)
-        .to("[data-content]", { opacity: 0, scale: 1.08, duration: 0.6, ease: "power2.in" }, 1.7)
-        .to("[data-top]", { yPercent: -100, duration: 1.5, ease: "inout" }, 1.95)
-        .to("[data-bot]", { yPercent: 100, duration: 1.5, ease: "inout" }, 1.95)
-        .set(el, { display: "none" });
-    }
-    skip.current = () => { if (finished) return; gsap.killTweensOf("*"); finished = true; gsap.to(el, { opacity: 0, duration: 0.5, onComplete: done }); };
+    let finished = false;
+    const out = () => { if (finished) return; finished = true; gsap.to(el, { opacity: 0, duration: 0.35, ease: "power2.out", onComplete: done }); };
+    gsap.timeline({ onComplete: () => setTimeout(out, 120) })
+      .fromTo(letters, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, stagger: 0.025, ease: "silk" })
+      .fromTo("[data-claim]", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.2);
+    const safety = setTimeout(out, 1800);
+    skip.current = out;
     return () => { clearTimeout(safety); document.body.style.overflow = ""; };
   }, []);
 

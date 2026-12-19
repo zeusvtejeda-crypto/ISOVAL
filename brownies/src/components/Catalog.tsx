@@ -58,7 +58,7 @@ export default function Catalog() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-cat-title] [data-w]", { yPercent: 35, opacity: 0, filter: "blur(10px)", duration: 1.6, stagger: 0.09, ease: "silk", scrollTrigger: { trigger: ref.current, start: "top 70%", end: "bottom top" } });
+      gsap.from("[data-cat-title] [data-w]", { yPercent: 35, opacity: 0, duration: 1.1, stagger: 0.06, ease: "silk", scrollTrigger: { trigger: ref.current, start: "top 70%", end: "bottom top" } });
       ScrollTrigger.batch("[data-card]", { start: "top 88%", onEnter: (b) => gsap.fromTo(b, { y: 90, opacity: 0, rotateX: 14, transformPerspective: 900 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.1, stagger: 0.12, ease: "silk" }) });
       gsap.set("[data-card]", { opacity: 0 });
     });

@@ -20,15 +20,15 @@ export default function Hero() {
     const el = root.current!;
     const mm = gsap.matchMedia(el);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.set("[data-w],[data-sub] [data-w]", { yPercent: 35, opacity: 0, filter: "blur(12px)" });
+      gsap.set("[data-w],[data-sub] [data-w]", { yPercent: 35, opacity: 0 });
       gsap.set("[data-cta]", { y: 30, opacity: 0 });
-      gsap.set("[data-bg]", { scale: 1.25, opacity: 0 });
+      gsap.set("[data-bg]", { scale: 1.12 });
       gsap.set("[data-float]", { opacity: 0, scale: 0.6 });
       const off = onIntro(() => {
         gsap.timeline({ defaults: { ease: "silk" } })
-          .to("[data-bg]", { scale: 1.05, opacity: 1, duration: 2.2 }, 0)
-          .to("[data-title] [data-w]", { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 2, stagger: 0.14 }, 0.15)
-          .to("[data-sub] [data-w]", { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 1.8, stagger: 0.12 }, 0.7)
+          .to("[data-bg]", { scale: 1.02, duration: 1.6 }, 0)
+          .to("[data-title] [data-w]", { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.08 }, 0.15)
+          .to("[data-sub] [data-w]", { yPercent: 0, opacity: 1, duration: 1, stagger: 0.05 }, 0.7)
           .to("[data-float]", { opacity: 1, scale: 1, duration: 1.6, stagger: 0.08 }, 0.5)
           .to("[data-cta]", { y: 0, opacity: 1, duration: 1, stagger: 0.12 }, 1.1)
           .fromTo("[data-hint]", { opacity: 0 }, { opacity: 1, duration: 1 }, 1.8);
@@ -60,7 +60,7 @@ export default function Hero() {
       </div>
       {/* elementos flotantes con profundidad */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        {dust.map((d, i) => <span key={i} data-float data-depth={d.d} className="absolute rounded-full bg-gold/70" style={{ left: d.l + "%", top: d.t + "%", width: d.s, height: d.s, filter: "blur(.5px)", animation: `drift ${5 + (i % 4)}s ease-in-out ${i * 0.3}s infinite` }} />)}
+        {dust.map((d, i) => <span key={i} data-float data-depth={d.d} className="absolute rounded-full bg-gold/70" style={{ left: d.l + "%", top: d.t + "%", width: d.s, height: d.s, animation: `drift ${5 + (i % 4)}s ease-in-out ${i * 0.3}s infinite` }} />)}
         <div data-float data-depth="0.9" className="absolute right-[8%] top-[22%] hidden h-40 w-40 rounded-full border border-gold/30 md:block" style={{ animation: "drift 7s ease-in-out infinite" }} />
         <div data-float data-depth="0.5" className="absolute bottom-[18%] right-[22%] hidden h-24 w-24 rounded-full border border-gold/20 md:block" style={{ animation: "drift 6s ease-in-out 1s infinite" }} />
         <div data-float data-depth="1.2" className="absolute right-[34%] top-[14%] hidden h-16 w-16 rounded-full border border-gold/50 md:block" />
