@@ -68,13 +68,13 @@ export default function Hero() {
 
       <div data-copy className="relative z-10 mx-auto w-full max-w-[1500px] px-5 md:px-12">
         <p className="eyebrow mb-6">{site.brand.city}, {site.brand.state} · Artesanal</p>
-        <h1 data-title className="display text-[clamp(2.6rem,9.5vw,9rem)] uppercase leading-[.9]" aria-label="¿Buscas un detalle que realmente se disfrute?">
-          <Split text="¿BUSCAS UN DETALLE" as="span" className="block" /><Split text="QUE REALMENTE" as="span" className="block" /><Split text="SE DISFRUTE?" as="span" className="block text-gold" />
+        <h1 data-title className="display text-[clamp(2.6rem,9.5vw,9rem)] uppercase leading-[.9]" aria-label="El lado irresistible del chocolate">
+          <Split text="EL LADO" as="span" className="block" /><Split text="IRRESISTIBLE DEL" as="span" className="block" /><Split text="CHOCOLATE." as="span" className="block text-gold" />
         </h1>
         <p data-sub className="display mt-6 max-w-3xl text-[clamp(1.3rem,3.4vw,2.6rem)] font-normal italic text-cream/90"><Split text="Brownies artesanales para regalar, compartir y convertir cualquier momento en algo especial." /></p>
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <div data-cta><Magnetic><button onClick={() => scrollToId("ocasiones")} className="btn btn-gold pulse-gold w-full sm:w-auto" data-cursor>Elegir mi caja</button></Magnetic></div>
-          <div data-cta><Magnetic><button onClick={() => scrollToId("empresas")} className="btn btn-ghost glass w-full sm:w-auto" data-cursor>Pedidos empresariales</button></Magnetic></div>
+          <div data-cta><Magnetic><button onClick={() => scrollToId("catalogo")} className="btn btn-gold pulse-gold w-full sm:w-auto" data-cursor>Descubrir brownies</button></Magnetic></div>
+          <div data-cta><Magnetic><button onClick={() => scrollToId("ordenar")} className="btn btn-ghost glass w-full sm:w-auto" data-cursor>Realizar pedido</button></Magnetic></div>
         </div>
       </div>
       <div data-hint className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 opacity-0 md:flex" aria-hidden>
