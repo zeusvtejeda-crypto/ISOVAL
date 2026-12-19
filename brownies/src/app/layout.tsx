@@ -41,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       areaServed: [{ "@type": "City", name: site.brand.city }, { "@type": "State", name: site.brand.state }],
       address: { "@type": "PostalAddress", addressLocality: site.brand.city, addressRegion: site.brand.state, addressCountry: site.brand.country },
       ...(tel ? { telephone: tel } : {}), hasMenu: abs("/#catalogo") },
+    { "@type": "FAQPage", "@id": abs("/#faq"), mainEntity: site.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     ...products,
   ] };
   return (

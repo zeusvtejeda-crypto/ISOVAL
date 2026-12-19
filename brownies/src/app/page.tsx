@@ -15,6 +15,7 @@ import Conversion from "@/components/Conversion";
 import Occasions from "@/components/Occasions";
 import Trust from "@/components/Trust";
 import { OccasionProvider } from "@/lib/occasion";
+import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import FloatingCTA from "@/components/FloatingCTA";
@@ -36,6 +37,7 @@ export default function Home() {
         <Occasions />
         <Catalog />
         <Trust />
+        <Faq />
         <Corporate />
         <Conversion />
       </main>

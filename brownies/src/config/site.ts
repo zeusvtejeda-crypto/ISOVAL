@@ -119,6 +119,14 @@ export const site = {
     { id: "eventos", label: "Para eventos", note: "Cantidad y fecha a tu medida", products: ["caja-12", "caja-madera", "pedido-empresarial"] },
     { id: "empresariales", label: "Regalos empresariales", note: "Clientes, equipos, aliados", products: ["caja-madera", "regalo-personalizado", "pedido-empresarial"] },
   ] as { id: string; label: string; note: string; products: string[] }[],
+  // AEO: solo respuestas respaldadas por datos reales del catálogo y del proceso de pedido (nada inventado).
+  faq: [
+    { q: "¿Dónde comprar brownies artesanales en Tepic?", a: "En Cacao en Caja: brownies artesanales hechos a mano en Tepic, Nayarit, en cajas de 6, cajas de 12, caja de madera de 18 y regalos personalizados. Pides desde esta página y lo confirmamos por WhatsApp." },
+    { q: "¿Qué presentaciones de brownies ofrece Cacao en Caja?", a: "Caja de 6 brownies, caja premium de 12, caja de madera con tapa abatible de 18, regalo personalizado y pedidos empresariales por volumen." },
+    { q: "¿Cuánto cuesta una caja de brownies?", a: "La caja de 12 brownies cuesta $499 MXN. Los precios de las demás presentaciones se confirman por WhatsApp al enviar tu pedido." },
+    { q: "¿Cómo hago un pedido?", a: "Elige tu presentación, personaliza dedicatoria, fecha y modalidad, y envía el pedido por WhatsApp. Confirmamos disponibilidad, costo, pago y entrega contigo." },
+    { q: "¿Hacen regalos personalizados y pedidos para empresas?", a: "Sí. Personalizamos regalos con dedicatoria y cotizamos pedidos por volumen para cafeterías, restaurantes, hoteles, despachos, eventos y más." },
+  ] as { q: string; a: string }[],
   why: [
     { title: "Elaboración artesanal", text: "Brownies hechos a mano en Tepic, Nayarit." },
     { title: "Presentación cuidada", text: "Cada brownie empacado uno por uno, con moño rojo y celofán, listo para regalar." },
