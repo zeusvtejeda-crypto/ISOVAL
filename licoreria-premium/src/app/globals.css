@@ -186,3 +186,41 @@ body {
 .ag-spark { animation: ag-spark 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes ag-spark { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.4); } }
 @media (prefers-reduced-motion: reduce) { .ag-wave, .ag-spark { animation: none; } }
+
+/* ═══ REDISEÑO EDITORIAL 2026 — paleta Reserva Agave (sin capas: gana a las utilidades) ═══
+   Negro #0D0D0D · Dorado envejecido #C5A46D · Verde agave #536257 · Marfil #F2EBDD · Ámbar #A66B2B */
+:root { --ra-black: #0d0d0d; --ra-gold: #c5a46d; --ra-green: #536257; --ra-ivory: #f2ebdd; --ra-amber: #a66b2b; }
+html { background: var(--ra-black); }
+body { background: var(--ra-black); }
+.text-gold { color: var(--ra-gold); }
+.eyebrow { color: var(--ra-gold); letter-spacing: 0.38em; }
+/* Geometría editorial: esquinas rectas, filetes finos */
+.glass, .card { border-radius: 2px; }
+.card { border-color: rgba(197, 164, 109, 0.18); }
+.card:hover { border-color: rgba(197, 164, 109, 0.55); }
+.btn-gold, .btn-glass { border-radius: 0; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; height: 3rem; padding: 0 1.6rem; }
+.btn-gold { background: var(--ra-gold); box-shadow: none; color: var(--ra-black); font-weight: 600; transition: background 0.4s, color 0.4s, transform 0.2s; }
+.btn-gold:hover { background: var(--ra-ivory); box-shadow: none; }
+.btn-glass { border-color: rgba(197, 164, 109, 0.5); background: transparent; }
+.btn-glass:hover { background: rgba(197, 164, 109, 0.12); }
+header nav.glass { border-radius: 0; border-width: 0 0 1px 0; border-color: rgba(197, 164, 109, 0.28); background: rgba(13, 13, 13, 0.72); box-shadow: none; }
+header nav.glass a[class*="rounded-full"] { border-radius: 0; }
+#catalogo .glass { border-radius: 2px; }
+#catalogo button[class*="rounded-full"], #catalogo input, #catalogo select { border-radius: 0; }
+#catalogo button[class*="rounded-full"][class*="border-[#d8c08a]"] { border-color: var(--ra-gold); background: rgba(197, 164, 109, 0.14); color: var(--ra-ivory); }
+.card[class*="rounded-"] { border-radius: 2px; }
+/* Escenas claras: ambiente marfil que contrasta con las oscuras */
+#destilados, #preguntas { background: var(--ra-ivory); color: #14110b; max-width: none; margin: 0; padding-left: max(1rem, calc((100vw - 72rem) / 2 + 2rem)); padding-right: max(1rem, calc((100vw - 72rem) / 2 + 2rem)); }
+#preguntas { padding-left: max(1rem, calc((100vw - 48rem) / 2 + 2rem)); padding-right: max(1rem, calc((100vw - 48rem) / 2 + 2rem)); }
+#destilados [class*="text-white"], #preguntas [class*="text-white"] { color: rgba(20, 17, 11, 0.78); }
+#destilados h2, #destilados h3, #destilados strong, #destilados dt, #destilados .font-display, #preguntas h2, #preguntas summary { color: #14110b; }
+#destilados .eyebrow, #preguntas .eyebrow, #destilados .text-gold, #preguntas .text-gold { color: var(--ra-amber); }
+#destilados .card { background: #fff; border-color: rgba(20, 17, 11, 0.12); box-shadow: none; }
+#destilados [class*="border-white"], #preguntas [class*="border-white"], #preguntas .divide-y > * { border-color: rgba(20, 17, 11, 0.16); }
+#destilados [class*="border-[#d8c08a]"] { border-color: var(--ra-amber); }
+#destilados [class*="from-transparent"] { background: linear-gradient(90deg, transparent, var(--ra-amber), transparent); }
+/* Consumo responsable: verde agave */
+#responsable > div { background: linear-gradient(135deg, rgba(83, 98, 87, 0.55), rgba(83, 98, 87, 0.25)); border-color: rgba(197, 164, 109, 0.3); border-radius: 2px; }
+/* Líneas de sección: filete dorado que entra al llegar */
+section[id] > .mb-12, section[id] > .mb-10 { position: relative; }
+@media (prefers-reduced-motion: reduce) { .btn-gold { transition: none; } }

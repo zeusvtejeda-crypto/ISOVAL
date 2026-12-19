@@ -61,11 +61,11 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
           Licores premium · Tepic, Nayarit
         </motion.p>
         <h1 className="font-display mt-3 text-[1.6rem] leading-[1.1] text-white md:text-[2.6rem] md:leading-[1.05]">
-          <SplitText text="¿Buscas una botella especial" show={ready} delay={0.1} />{" "}
-          <SplitText text="para una ocasión importante?" show={ready} delay={0.35} wordClassName="italic text-gold" />
+          <SplitText text="El origen de un" show={ready} delay={0.1} />{" "}
+          <SplitText text="gran carácter." show={ready} delay={0.35} wordClassName="italic text-gold" />
         </h1>
         <motion.p initial={{ opacity: 0, y: 18 }} animate={show(0.6)} className="mt-3 text-xs leading-relaxed text-white/75 md:text-sm">
-          Descubre nuestra selección de destilados y encuentra la presentación adecuada para cada ocasión.
+          Tequilas y destilados para cada ocasión. Consulta por WhatsApp.
         </motion.p>
         <motion.a href="#catalogo" initial={{ opacity: 0, y: 18 }} animate={show(0.75)} className="btn-gold pointer-events-auto mt-4 inline-flex md:mt-6">
           Explorar selección
