@@ -1,2 +1,10 @@
 imgs/*.png
 .wrangler/
+
+# secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.dev.vars
