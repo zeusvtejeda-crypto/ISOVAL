@@ -35,3 +35,10 @@ Alcance real de esta pasada: **Cacao en Caja** (`brownies/`) implementado y prob
 
 ## Seguimiento mensual por marca
 Registrar por proyecto (marcando **real** / **estimado** / **revisión manual**): páginas indexadas, impresiones, clics, CTR, posición media, errores de rastreo (GSC); tráfico de buscadores y referido por IA (GA4: fuentes chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com); menciones en IA (manual: consultar las preguntas objetivo y anotar fecha, plataforma y si cita); Core Web Vitals (PageSpeed); errores de datos estructurados (Search Console).
+
+## ISOVAL / LAB A+A (`/index.html`) — segunda pasada
+- Hecho: title/description reales, robots meta, Open Graph/Twitter, JSON-LD (HomeAndConstructionBusiness + 3 Service + FAQPage con las 5 preguntas visibles) y `robots.txt` (búsqueda IA permitida, entrenamiento bloqueado). Alt descriptivo en la foto principal. Corregido desborde horizontal en móvil (`html{overflow-x:clip}`).
+- Fluidez: reveals con curva `fluid` más larga, parallax con inercia en el portafolio e inclinación mínima por velocidad de scroll (solo `transform`; desactivado con `prefers-reduced-motion`).
+- **No agregado a propósito** (falta dato verificado): canonical, `og:url`, `og:image` absoluta, sitemap y `url` en JSON-LD → necesito el dominio definitivo. Tampoco hay dirección, horarios ni redes oficiales.
+- **A revisar por el propietario** (afirmaciones sin fuente en la página; no se tocaron ni se pasaron a datos estructurados): "98 % clientes satisfechos", "+200 proyectos", "+18 % plusvalía anual en Riviera Nayarit", "Valuadores certificados SHF", rangos de costo por m².
+- `imgs/*.png` está en `.gitignore`, pero la página usa `imgs/logo.png`: en un despliegue limpio el logo no cargaría.
