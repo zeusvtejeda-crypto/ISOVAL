@@ -31,8 +31,8 @@ export function SceneCine() {
         <div className={`grid grid-cols-2 gap-3 md:gap-4 ${two ? "md:h-[62svh] md:grid-cols-2" : "md:h-[78svh] md:grid-cols-3 md:grid-rows-2"}`}>
           {items.map((it, i) => (
             <Tilt key={it.src} max={4} className={`${cls[i] ?? ""}`}>
-              <figure data-tile className="frame group relative h-full w-full overflow-hidden rounded-[20px] md:rounded-[28px]">
-                <Image src={it.src} alt={`${it.text}. Fotografía real`} fill sizes="(max-width:768px) 100vw, 40vw" className="object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: it.pos }} priority={i === 0} />
+              <figure data-tile data-parallax data-skew className="frame group relative h-full w-full overflow-hidden rounded-[20px] md:rounded-[28px]">
+                <Image src={it.src} alt={`${it.text}. Fotografía real`} fill sizes="(max-width:768px) 100vw, 40vw" className="object-cover transition-transform duration-700 group-hover:scale-105 !h-[116%] !-top-[8%]" style={{ objectPosition: it.pos }} priority={i === 0} />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3 pt-10 text-[.7rem] uppercase tracking-[.18em] md:p-5 md:text-xs">{it.text}</figcaption>
               </figure>
             </Tilt>

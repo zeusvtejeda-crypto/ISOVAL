@@ -43,7 +43,7 @@ export default function BoxOpen() {
           </ol>
           <button onClick={() => scrollToId("catalogo")} className="btn btn-gold mt-8" data-cursor>Ver presentaciones</button>
         </div>
-        <div data-box className="frame relative mx-auto aspect-[4/3] w-full max-w-[760px] overflow-hidden rounded-[20px] md:rounded-[28px]">
+        <div data-box data-skew className="frame relative mx-auto aspect-[4/3] w-full max-w-[760px] overflow-hidden rounded-[20px] md:rounded-[28px]">
           {frames.map((f, i) => (
             <Image key={f.src} data-f={i} src={f.src} alt={f.alt} fill sizes="(max-width:768px) 92vw, 56vw" className="object-cover motion-reduce:hidden" style={{ objectPosition: "50% 55%", opacity: i === 0 ? 1 : 0 }} />
           ))}

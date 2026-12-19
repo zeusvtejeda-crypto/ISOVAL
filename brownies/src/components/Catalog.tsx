@@ -65,7 +65,7 @@ export default function Catalog() {
     return () => mm.revert();
   }, []);
   return (
-    <section id="catalogo" ref={ref} data-theme="ivory" className="ivory relative px-5 py-16 md:px-12 md:py-24">
+    <section id="catalogo" ref={ref} data-sheet data-theme="ivory" className="ivory relative px-5 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1400px]">
         <p className="eyebrow !text-[#8A6428]">Catálogo</p>
         <h2 data-cat-title className="display mb-4 mt-4 text-[clamp(2.2rem,8vw,7.5rem)] uppercase"><Split text="Elige tu" as="span" className="block" /><Split text="experiencia" as="span" className="block italic text-[#8A6428]" /></h2>
