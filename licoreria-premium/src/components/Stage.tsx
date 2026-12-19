@@ -68,7 +68,23 @@ export function Stage({ products, active, onSelect, controls, tier }: Props) {
     if (pointers.current.size === 0) controls.current.dragging = false;
   };
 
-  const webgl = tier === "high" || tier === "low";
+  // Rendimiento: la foto 2D es lo primero que se pinta (LCP). WebGL sólo se carga en escritorio
+  // con puntero fino, ya terminada la carga y con el navegador libre; en móvil se queda la versión 2D.
+  const [upgrade, setUpgrade] = useState(false);
+  useEffect(() => {
+    if (tier !== "high" && tier !== "low") return;
+    if (!window.matchMedia("(min-width: 900px) and (pointer: fine)").matches) return;
+    let t: number | undefined;
+    const go = () => {
+      const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      if (ric) ric(() => setUpgrade(true), { timeout: 2500 });
+      else t = window.setTimeout(() => setUpgrade(true), 1200);
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => { window.removeEventListener("load", go); if (t) clearTimeout(t); };
+  }, [tier]);
+  const webgl = upgrade;
 
   return (
     <div
@@ -90,9 +106,9 @@ export function Stage({ products, active, onSelect, controls, tier }: Props) {
           hq={tier === "high"}
           running={inView}
         />
-      ) : tier === "none" ? (
+      ) : (
         <Fallback2D product={products[active]} />
-      ) : null}
+      )}
     </div>
   );
 }
@@ -106,7 +122,7 @@ function Fallback2D({ product }: { product: Product }) {
   return (
     <div className="absolute inset-0 flex items-center justify-center pt-10">
       <div className="pedestal-2d" />
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={product.id}
           initial={{ opacity: 0, y: 24, scale: 0.96 }}

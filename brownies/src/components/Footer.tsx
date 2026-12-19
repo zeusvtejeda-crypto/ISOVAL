@@ -34,7 +34,7 @@ export default function Footer() {
       <div data-foot-brand className="display mt-8 flex justify-center overflow-hidden whitespace-nowrap text-[clamp(2rem,10vw,16rem)] leading-[1.2] text-gold/90" aria-hidden>
         {site.brand.name.split("").map((c, i) => <span key={i} className="inline-block">{c === " " ? " " : c}</span>)}
       </div>
-      <p className="mt-8 text-center text-xs opacity-40">© {new Date().getFullYear()} {site.brand.name} · {site.brand.city}, {site.brand.state}</p>
+      <p className="mt-8 text-center text-xs opacity-70">© {new Date().getFullYear()} {site.brand.name} · {site.brand.city}, {site.brand.state}</p>
     </footer>
   );
 }

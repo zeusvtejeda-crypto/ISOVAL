@@ -96,8 +96,8 @@ label.lbl { display: block; font-size: .66rem; letter-spacing: .2em; text-transf
 
 
 /* ===== Estilo café · madera · dorado · blanco ===== */
-.wood { background-image: none; }
-.ivory { color: #2A1A10; }
+.wood { background-image: none; background-color: #2E1E13; }
+.ivory { color: #2A1A10; background-color: #FBF7F0; }
 .ivory .glass-light { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; border-color: rgba(201,164,92,.45); color: #2A1A10; box-shadow: 0 24px 60px -30px rgba(74,46,20,.35), 0 2px 0 rgba(201,164,92,.25); }
 .ivory .glass-light::before { background: radial-gradient(260px circle at var(--mx,30%) var(--my,0%), rgba(201,164,92,.14), transparent 60%); }
 .ivory .btn-dark { background: #2A1A10; color: #E8CB8A; border-color: #2A1A10; }

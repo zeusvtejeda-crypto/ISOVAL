@@ -16,7 +16,7 @@ export default function Nav() {
   const [hidden, setHidden] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
-  useEffect(() => onIntro(() => { gsap.fromTo(ref.current, { y: -80, opacity: 0, filter: "blur(12px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.2, ease: "silk" }); }), []);
+  useEffect(() => onIntro(() => { gsap.fromTo(ref.current, { y: -40 }, { y: 0, duration: 0.8, ease: "silk" }); }), []);
   useEffect(() => { // oculta al bajar, muestra al subir
     let last = 0;
     const f = () => { const y = window.scrollY; setHidden(y > last && y > 300); last = y; };
@@ -27,7 +27,7 @@ export default function Nav() {
 
   return (
     <>
-      <header ref={ref} style={{ opacity: 0 }} className={`fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 transition-transform duration-500 md:pt-5 ${hidden && !menu ? "-translate-y-[140%]" : ""}`}>
+      <header ref={ref} className={`fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 transition-transform duration-500 md:pt-5 ${hidden && !menu ? "-translate-y-[140%]" : ""}`}>
         <nav aria-label="Principal" className="glass !bg-espresso/60 flex w-full max-w-5xl items-center justify-between rounded-full py-2 pl-5 pr-2 text-warm gap-2 min-w-0">
           <a href="#inicio" onClick={(e) => { e.preventDefault(); go("inicio"); }} className="display shrink-0 whitespace-nowrap text-[.95rem] tracking-[.1em] sm:text-xl sm:tracking-[.18em]">{site.brand.name}</a>
           <ul className="hidden items-center gap-8 md:flex">

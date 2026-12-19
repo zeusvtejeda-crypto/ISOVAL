@@ -1,9 +1,6 @@
 import { CartProvider } from "@/lib/cart";
 import Preloader from "@/components/Preloader";
-import SmoothScroll from "@/components/SmoothScroll";
-import ThemeShift from "@/components/ThemeShift";
-import FluidScroll from "@/components/FluidScroll";
-import Cursor from "@/components/Cursor";
+import Deferred from "@/components/Deferred";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import { SceneCine } from "@/components/Story";
@@ -24,10 +21,7 @@ export default function Home() {
   return (
     <CartProvider><OccasionProvider>
       <Preloader />
-      <SmoothScroll />
-      <ThemeShift />
-      <FluidScroll />
-      <Cursor />
+      <Deferred />
       <Nav />
       <main>
         <Hero />

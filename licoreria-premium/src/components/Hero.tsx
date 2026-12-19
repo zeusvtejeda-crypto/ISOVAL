@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { ChevronLeft, ChevronRight, Hand, Pause, Play, Plus, ZoomIn, ZoomOut } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/config/products";
 import type { DeviceTier } from "@/lib/useDeviceTier";
 import { Stage, clampZoom } from "./Stage";
@@ -34,7 +34,9 @@ export function Hero({ products, active, setActive, autoRotate, toggleRotate, co
   const next = () => setActive((active + 1) % n);
   const swipe = useRef<number | null>(null);
   const zoom = (f: number) => (controls.current.zoom = clampZoom(controls.current.zoom * f));
-  const webgl = tier === "high" || tier === "low";
+  const [fine, setFine] = useState(false);
+  useEffect(() => setFine(window.matchMedia("(min-width: 900px) and (pointer: fine)").matches), []);
+  const webgl = fine && (tier === "high" || tier === "low");
   const flat = !p.model3d && !!p.image;
 
   // Parallax al hacer scroll: el visor se aleja y los textos suben y se desvanecen.

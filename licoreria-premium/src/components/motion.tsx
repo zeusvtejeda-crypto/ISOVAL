@@ -23,7 +23,8 @@ export function Intro({ brand, onDone }: { brand: string; onDone: () => void }) 
     } catch {
       /* sin almacenamiento: se muestra igual */
     }
-    const ms = reduced || seen ? 350 : 1500;
+    const ms = 300; // intro breve: no retrasa el LCP
+    void seen;
     const t = setTimeout(() => setShow(false), ms);
     return () => clearTimeout(t);
   }, [reduced]);
@@ -33,7 +34,7 @@ export function Intro({ brand, onDone }: { brand: string; onDone: () => void }) 
       {show && (
         <motion.div
           className="fixed inset-0 z-[70] grid place-items-center bg-[#050505]"
-          exit={{ clipPath: "inset(0 0 100% 0)", transition: { duration: 1, ease } }}
+          exit={{ clipPath: "inset(0 0 100% 0)", transition: { duration: 0.45, ease } }}
           style={{ clipPath: "inset(0 0 0% 0)" }}
           aria-hidden
         >
