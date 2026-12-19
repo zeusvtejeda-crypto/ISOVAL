@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-gold: #d8c08a;
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* Colores ambientales animables (Safari 16.4+, Chrome, Firefox 128+). */
+@property --amb-key { syntax: "<color>"; inherits: true; initial-value: #e8ecf2; }
+@property --amb-rim { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --amb-bg { syntax: "<color>"; inherits: true; initial-value: #0b0d11; }
+
+:root {
+  --amb-key: #e8ecf2;
+  --amb-rim: #ffffff;
+  --amb-bg: #0b0d11;
+  transition: --amb-key 1.2s ease, --amb-rim 1.2s ease, --amb-bg 1.2s ease;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; background: #050505; }
+body {
+  background: #050505;
+  color: #f5f3ee;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: rgba(216, 192, 138, 0.35); }
+
+@layer components {
+.font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+.text-gold { color: var(--color-gold); }
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(216, 192, 138, 0.85);
+}
+
+.ambient-bg {
+  background:
+    radial-gradient(60% 50% at 50% 58%, color-mix(in srgb, var(--amb-key) 16%, transparent), transparent 70%),
+    radial-gradient(90% 70% at 50% 110%, color-mix(in srgb, var(--amb-rim) 8%, transparent), transparent 70%),
+    linear-gradient(180deg, #050505 0%, var(--amb-bg) 55%, #050505 100%);
+}
+
+/* Liquid glass */
+.glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+.card {
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.5s, box-shadow 0.5s;
+}
+.card:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 40px 100px -30px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.btn-glass,
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+}
+.btn-glass:active, .btn-gold:active { transform: scale(0.97); }
+.btn-glass {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.btn-glass:hover { background: rgba(255, 255, 255, 0.13); }
+.btn-gold {
+  color: #14110b;
+  font-weight: 500;
+  background: linear-gradient(180deg, #ead7a8, #c7a76a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 30px -10px rgba(216, 192, 138, 0.6);
+}
+.btn-gold:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 14px 40px -10px rgba(216, 192, 138, 0.85); }
+
+.pedestal-2d {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: min(70vw, 360px);
+  height: 70px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--amb-key) 35%, transparent), transparent);
+  border-top: 1px solid color-mix(in srgb, var(--amb-key) 60%, transparent);
+}
+
+}
+
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+/* Cinta de marcas */
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.text-outline { color: transparent; -webkit-text-stroke: 1px rgba(216, 192, 138, 0.75); }
+
+/* Indicador de scroll */
+.scroll-cue-dot { animation: cueDrop 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes cueDrop { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(200%); } }
+
+/* Pulso del botón de WhatsApp */
+.pulse-gold { position: relative; }
+.pulse-gold::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(216, 192, 138, 0.55);
+  animation: pulseGold 2.4s ease-out infinite;
+}
+@keyframes pulseGold { 0% { box-shadow: 0 0 0 0 rgba(216, 192, 138, 0.5); } 100% { box-shadow: 0 0 0 22px rgba(216, 192, 138, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------------- Promos estilo cómic ---------------- */
+@layer components {
+  .font-comic { font-family: var(--font-comic), "Bangers", Impact, "Arial Black", sans-serif; font-weight: 400; letter-spacing: 0.03em; }
+  .halftone { background-image: radial-gradient(#000 22%, transparent 24%); background-size: 10px 10px; }
+
+  .comic-burst-wrap { filter: drop-shadow(3px 4px 0 #000); transform: rotate(-12deg); animation: comic-wobble 2.4s ease-in-out infinite; }
+  .comic-burst {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    background: radial-gradient(circle at 35% 30%, #ff4a3d, #e10600 55%, #a80400);
+    color: #ffe14d; text-shadow: 2px 2px 0 #000;
+    clip-path: polygon(50.0% 0.0%, 58.7% 12.0%, 71.7% 5.0%, 74.3% 19.5%, 89.1% 18.8%, 85.1% 33.1%, 98.7% 38.9%, 89.0% 50.0%, 98.7% 61.1%, 85.1% 66.9%, 89.1% 81.2%, 74.3% 80.5%, 71.7% 95.0%, 58.7% 88.0%, 50.0% 100.0%, 41.3% 88.0%, 28.3% 95.0%, 25.7% 80.5%, 10.9% 81.2%, 14.9% 66.9%, 1.3% 61.1%, 11.0% 50.0%, 1.3% 38.9%, 14.9% 33.1%, 10.9% 18.8%, 25.7% 19.5%, 28.3% 5.0%, 41.3% 12.0%);
+  }
+  .comic-tag {
+    display: inline-block; transform: rotate(-4deg);
+    font-family: var(--font-comic), Impact, sans-serif; font-size: 15px; letter-spacing: 0.04em; line-height: 1;
+    padding: 5px 9px 4px; border: 2px solid #000; border-radius: 6px;
+    background: #e10600; color: #ffe14d; text-shadow: 1px 1px 0 #000; box-shadow: 3px 3px 0 #000;
+    white-space: nowrap;
+  }
+
+  .comic-panel { background: #e10600; border: 4px solid #000; box-shadow: 10px 10px 0 #000; color: #fff; }
+  .comic-title { color: #ffe14d; -webkit-text-stroke: 2px #000; text-shadow: 4px 4px 0 #000; transform: rotate(-3deg); }
+  .comic-caption { background: #fff; color: #000; border: 3px solid #000; border-radius: 10px; padding: 4px 12px; box-shadow: 4px 4px 0 #000; transform: rotate(2deg); }
+  .comic-card { background: #fffdf2; color: #000; border: 3px solid #000; border-radius: 16px; box-shadow: 6px 6px 0 #000; transition: transform .2s, box-shadow .2s; }
+  .comic-card:hover { transform: translate(-2px, -3px) rotate(-1deg); box-shadow: 9px 10px 0 #000; }
+  .comic-save { background: #ffe14d; color: #000; border: 2px solid #000; border-radius: 6px; padding: 2px 8px; transform: rotate(-3deg); }
+  .comic-strip { background: #000; color: #ffe14d; border-radius: 12px; padding: 10px 14px; line-height: 1.15; }
+  .comic-btn { background: #ffe14d; color: #000; border: 3px solid #000; border-radius: 999px; box-shadow: 5px 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+  .comic-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #000; }
+  .comic-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #000; }
+}
+@keyframes comic-wobble {
+  0%, 100% { transform: rotate(-12deg) scale(1); }
+  50% { transform: rotate(-6deg) scale(1.07); }
+}
+
+/* Botella del proceso */
+.ag-wave { animation: ag-wave 3.2s linear infinite; }
+@keyframes ag-wave { from { transform: translateX(0); } to { transform: translateX(100px); } }
+.ag-spark { animation: ag-spark 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ag-spark { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .ag-wave, .ag-spark { animation: none; } }
