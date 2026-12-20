@@ -107,3 +107,39 @@ label.lbl { display: block; font-size: .66rem; letter-spacing: .2em; text-transf
 }
 
 @media (max-width: 767px) { .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(46,30,19,.82); } .grain::after { display: none; } .btn-gold::after, .pulse-gold { animation: none; } }
+
+/* ===== Mejoras de contraste y fluidez (dic 2026) ===== */
+/* Cada sección fija su propio fondo y texto: ya no dependen del color del body, que cambiaba con retraso. */
+[data-theme="dark"] { background-color: #1F130B; color: #FFFDF9; }
+.wood { background-color: #2E1E13; color: #F4EBDD; }
+.ivory { background-color: #FBF7F0; color: #2A1A10; }
+/* dorado legible según el fondo */
+.wood .eyebrow, [data-theme="dark"] .eyebrow, .wood .text-gold, [data-theme="dark"] .text-gold { color: #E3C47E; }
+.ivory .eyebrow, .ivory .text-gold { color: #8A6420; }
+/* textos secundarios: nunca por debajo de ~4.5:1 */
+.wood .opacity-60, .wood .opacity-70, .wood .opacity-75, [data-theme="dark"] .opacity-70 { opacity: .86; }
+.wood .opacity-80 { opacity: .92; }
+.ivory .opacity-60, .ivory .opacity-70, .ivory .opacity-75 { opacity: .85; }
+label.lbl { opacity: .9; }
+.field::placeholder { color: rgba(255,253,249,.62); }
+.field-light::placeholder { color: rgba(244,235,221,.6); }
+.ivory .field::placeholder { color: rgba(42,26,16,.55); }
+.field, .field-light { background: rgba(255,253,249,.09); border-color: rgba(201,164,92,.5); }
+/* botón secundario del hero legible sobre la foto */
+.btn-ghost.glass { background: rgba(31,19,11,.62); border-color: rgba(255,253,249,.4); }
+/* texto sobre fotos */
+#inicio h1, #inicio [data-sub] { text-shadow: 0 2px 24px rgba(0,0,0,.55); }
+#inicio .eyebrow { color: #F0D79A; text-shadow: 0 1px 12px rgba(0,0,0,.7); }
+#inicio h1 .text-gold { color: #F0D79A; }
+[data-theme="dark"] .text-cream\/90 { color: #FFFDF9; }
+/* fluidez: menos trabajo de pintura fuera de pantalla y sin saltos de ancla */
+section[id] { scroll-margin-top: 5rem; }
+[data-parallax] img, [data-bg], [data-bgwrap], [data-card] { backface-visibility: hidden; transform: translateZ(0); }
+.glass { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+@media (max-width: 1023px) { .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(46,30,19,.88); } .grain::after { display: none; } }
+/* tarjetas claras (catálogo, beneficios): fondo blanco también en móvil, si no el texto oscuro se pierde */
+.ivory .glass, .ivory .glass-light { background: #FFFFFF; color: #2A1A10; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* botón oscuro sobre fondo oscuro: pasa a dorado; texto largo ya no se corta en móvil */
+.wood .btn-dark { background: linear-gradient(135deg, #E8CB8A, #C9A45C 55%, #A8812F); color: #1F130B; border-color: transparent; }
+.btn { white-space: normal; text-align: center; }
+@media (min-width: 640px) { .btn { white-space: nowrap; } }

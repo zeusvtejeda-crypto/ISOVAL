@@ -19,7 +19,7 @@ export default function ThemeShift() {
       const key = s?.dataset.theme;
       if (!key || key === current || !themes[key]) return;
       current = key;
-      gsap.to(document.body, { backgroundColor: themes[key].bg, color: themes[key].fg, duration: reduced ? 0 : 0.9, ease: "inout", overwrite: true });
+      gsap.to(document.body, { backgroundColor: themes[key].bg, duration: reduced ? 0 : 0.9, ease: "inout", overwrite: true });
     };
     const ctx = gsap.context(() => { ScrollTrigger.create({ start: 0, end: "max", onUpdate: check, onRefresh: check }); });
     window.addEventListener("scroll", check, { passive: true });

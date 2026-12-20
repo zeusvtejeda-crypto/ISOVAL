@@ -23,10 +23,6 @@ export default function FluidScroll() {
       gsap.utils.toArray<HTMLElement>("[data-sheet]").forEach((s) => {
         gsap.fromTo(s, { borderTopLeftRadius: 72, borderTopRightRadius: 72 }, { borderTopLeftRadius: 0, borderTopRightRadius: 0, ease: "none", scrollTrigger: { trigger: s, start: "top 100%", end: "top 35%", scrub: 0.6 } });
       });
-      if (window.matchMedia("(pointer:fine)").matches) {
-        const skew = gsap.quickTo("[data-skew]", "skewY", { duration: 0.5, ease: "fluid" });
-        ScrollTrigger.create({ onUpdate: (self) => skew(gsap.utils.clamp(-2, 2, self.getVelocity() / -700)) });
-      }
     });
     return () => mm.revert();
   }, []);
