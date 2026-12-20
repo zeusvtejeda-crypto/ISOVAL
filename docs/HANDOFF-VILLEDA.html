@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Handoff VILLEDA Inc. — ISOVAL</title>
+<style>body{font:11pt/1.45 -apple-system,Helvetica,Arial,sans-serif;color:#111;margin:0}h1{font-size:20pt;border-bottom:3px solid #c8202b;padding-bottom:6px}h2{font-size:14pt;margin-top:22px;color:#c8202b}h3{font-size:11.5pt;margin:14px 0 4px}code,pre{font:9pt Menlo,monospace;background:#f3f3f3}pre{padding:8px;white-space:pre-wrap;border-radius:4px}table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eee}.no{background:#fff0f0;border-left:4px solid #c8202b;padding:6px 10px}</style></head><body>
+<h1>Handoff para continuar el trabajo (Codex / ChatGPT / otro agente)</h1>
+<p>Repo: <code>zeusvtejeda-crypto/ISOVAL</code> · Rama de trabajo: <code>claude/pensive-maxwell-cmr7k8</code> · Fecha: 2026-12-20 · Empresa: VILLEDA Inc. (agencia de sitios web). Idioma de trabajo: español, respuestas breves y accionables.</p>
+
+<h2>1. Cómo usar este PDF</h2>
+<p>Pega este documento completo como primer mensaje al nuevo agente y añade: "Continúa desde aquí. Lee primero CLAUDE.md y docs/SEO-AEO-GEO.md del repo." No des por hecho nada marcado como pendiente.</p>
+
+<h2>2. Estructura del repo</h2>
+<table><tr><th>Carpeta</th><th>Qué es</th></tr>
+<tr><td><code>brownies/</code></td><td>Next.js. "Cacao en Caja" (brownies). Contiene <code>scripts/seo-check.mjs</code> (reutilizable copiándolo).</td></tr>
+<tr><td><code>licoreria-premium/</code></td><td>Next.js. "Reserva Agave" (licorería). Regla de precio: final mínimo +40% sobre costo del proveedor.</td></tr>
+<tr><td><code>new-gomez/</code></td><td>Sitio estático (index.html, panel, functions/api, sitemap, robots).</td></tr>
+<tr><td><code>bases-box-tepic/</code></td><td>Estático (assets, entregables).</td></tr>
+<tr><td><code>beautyskin/</code>, <code>business-os/</code>, <code>whatsapp-assistant/</code></td><td>Otros proyectos.</td></tr>
+<tr><td><code>docs/SEO-AEO-GEO.md</code></td><td>Auditoría y plan SEO/AEO/GEO.</td></tr>
+<tr><td><code>CLAUDE.md</code></td><td>Estándar obligatorio (resumido abajo).</td></tr></table>
+<p><b>La página de birria NO está en este repo</b>: ver sección 4.</p>
+
+<h2>3. Estándar obligatorio SEO + AEO + GEO (CLAUDE.md)</h2>
+<ol>
+<li>Contenido comercial en HTML (SSR/SSG), nunca solo en imágenes/canvas/animación.</li>
+<li>Por página: title único (20–70), description (70–170), canonical absoluto, un solo H1, <code>lang</code>, Open Graph + Twitter Card, <code>alt</code> en toda imagen.</li>
+<li>JSON-LD válido y coherente con lo visible: Organization, WebSite, LocalBusiness (subtipo correcto), Product/Offer solo con precio real, FAQPage solo si las preguntas están visibles. <b>Sin reseñas, ratings ni datos inventados.</b></li>
+<li>AEO: preguntas reales de clientes, respuesta directa en 1–2 frases; si no se sabe: "se confirma por WhatsApp".</li>
+<li>robots.txt: permitir Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User. Bloquear por defecto entrenamiento (GPTBot, ClaudeBot, Google-Extended, CCBot, anthropic-ai, Applebot-Extended). Bloquear paneles, CRM, APIs y datos de clientes. Nunca desactivar seguridad de Cloudflare/Vercel globalmente.</li>
+<li><code>sitemap.xml</code> + <code>robots.txt</code>; <code>llms.txt</code> experimental, solo datos públicos.</li>
+<li>SEO local: NAP consistente, sin páginas masivas de ciudades ni sucursales inventadas.</li>
+<li>No tocar identidad visual, animaciones, funcionalidad comercial ni URLs posicionadas sin justificación.</li>
+<li>Antes de desplegar: <code>npm run build &amp;&amp; npm run seo</code>. Si falla, no se despliega.</li>
+<li>Medir LCP ≤ 2.5 s, CLS &lt; 0.1, INP ≤ 200 ms (PageSpeed/Lighthouse); no afirmar metas sin medición.</li></ol>
+<p><b>Pasos del propietario (no darlos por hechos):</b> Search Console (<code>NEXT_PUBLIC_GSC_VERIFICATION</code>), Bing Webmaster, GA4, Google Business Profile, Bing Places, IndexNow.</p>
+
+<h2>4. Sitio de birria: Así Es Jalisco Birriería</h2>
+<table>
+<tr><td>URL (staging)</td><td>https://asiesjalisco.villeda.com.mx (Vercel)</td></tr>
+<tr><td>Negocio</td><td>Así Es Jalisco Birriería, 16785 Arrow Blvd, Fontana, CA 92335 · Tel +1-909-491-7091. (El usuario dijo "Ontario"; el sitio dice Fontana. <b>Confirmar con el dueño.</b>)</td></tr>
+<tr><td>Código fuente</td><td><b>No está en ISOVAL.</b> Pendiente: ubicar el repo/proyecto Vercel. Solo se leyó el HTML publicado.</td></tr>
+<tr><td>Estado</td><td><code>env:"staging"</code>, <code>&lt;meta robots noindex,nofollow&gt;</code>, robots.txt <code>Disallow: /</code>. Texto: "Propuesta de diseño de VILLEDA Inc.… no es el sitio oficial hasta su aprobación".</td></tr>
+<tr><td>Archivos</td><td><code>index.html</code> (head, SEO, JSON-LD), <code>/js/data.js</code> (<code>window.AEJ</code>: urls, analytics, menu, i18n, imgs), <code>/js/app.js</code>, <code>/js/shared.js</code>, <code>/js/track.js</code>, <code>/img/*.webp</code></td></tr>
+<tr><td>Links Toast</td><td>Pedido: https://asiesjaliscobirrieriarestaurant.toast.site/order/asiesjaliscorestaurant · Menú: …/menu/asiesjaliscorestaurant</td></tr>
+<tr><td>Otros</td><td>Instagram @asiesjaliscobirrieria_ · Google Profile https://share.google/pCPJ94LmY7j1kS2Iq</td></tr>
+<tr><td>Analytics</td><td>IDs vacíos en <code>data.js</code> (gtmId, ga4Id, googleAdsId, metaPixelId, searchConsoleVerification): los entrega el propietario.</td></tr>
+<tr><td>Secciones (H2)</td><td>hero, s1, fav, s2, menu, pk (paquetes), tr, rv ("Lo que dicen"), faq. Textos editables vía <code>data-ih="…"</code>.</td></tr></table>
+<h3>Datos verificados del sitio (precios USD)</h3>
+<p>Birria chivo: maciza 20.99, surtida 19.99, costilla 21.99 · Res 19.99 · <b>Paquetes: medio kilo 55, kilo 90</b> · Taco birria 3.99, quesataco 4.25 · Quesabirria maíz 6.99, harina 7.99 · Consomé 3.95 / con carne 8.99 · Combo res 19.99 · Menudo/Pozole/Caldo res 14.99, Carne en su jugo 18.99 · Burritos 13.95 · Tortas 11.99 · Desayunos 15.95 · Horchata/Jamaica 5.95 · Flan 7.95. Menú completo: <code>/js/data.js</code> → <code>AEJ.menu.categories</code>.</p>
+<h3>Pendientes del sitio de birria</h3>
+<ul><li>Decidir ciudad (Fontana vs Ontario) con el dueño.</li>
+<li>Subir CTA "Hacer pedido" (Toast) y paquetes $55/$90 al hero (ya existen datos; es cambio de layout).</li>
+<li>Verificar la sección "Lo que dicen" (rv): reseñas deben ser reales y con fuente.</li>
+<li>Rating/nº de reseñas solo con dato real de Google Business Profile.</li>
+<li>Horario: no verificado; pedirlo al negocio antes de ponerlo en JSON-LD.</li>
+<li><b>Solo tras aprobación del cliente</b>: quitar aviso de propuesta, <code>noindex</code>, <code>env:"staging"</code>, abrir robots.txt (con la política de crawlers del punto 5), añadir sitemap.xml, canonical al dominio final.</li>
+<li>Medir Lighthouse (LCP/CLS/INP).</li></ul>
+
+<h2>5. Plantilla robots.txt (política del estándar)</h2>
+<pre>User-agent: *
+Allow: /
+Disallow: /panel/
+Disallow: /api/
+
+User-agent: GPTBot
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: CCBot
+Disallow: /
+User-agent: anthropic-ai
+Disallow: /
+User-agent: Applebot-Extended
+Disallow: /
+
+Sitemap: https://DOMINIO/sitemap.xml</pre>
+<p>(Ajustar rutas privadas por sitio. Permitir explícitamente Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User.)</p>
+
+<h2>6. Reglas de oro</h2>
+<div class="no"><ul>
+<li>No inventar: reseñas, ratings, horarios, teléfonos, porcentajes de mejora ("+25–40% órdenes" es falso/no medido).</li>
+<li>No decir "sitio oficial" ni quitar créditos de la agencia hasta que el cliente apruebe.</li>
+<li>No afirmar indexación, verificación ni integración sin evidencia.</li>
+<li>No crear PRs salvo petición expresa. Commits en la rama de trabajo; push solo ahí.</li>
+<li>Los dominios larisbakehouse.com, tubarberia.mx y basestipobox.com ya no son del usuario: solo portafolio, no desplegar ahí.</li>
+<li>Precios Reserva Agave: final ≥ costo × 1.40.</li></ul></div>
+
+<h2>7. Comandos útiles</h2>
+<pre>cd brownies && npm i && npm run build && npm run seo
+cd licoreria-premium && npm i && npm run build && npm run seo
+git checkout claude/pensive-maxwell-cmr7k8
+git push -u origin claude/pensive-maxwell-cmr7k8</pre>
+
+<h2>8. Primer mensaje sugerido al agente</h2>
+<pre>Eres el ingeniero web de VILLEDA Inc. Lee CLAUDE.md y docs/HANDOFF-VILLEDA.pdf.
+Tarea: [describir]. Respeta el estándar SEO/AEO/GEO, no inventes datos,
+responde en español, breve, con cambios mínimos (diffs), y corre
+npm run build && npm run seo antes de dar algo por terminado.</pre>
+</body></html>
