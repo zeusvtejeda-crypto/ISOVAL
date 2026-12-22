@@ -15,7 +15,7 @@ export async function getData(): Promise<Data> {
       const r = await fetch(URL_, { headers: H(), cache: "no-store" });
       raw = (await r.json())?.data ?? undefined;
     } else if (process.env.NODE_ENV !== "production") raw = JSON.parse(await fs.readFile(FILE, "utf8"));
-    if (raw?.items) d.items = raw.items;
+    if (raw?.items) d.items = raw.items.map(i => ({ ...i, img: i.img ?? ITEMS.find(x => x.id === i.id)?.img, alt: i.alt ?? ITEMS.find(x => x.id === i.id)?.alt }));
     if (raw?.settings) d.settings = { ...d.settings, ...raw.settings };
   } catch {}
   return d;

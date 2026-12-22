@@ -3,7 +3,14 @@ export type Variant = { label: string; price: number };
 export type Addon = { label: string; price: number };
 export type Item = {
   id: string; cat: string; name: string; desc: string;
-  price?: number; variants?: Variant[]; addons?: Addon[]; featured?: boolean; active?: boolean; soldOut?: boolean; from?: boolean;
+  price?: number; variants?: Variant[]; addons?: Addon[]; featured?: boolean; active?: boolean; soldOut?: boolean; from?: boolean; img?: string; alt?: string;
+};
+export const CAT_IMG: Record<string, { src: string; alt: string } | undefined> = {
+  desayunos: { src: "/img/desayuno-huevos.jpg", alt: "Empaque D Fit House con huevos estrellados, arroz y ensalada" },
+  platillos: { src: "/img/salmon-mesa.jpg", alt: "Bowl de salmón con arroz y ensalada sobre una mesa de madera" },
+  bowls: { src: "/img/bowls-menu.jpg", alt: "Tres bowls D Fit House junto al menú impreso" },
+  ensaladas: { src: "/img/res-verduras.jpg", alt: "Platillo de res con verduras y ensalada fresca" },
+  bebidas: { src: "/img/frappe-fresa.jpg", alt: "Frappé de fresa con el sello D Fit House" },
 };
 export const CATEGORIES = [
   { id: "desayunos", name: "Desayunos" },
@@ -33,13 +40,13 @@ export const ITEMS: Item[] = [
   { id: "baguette", cat: "premium", name: "Baguette / Sándwich", price: 95, desc: "Pan integral, aderezos, (proteína al gusto), acompañado de ensalada con vinagreta y aderezo chipotle.", addons: [{ label: "Proteína extra", price: 35 }] },
   { id: "fuel-toast", cat: "premium", name: "Fuel Toast", price: 95, desc: "Rebanada de pan integral tostado, con base de guacamole, salsa mexicana, 1 pza de huevo al gusto." },
   { id: "platillo-house", cat: "platillos", name: "Platillo House", featured: true, variants: prot(130, 125, 155, 145), desc: "Verduras al vapor en su punto, acompañadas de 200 gr de proteína a elegir, 150 g de arroz o pasta y una ensalada fresca. Un plato completo, balanceado y lleno de sabor." },
-  { id: "fresh-tuna", cat: "platillos", name: "Fresh Tuna", price: 140, desc: "Ceviche de atún fresco, marinado en cítricos, acompañado de pepino, cebolla morada y notas frescas que resaltan cada bocado. Refrescante, ligero y lleno de sabor." },
+  { id: "fresh-tuna", img: "/img/atun.jpg", alt: "Fresh Tuna en empaque D Fit House", cat: "platillos", name: "Fresh Tuna", price: 140, desc: "Ceviche de atún fresco, marinado en cítricos, acompañado de pepino, cebolla morada y notas frescas que resaltan cada bocado. Refrescante, ligero y lleno de sabor." },
   { id: "bowl-house", cat: "bowls", name: "Bowl House", featured: true, variants: prot(125, 120, 150, 140), desc: "Bowl completo con base a elegir de arroz o pasta, acompañado de verduras frescas y su respectiva porción de proteína. Una combinación balanceada, práctica y llena de sabor." },
   { id: "ensalada", cat: "ensaladas", name: "Ensalada", variants: prot(110, 110, 135, 130), desc: "Ensalada fresca con mix de hojas verdes, vegetales crujientes y una porción de proteína a elegir. Ligera, balanceada y llena de sabor natural en cada bocado." },
   // Precios "desde" tomados de los carteles del cliente; confirmar tamaños y precio final (un cartel de Fresa decía $55 y otro $60). Vainilla (promo verano) sin precio: pendiente.
-  { id: "frappe-pro", cat: "bebidas", name: "Frappé Pro", price: 55, from: true, desc: "Frappé con proteína, sabor café y cacao. Proteína · Energía · Rendimiento." },
-  { id: "frappe-fresa", cat: "bebidas", name: "Frappé Fresa", price: 55, from: true, desc: "Frappé de fresa con proteína. Proteína · Energía · Rendimiento." },
-  { id: "frappe-oreo", cat: "bebidas", name: "Frappé Oreo", price: 65, from: true, desc: "Frappé sabor galleta Oreo con proteína. Proteína · Energía · Rendimiento." },
+  { id: "frappe-pro", img: "/img/frappe-pro.jpg", alt: "Frappé Pro con el sello D Fit House", cat: "bebidas", name: "Frappé Pro", price: 55, from: true, desc: "Frappé con proteína, sabor café y cacao. Proteína · Energía · Rendimiento." },
+  { id: "frappe-fresa", img: "/img/frappe-fresa.jpg", alt: "Frappé de fresa con el sello D Fit House", cat: "bebidas", name: "Frappé Fresa", price: 55, from: true, desc: "Frappé de fresa con proteína. Proteína · Energía · Rendimiento." },
+  { id: "frappe-oreo", img: "/img/frappe-oreo.jpg", alt: "Frappé Oreo con el sello D Fit House", cat: "bebidas", name: "Frappé Oreo", price: 65, from: true, desc: "Frappé sabor galleta Oreo con proteína. Proteína · Energía · Rendimiento." },
 ];
 export const fromPrice = (i: Item) => i.price ?? Math.min(...(i.variants ?? []).map(v => v.price));
 export const mxn = (n: number) => n.toLocaleString("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });

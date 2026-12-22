@@ -18,7 +18,7 @@ export default async function MenuPage() {
       offers: { "@type": "Offer", price: fromPrice(i), priceCurrency: "MXN" } })) })) };
   return (
     <div className="wrap sec"><h1 className="serif">Menú</h1>
-      <p className="note">Precios del menú anterior, pendientes de confirmación del cliente.</p>
+      <p className="lead2">Elige tu platillo, personaliza la proteína y arma tu pedido para enviarlo por WhatsApp.</p>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Suspense fallback={<MenuView items={ITEMS} order={data.settings.catOrder} />}><MenuClient items={ITEMS} order={data.settings.catOrder} /></Suspense>
       {/* Texto indexable sin JS */}

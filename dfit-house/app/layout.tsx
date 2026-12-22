@@ -5,6 +5,9 @@ import { CartProvider } from "@/components/Cart";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
+import { getData } from "@/lib/store";
+import CartDrawer from "@/components/CartDrawer";
+import Motion from "@/components/Motion";
 const serif = Fraunces({ subsets: ["latin"], variable: "--serif", display: "swap" });
 const sans = Manrope({ subsets: ["latin"], variable: "--sans", display: "swap" });
 export const metadata: Metadata = {
@@ -17,12 +20,13 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "es_MX", siteName: "D Fit House", title: "D Fit House | Comida saludable y desayunos en Tepic", url: SITE.url, images: ["/img/logo.png"] },
   twitter: { card: "summary", title: "D Fit House | Tepic" },
 };
-export const viewport: Viewport = { themeColor: "#163B2B", viewportFit: "cover" };
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const viewport: Viewport = { themeColor: "#143D2B", viewportFit: "cover" };
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const wa = (await getData()).settings.wa.replace(/\D/g, "");
   return (
-    <html lang="es" className={`${serif.variable} ${sans.variable}`}><body>
+    <html lang="es" className={`${serif.variable} ${sans.variable}`}><head><script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} /></head><body>
       <a className="skip" href="#main">Saltar al contenido</a>
-      <CartProvider><Header /><main id="main">{children}</main><Footer /></CartProvider>
+      <CartProvider wa={wa}><Header /><main id="main">{children}</main><Footer wa={wa} /><CartDrawer /><Motion /></CartProvider>
     </body></html>
   );
 }

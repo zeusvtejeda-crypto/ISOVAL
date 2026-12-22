@@ -14,7 +14,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   const d = await getData(); const name = (id: string) => CATEGORIES.find(c => c.id === id)?.name ?? id;
   return (
     <div className="wrap sec adm"><div className="row"><h1 className="serif">Administración</h1><form action={doLogout}><button className="btn btn-l sm" style={{ color: "var(--g)", borderColor: "var(--g)" }}>Salir</button></form></div>
-      {sp.ok && <p className="note">Guardado.</p>}{sp.err && <p className="warn">Revisa los datos.</p>}
+      <p className="note warn">Aviso interno: los precios actuales son del menú anterior; confirmar con el cliente antes de publicar.</p>{sp.ok && <p className="note">Guardado.</p>}{sp.err && <p className="warn">Revisa los datos.</p>}
       <h2 className="serif">Contacto y horarios</h2>
       <form action={saveSettings}><label>WhatsApp de pedidos (con lada, solo dígitos)<input name="wa" defaultValue={d.settings.wa} /></label>
         <label>Teléfono<input name="phone" defaultValue={d.settings.phone} /></label><label>Horarios<input name="hours" defaultValue={d.settings.hours} /></label>
