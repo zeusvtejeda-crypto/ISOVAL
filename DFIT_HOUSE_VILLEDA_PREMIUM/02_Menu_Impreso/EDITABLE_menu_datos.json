@@ -43,6 +43,8 @@
  },
  {
   "id": "o-house",
+  "img": "/img/omelette.jpg",
+  "alt": "Omelette House servido en plato negro dentro de Golden Gym",
   "cat": "desayunos",
   "name": "Omelette House",
   "price": 140,
@@ -108,6 +110,8 @@
  },
  {
   "id": "baguette",
+  "img": "/img/baguette.jpg",
+  "alt": "Sándwich integral con ensalada de fresa",
   "cat": "premium",
   "name": "Baguette / Sándwich",
   "price": 95,
@@ -153,6 +157,8 @@
  },
  {
   "id": "fresh-tuna",
+  "img": "/img/atun.jpg",
+  "alt": "Fresh Tuna en empaque D Fit House",
   "cat": "platillos",
   "name": "Fresh Tuna",
   "price": 140,
@@ -209,6 +215,8 @@
  },
  {
   "id": "frappe-pro",
+  "img": "/img/frappe-pro.jpg",
+  "alt": "Frappé Pro con el sello D Fit House",
   "cat": "bebidas",
   "name": "Frappé Pro",
   "price": 55,
@@ -217,6 +225,8 @@
  },
  {
   "id": "frappe-fresa",
+  "img": "/img/frappe-fresa.jpg",
+  "alt": "Frappé de fresa con el sello D Fit House",
   "cat": "bebidas",
   "name": "Frappé Fresa",
   "price": 55,
@@ -225,10 +235,309 @@
  },
  {
   "id": "frappe-oreo",
+  "img": "/img/frappe-oreo.jpg",
+  "alt": "Frappé Oreo con el sello D Fit House",
   "cat": "bebidas",
   "name": "Frappé Oreo",
   "price": 65,
   "from": true,
   "desc": "Frappé sabor galleta Oreo con proteína. Proteína · Energía · Rendimiento."
+ },
+ {
+  "id": "cafe-americano",
+  "cat": "cafe",
+  "name": "Americano",
+  "price": 25,
+  "desc": "Café americano."
+ },
+ {
+  "id": "cafe-iced",
+  "cat": "cafe",
+  "name": "Iced Coffee",
+  "price": 25,
+  "desc": "Café helado."
+ },
+ {
+  "id": "cafe-latte",
+  "cat": "cafe",
+  "name": "Latte",
+  "price": 30,
+  "desc": "Café con leche.",
+  "addons": [
+   {
+    "label": "Leche deslactosada, light, coco, almendra, soya o avena",
+    "price": 10
+   }
+  ]
+ },
+ {
+  "id": "cafe-iced-latte",
+  "cat": "cafe",
+  "name": "Iced Latte",
+  "price": 30,
+  "desc": "Latte helado.",
+  "addons": [
+   {
+    "label": "Leche deslactosada, light, coco, almendra, soya o avena",
+    "price": 10
+   }
+  ]
+ },
+ {
+  "id": "cafe-cold-brew",
+  "cat": "cafe",
+  "name": "Cold Brew",
+  "price": 50,
+  "desc": "Café preparado en frío."
+ },
+ {
+  "id": "cafe-te",
+  "cat": "cafe",
+  "name": "Tés",
+  "price": 25,
+  "desc": "Té caliente."
+ },
+ {
+  "id": "black-fuel",
+  "cat": "cafe",
+  "name": "Black Fuel",
+  "price": 65,
+  "desc": "Monster + espresso doble."
+ },
+ {
+  "id": "pro-latte",
+  "cat": "cafe",
+  "name": "Pro Latte",
+  "price": 65,
+  "desc": "Proteína + espresso doble."
+ },
+ {
+  "id": "b-chocomilk",
+  "cat": "batidos",
+  "name": "Chocomilk",
+  "price": 40,
+  "desc": "Batido con leche a elegir, avena y frutos.",
+  "addons": [
+   {
+    "label": "Leche deslactosada, light, coco, almendra, soya o avena",
+    "price": 10
+   },
+   {
+    "label": "Scoop de proteína",
+    "price": 30
+   }
+  ]
+ },
+ {
+  "id": "b-fruta",
+  "cat": "batidos",
+  "name": "Banana / Manzana / Papaya",
+  "price": 45,
+  "desc": "Batido con leche a elegir, avena y fruta.",
+  "addons": [
+   {
+    "label": "Leche deslactosada, light, coco, almendra, soya o avena",
+    "price": 10
+   },
+   {
+    "label": "Scoop de proteína",
+    "price": 30
+   }
+  ]
+ },
+ {
+  "id": "b-fresa",
+  "cat": "batidos",
+  "name": "Batido de fresa",
+  "price": 55,
+  "desc": "Batido con leche a elegir, avena y fresa.",
+  "addons": [
+   {
+    "label": "Leche deslactosada, light, coco, almendra, soya o avena",
+    "price": 10
+   },
+   {
+    "label": "Scoop de proteína",
+    "price": 30
+   }
+  ]
+ },
+ {
+  "id": "b-clasico",
+  "cat": "batidos",
+  "name": "Clásico",
+  "price": 65,
+  "desc": "Plátano y fresa, con leche a elegir y avena.",
+  "addons": [
+   {
+    "label": "Leche deslactosada, light, coco, almendra, soya o avena",
+    "price": 10
+   },
+   {
+    "label": "Scoop de proteína",
+    "price": 30
+   }
+  ]
+ },
+ {
+  "id": "b-rojos",
+  "cat": "batidos",
+  "name": "Frutos Rojos",
+  "price": 65,
+  "desc": "Batido con leche a elegir, avena y frutos rojos.",
+  "addons": [
+   {
+    "label": "Leche deslactosada, light, coco, almendra, soya o avena",
+    "price": 10
+   },
+   {
+    "label": "Scoop de proteína",
+    "price": 30
+   }
+  ]
+ },
+ {
+  "id": "b-durazno",
+  "cat": "batidos",
+  "name": "Durazno / Tropical",
+  "price": 70,
+  "desc": "Batido con leche a elegir, avena y fruta.",
+  "addons": [
+   {
+    "label": "Leche deslactosada, light, coco, almendra, soya o avena",
+    "price": 10
+   },
+   {
+    "label": "Scoop de proteína",
+    "price": 30
+   }
+  ]
+ },
+ {
+  "id": "s-fresa",
+  "cat": "batidos",
+  "name": "Smoothie premium de fresa",
+  "price": 55,
+  "desc": "Smoothie premium de fresa.",
+  "addons": [
+   {
+    "label": "Scoop de proteína",
+    "price": 30
+   }
+  ]
+ },
+ {
+  "id": "s-rojos",
+  "cat": "batidos",
+  "name": "Smoothie Frutos Rojos / Banana-Mango",
+  "price": 65,
+  "desc": "Smoothie premium, elige entre frutos rojos o banana-mango.",
+  "addons": [
+   {
+    "label": "Scoop de proteína",
+    "price": 30
+   }
+  ]
+ },
+ {
+  "id": "s-kiwi",
+  "cat": "batidos",
+  "name": "Smoothie Fresa-Kiwi / Coco-Fresa",
+  "price": 65,
+  "desc": "Smoothie premium, elige entre fresa-kiwi o coco-fresa.",
+  "addons": [
+   {
+    "label": "Scoop de proteína",
+    "price": 30
+   }
+  ]
+ },
+ {
+  "id": "agua",
+  "cat": "botellas",
+  "name": "Agua",
+  "variants": [
+   {
+    "label": "1 L",
+    "price": 25
+   },
+   {
+    "label": "1.5 L",
+    "price": 30
+   }
+  ],
+  "desc": "Agua natural."
+ },
+ {
+  "id": "topo",
+  "cat": "botellas",
+  "name": "Topo Chico",
+  "price": 35,
+  "desc": "Agua mineral."
+ },
+ {
+  "id": "flashlyte",
+  "cat": "botellas",
+  "name": "Flashlyte",
+  "price": 35,
+  "desc": "Bebida hidratante."
+ },
+ {
+  "id": "lala-pro",
+  "cat": "botellas",
+  "name": "Lala Proteína",
+  "price": 35,
+  "desc": "Bebida láctea con proteína."
+ },
+ {
+  "id": "fuze",
+  "cat": "botellas",
+  "name": "Fuze Tea",
+  "price": 25,
+  "desc": "Té frío."
+ },
+ {
+  "id": "coca",
+  "cat": "botellas",
+  "name": "Coca-Cola",
+  "price": 30,
+  "desc": "Refresco."
+ },
+ {
+  "id": "powerade",
+  "cat": "botellas",
+  "name": "Powerade",
+  "variants": [
+   {
+    "label": "600 ml",
+    "price": 30
+   },
+   {
+    "label": "1 L",
+    "price": 40
+   }
+  ],
+  "desc": "Bebida hidratante."
+ },
+ {
+  "id": "monster",
+  "cat": "botellas",
+  "name": "Monster Energy",
+  "price": 45,
+  "desc": "Bebida energética."
+ },
+ {
+  "id": "c4",
+  "cat": "botellas",
+  "name": "C4 Energy",
+  "price": 75,
+  "desc": "Bebida energética."
+ },
+ {
+  "id": "ryse",
+  "cat": "botellas",
+  "name": "Ryse",
+  "price": 75,
+  "desc": "Bebida energética."
  }
 ]

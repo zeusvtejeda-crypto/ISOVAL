@@ -31,23 +31,27 @@ await pdf(out("05_Codigos_QR", "QR_menu.pdf"), mm(100), mm(100), `<div class=pag
 
 /* ---------- Menú impreso ---------- */
 const row = i => `<div class=r><div><b class=s>${i.name}</b><p>${i.desc}</p></div><span class=pr>${i.from ? "<i>Desde</i>" : ""}${i.variants ? i.variants.map(v => `<i>${v.label} ${mxn(v.price)}</i>`).join("") : mxn(i.price)}${i.addons ? i.addons.map(a => `<i>+ ${a.label} ${mxn(a.price)}</i>`).join("") : ""}</span></div>`;
+const rowN = i => row({ ...i, addons: undefined });
+const secC = (ids, title, note) => `<h2 class=s>${title}</h2>` + ITEMS.filter(i => ids.includes(i.cat)).map(rowN).join("") + `<p class=nt>${note}</p>`;
 const sec = (ids, title) => `<h2 class=s>${title}</h2>` + ITEMS.filter(i => ids.includes(i.cat)).map(row).join("");
 const mcss = `.page{padding:70px 78px}.cov{background:${GD};color:${CR};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px}
 .cov .plate{background:${CR};padding:24px 40px;border-radius:2px}.cov h1{font-size:96px;line-height:1}.cov .eb{font-size:20px}
 h2{font-size:44px;color:${G};border-bottom:3px solid ${O};padding-bottom:10px;margin:0 0 22px}.r{display:flex;justify-content:space-between;gap:30px;padding:13px 0;border-bottom:1px solid #0002}
 .r b{font-size:25px}.r p{font-size:14.5px;color:#444;max-width:520px;margin-top:3px;line-height:1.4}.pr{font-weight:800;font-size:22px;color:${G};text-align:right;white-space:nowrap}.pr i{display:block;font-style:normal;font-size:16px;font-weight:700}
-.ft{position:absolute;left:78px;right:78px;bottom:34px;font-size:13px;color:#555;display:flex;justify-content:space-between}`;
+.nt{font-size:14px;color:#555;margin:10px 0 0}.cmp .r{padding:6px 0}.ft{position:absolute;left:78px;right:78px;bottom:34px;font-size:13px;color:#555;display:flex;justify-content:space-between}`;
 const W = mm(210), H = mm(297);
 const menuPages = [
   `<div class="page cov" style="width:${W}px;height:${H}px"><div class=plate><img class=logo src="${LOGO}" width=250></div><h1 class=s style="font-size:84px">Menú</h1><p class=eb>Healthy · High protein · Fresh food</p><img src="${PH_BOWLS}" width=520 style="border-radius:2px;display:block" alt="Bowls D Fit House"><p style="opacity:.7;font-size:15px">Golden Gym · Tepic, Nayarit</p></div>`,
   `<div class=page style="width:${W}px;height:${H}px">${sec(["desayunos"], "Desayunos")}<div class=ft><span>D Fit House</span><span>2</span></div></div>`,
   `<div class=page style="width:${W}px;height:${H}px">${sec(["premium"], "Desayunos premium")}<div class=ft><span>D Fit House</span><span>3</span></div></div>`,
   `<div class=page style="width:${W}px;height:${H}px">${sec(["platillos"], "Platillos House")}<div style="height:18px"></div>${sec(["bowls"], "Bowl House")}<div style="height:18px"></div>${sec(["ensaladas"], "Ensaladas")}<div class=ft><span>D Fit House</span><span>4</span></div></div>`,
-  `<div class=page style="width:${W}px;height:${H}px">${sec(["bebidas"], "Frappés")}<p style="margin-top:16px;font-size:14px;color:#555">Precios “desde” por confirmar con el cliente (tamaños y precio final). Otros sabores y bebidas: pendientes.</p><div class=ft><span>D Fit House</span><span>5</span></div></div>`,
+  `<div class="page cmp" style="width:${W}px;height:${H}px">${sec(["bebidas"], "Frappés")}<div style="height:18px"></div>${secC(["cafe"], "Café y coctelería", "Latte e Iced Latte: leche deslactosada, light, coco, almendra, soya o avena +$10.")}<div class=ft><span>D Fit House</span><span>5</span></div></div>`,
+  `<div class="page cmp" style="width:${W}px;height:${H}px">${secC(["batidos"], "Batidos y smoothies", "Leche a elegir (deslactosada, light, coco, almendra, soya o avena) +$10 · Scoop de proteína +$30.")}<div class=ft><span>D Fit House</span><span>6</span></div></div>`,
+  `<div class=page style="width:${W}px;height:${H}px">${sec(["botellas"], "Agua, refrescos y energéticas")}<p style="margin-top:16px;font-size:14px;color:#555">Precios en pesos mexicanos (MXN).</p><div class=ft><span>D Fit House</span><span>7</span></div></div>`,
   `<div class=page style="width:${W}px;height:${H}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center"><h2 class=s style="border:0;font-size:64px;margin:0">Escanea. <span class=o>Elige.</span> Disfruta.</h2>${qrBox(300, 0)}<p class=s style="font-size:22px">Consulta nuestro menú digital</p><p style="font-weight:700">dfithouse.villeda.com.mx/menu</p><p style="color:#555;font-size:14px">Pedidos por WhatsApp · Golden Gym, Tepic</p></div>`,
 ];
 const mBody = menuPages.join("");
-await pdf(out("02_Menu_Impreso", "Menu_digital_precios_por_aprobar.pdf"), W, H, mBody, mcss);
+await pdf(out("02_Menu_Impreso", "Menu_digital_completo.pdf"), W, H, mBody, mcss);
 const bl = mm(3); // sangrado 3 mm (confirmar con imprenta)
 await pdf(out("02_Menu_Impreso", "Menu_impresion_sangrado3mm_BORRADOR.pdf"), W + 2 * bl, H + 2 * bl, `<style>.page{padding:${70 + bl}px ${78 + bl}px!important}</style>` + mBody.replaceAll(`width:${W}px;height:${H}px`, `width:${W + 2 * bl}px;height:${H + 2 * bl}px`), mcss + `.cov{padding:0!important}.ft{left:${78 + bl}px;right:${78 + bl}px;bottom:${34 + bl}px}`);
 menuPages.forEach(async (pg, n) => 0);
