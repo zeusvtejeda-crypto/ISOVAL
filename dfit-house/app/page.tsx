@@ -20,7 +20,7 @@ export default async function Home() {
         <p className="lead">Desayunos, bowls y platillos preparados con ingredientes frescos para acompañar tu ritmo.</p>
         <div className="cta"><Link href="/menu" className="btn btn-o">Explorar menú</Link><Link href="/pedidos" className="btn btn-l">Ordenar ahora</Link></div>
         </div>
-        <Image className="hero-img" src="/img/salmon-bowl.jpg" alt="Bowl de salmón con arroz, calabacita y ensalada en empaque D Fit House" width={900} height={1200} priority sizes="(max-width:760px) 90vw, 440px" />
+        <Image className="hero-img" src="/img/salmon-bowl.jpg" alt="Bowl de salmón con arroz, calabacita y ensalada en empaque D Fit House" width={640} height={694} priority quality={55} fetchPriority="high" sizes="(max-width:760px) 372px, 440px" />
       </div></section>
       <section className="wrap sec"><h2 className="serif">Categorías</h2>
         <div className="cats">{CATEGORIES.map(c => <Link key={c.id} href={`/menu?c=${c.id}`} className="cat serif">{c.name}<span>Ver →</span></Link>)}</div></section>
