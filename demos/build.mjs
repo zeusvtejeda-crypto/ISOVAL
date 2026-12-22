@@ -7,7 +7,7 @@ const only = process.argv[2], pub = process.env.PUBLISH;
 if (pub && !process.env.SITE_URL) throw new Error("PUBLISH requiere SITE_URL");
 for (const [slug, b] of Object.entries(sites)) {
   if ((only && only !== slug) || (pub && pub !== slug) || !existsSync(new URL(`./src/${slug}.mjs`, import.meta.url))) continue;
-  const url = pub ? process.env.SITE_URL.replace(/\/?$/, "/") : `https://${slug}.villeda.com.mx/`; // dominio propuesto, aún no existe
+  const url = pub ? process.env.SITE_URL.replace(/\/?$/, "/") : process.env.DEMO_BASE ? `${process.env.DEMO_BASE}/${slug}/` : `https://${slug}.villeda.com.mx/`; // sin DEMO_BASE: dominio propuesto, aún no existe
   const h = helpers(b), s = (await import(`./src/${slug}.mjs`)).default(b, h), out = new URL(`./sites/${slug}/`, import.meta.url);
   mkdirSync(new URL("fonts/", out), { recursive: true });
   for (const f of s.fonts) copyFileSync(new URL(`./fonts/${f[1]}`, import.meta.url), new URL(`fonts/${f[1]}`, out));

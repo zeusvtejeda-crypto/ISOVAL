@@ -8,6 +8,7 @@
 | `node serve.mjs` | Vista previa: `http://localhost:4173/<slug>/` |
 | `node check.mjs` | SEO, menú, validación y mensaje (`--og` regenera `og.jpg`) |
 | `node shot.mjs <carpeta> all 320,390,1440` | Capturas, desbordes y consola |
+| `CLOUDFLARE_API_TOKEN=… node deploy.mjs` | Publica los demos en `villeda-demos.<cuenta>.workers.dev/<slug>/`, siempre `noindex` |
 | `PUBLISH=<slug> SITE_URL=https://dominio node build.mjs` | Versión indexable, ya sin aviso |
 
 - `data.mjs`: datos de cada negocio. `src/<slug>.mjs`: diseño. `base.mjs`: accesibilidad, formulario y horario en vivo.
