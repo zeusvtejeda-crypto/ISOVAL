@@ -206,5 +206,29 @@
    }
   ],
   "desc": "Ensalada fresca con mix de hojas verdes, vegetales crujientes y una porción de proteína a elegir. Ligera, balanceada y llena de sabor natural en cada bocado."
+ },
+ {
+  "id": "frappe-pro",
+  "cat": "bebidas",
+  "name": "Frappé Pro",
+  "price": 55,
+  "from": true,
+  "desc": "Frappé con proteína, sabor café y cacao. Proteína · Energía · Rendimiento."
+ },
+ {
+  "id": "frappe-fresa",
+  "cat": "bebidas",
+  "name": "Frappé Fresa",
+  "price": 55,
+  "from": true,
+  "desc": "Frappé de fresa con proteína. Proteína · Energía · Rendimiento."
+ },
+ {
+  "id": "frappe-oreo",
+  "cat": "bebidas",
+  "name": "Frappé Oreo",
+  "price": 65,
+  "from": true,
+  "desc": "Frappé sabor galleta Oreo con proteína. Proteína · Energía · Rendimiento."
  }
 ]

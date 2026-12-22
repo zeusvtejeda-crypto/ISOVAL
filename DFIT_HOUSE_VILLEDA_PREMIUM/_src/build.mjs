@@ -4,8 +4,8 @@ const ROOT = path.resolve(".."); const A = path.resolve("assets");
 const URL_MENU = "https://dfithouse.villeda.com.mx/menu"; const URL_QR = URL_MENU + "?utm_source=qr&utm_medium=print&utm_campaign=menu";
 const G = "#163B2B", GD = "#0F291E", O = "#F58220", CR = "#F8F5ED", INK = "#191D19";
 const out = (d, f) => { const p = path.join(ROOT, d); fs.mkdirSync(p, { recursive: true }); return path.join(p, f); };
-const b64 = f => "data:" + (f.endsWith("png") ? "image/png" : "font/woff2") + ";base64," + fs.readFileSync(path.join(A, f)).toString("base64");
-const LOGO = b64("logo.png");
+const b64 = f => "data:" + (f.endsWith("png") ? "image/png" : f.endsWith("jpg") ? "image/jpeg" : "font/woff2") + ";base64," + fs.readFileSync(path.join(A, f)).toString("base64");
+const LOGO = b64("logo.png"); const PH_BOWLS = b64("p_bowls.jpg");
 const qrSvg = await QR.toString(URL_QR, { type: "svg", margin: 2, errorCorrectionLevel: "H", color: { dark: GD, light: "#ffffff" } });
 const css = `@font-face{font-family:F;src:url(${b64("fraunces.woff2")});font-weight:100 900}@font-face{font-family:M;src:url(${b64("manrope.woff2")});font-weight:200 800}
 *{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%}body{font-family:M,sans-serif;color:${INK};background:${CR};overflow:hidden}
@@ -25,12 +25,12 @@ const mm = n => Math.round(n * 96 / 25.4);
 
 /* ---------- QR ---------- */
 const qrBox = (s, pad = 0) => `<div class="qr" style="width:${s}px;height:${s}px;background:#fff;padding:${pad}px">${qrSvg}</div>`;
-fs.writeFileSync(out("05_Codigos_QR", "QR_menu_BORRADOR.svg"), qrSvg);
-await QR.toFile(out("05_Codigos_QR", "QR_menu_BORRADOR.png"), URL_QR, { width: 1200, margin: 2, errorCorrectionLevel: "H", color: { dark: GD, light: "#ffffff" } });
-await pdf(out("05_Codigos_QR", "QR_menu_BORRADOR.pdf"), mm(100), mm(100), `<div class=page style="display:grid;place-items:center">${qrBox(mm(90))}</div>`);
+fs.writeFileSync(out("05_Codigos_QR", "QR_menu.svg"), qrSvg);
+await QR.toFile(out("05_Codigos_QR", "QR_menu.png"), URL_QR, { width: 1200, margin: 2, errorCorrectionLevel: "H", color: { dark: GD, light: "#ffffff" } });
+await pdf(out("05_Codigos_QR", "QR_menu.pdf"), mm(100), mm(100), `<div class=page style="display:grid;place-items:center">${qrBox(mm(90))}</div>`);
 
 /* ---------- Menú impreso ---------- */
-const row = i => `<div class=r><div><b class=s>${i.name}</b><p>${i.desc}</p></div><span class=pr>${i.variants ? i.variants.map(v => `<i>${v.label} ${mxn(v.price)}</i>`).join("") : mxn(i.price)}${i.addons ? i.addons.map(a => `<i>+ ${a.label} ${mxn(a.price)}</i>`).join("") : ""}</span></div>`;
+const row = i => `<div class=r><div><b class=s>${i.name}</b><p>${i.desc}</p></div><span class=pr>${i.from ? "<i>Desde</i>" : ""}${i.variants ? i.variants.map(v => `<i>${v.label} ${mxn(v.price)}</i>`).join("") : mxn(i.price)}${i.addons ? i.addons.map(a => `<i>+ ${a.label} ${mxn(a.price)}</i>`).join("") : ""}</span></div>`;
 const sec = (ids, title) => `<h2 class=s>${title}</h2>` + ITEMS.filter(i => ids.includes(i.cat)).map(row).join("");
 const mcss = `.page{padding:70px 78px}.cov{background:${GD};color:${CR};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px}
 .cov .plate{background:${CR};padding:24px 40px;border-radius:2px}.cov h1{font-size:96px;line-height:1}.cov .eb{font-size:20px}
@@ -39,14 +39,15 @@ h2{font-size:44px;color:${G};border-bottom:3px solid ${O};padding-bottom:10px;ma
 .ft{position:absolute;left:78px;right:78px;bottom:34px;font-size:13px;color:#555;display:flex;justify-content:space-between}`;
 const W = mm(210), H = mm(297);
 const menuPages = [
-  `<div class="page cov" style="width:${W}px;height:${H}px"><div class=plate><img class=logo src="${LOGO}" width=330></div><h1 class=s>Menú</h1><p class=eb>Healthy · High protein · Fresh food</p><p style="opacity:.7;font-size:15px">Golden Gym · Tepic, Nayarit</p></div>`,
+  `<div class="page cov" style="width:${W}px;height:${H}px"><div class=plate><img class=logo src="${LOGO}" width=250></div><h1 class=s style="font-size:84px">Menú</h1><p class=eb>Healthy · High protein · Fresh food</p><img src="${PH_BOWLS}" width=520 style="border-radius:2px;display:block" alt="Bowls D Fit House"><p style="opacity:.7;font-size:15px">Golden Gym · Tepic, Nayarit</p></div>`,
   `<div class=page style="width:${W}px;height:${H}px">${sec(["desayunos"], "Desayunos")}<div class=ft><span>D Fit House</span><span>2</span></div></div>`,
   `<div class=page style="width:${W}px;height:${H}px">${sec(["premium"], "Desayunos premium")}<div class=ft><span>D Fit House</span><span>3</span></div></div>`,
   `<div class=page style="width:${W}px;height:${H}px">${sec(["platillos"], "Platillos House")}<div style="height:18px"></div>${sec(["bowls"], "Bowl House")}<div style="height:18px"></div>${sec(["ensaladas"], "Ensaladas")}<div class=ft><span>D Fit House</span><span>4</span></div></div>`,
-  `<div class=page style="width:${W}px;height:${H}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center"><p class=eb>Bebidas</p><p style="max-width:420px;color:#555">Menú de bebidas pendiente de confirmación del cliente.</p><div style="height:10px"></div><h2 class=s style="border:0;font-size:64px;margin:0">Escanea. <span class=o>Elige.</span> Disfruta.</h2>${qrBox(300, 0)}<p class=s style="font-size:22px">Consulta nuestro menú digital</p><p style="font-weight:700">dfithouse.villeda.com.mx/menu</p><p style="color:#555;font-size:14px">Pedidos por WhatsApp · Golden Gym, Tepic</p></div>`,
+  `<div class=page style="width:${W}px;height:${H}px">${sec(["bebidas"], "Frappés")}<p style="margin-top:16px;font-size:14px;color:#555">Precios “desde” por confirmar con el cliente (tamaños y precio final). Otros sabores y bebidas: pendientes.</p><div class=ft><span>D Fit House</span><span>5</span></div></div>`,
+  `<div class=page style="width:${W}px;height:${H}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center"><h2 class=s style="border:0;font-size:64px;margin:0">Escanea. <span class=o>Elige.</span> Disfruta.</h2>${qrBox(300, 0)}<p class=s style="font-size:22px">Consulta nuestro menú digital</p><p style="font-weight:700">dfithouse.villeda.com.mx/menu</p><p style="color:#555;font-size:14px">Pedidos por WhatsApp · Golden Gym, Tepic</p></div>`,
 ];
 const mBody = menuPages.join("");
-await pdf(out("02_Menu_Impreso", "Menu_digital_BORRADOR_precios_por_aprobar.pdf"), W, H, mBody, mcss);
+await pdf(out("02_Menu_Impreso", "Menu_digital_precios_por_aprobar.pdf"), W, H, mBody, mcss);
 const bl = mm(3); // sangrado 3 mm (confirmar con imprenta)
 await pdf(out("02_Menu_Impreso", "Menu_impresion_sangrado3mm_BORRADOR.pdf"), W + 2 * bl, H + 2 * bl, `<style>.page{padding:${70 + bl}px ${78 + bl}px!important}</style>` + mBody.replaceAll(`width:${W}px;height:${H}px`, `width:${W + 2 * bl}px;height:${H + 2 * bl}px`), mcss + `.cov{padding:0!important}.ft{left:${78 + bl}px;right:${78 + bl}px;bottom:${34 + bl}px}`);
 menuPages.forEach(async (pg, n) => 0);
@@ -126,10 +127,9 @@ const man = [
   `<div class=page style="width:1123px;height:794px;background:${GD};color:${CR};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px"><div style="background:${CR};padding:16px 30px"><img class=logo src="${LOGO}" height=200></div><h1 class=s style="font-size:62px">Mini manual de identidad</h1><p class=eb>VILLEDA Inc. × D Fit House</p></div>`,
   mp("Paleta cromática", `<div style="display:flex;gap:16px">${sw(G, "Verde bosque", "Principal")}${sw(GD, "Verde oscuro", "Fondos")}${sw(O, "Naranja", "Acentos y botones")}${sw(CR, "Crema", "Fondo base")}${sw(INK, "Negro carbón", "Texto")}</div><p style="margin-top:24px">Proporción orientativa: crema 50%, verde 35%, naranja 10%, carbón 5%. Contraste texto/fondo ≥ 4.5:1. Ajustar a los colores finales del logotipo original.</p>`),
   mp("Tipografía", `<p class=s style="font-size:56px">Fraunces — Encabezados</p><p style="font-size:34px;font-weight:600;margin-top:14px">Manrope — Textos, precios y botones</p><p style="margin-top:20px">Máximo dos familias. Títulos en Fraunces Bold con interlineado 1.0–1.1; texto en Manrope 400/600; precios en Manrope 800.</p>`),
-  mp("Logotipo", `<p>Se conserva el logotipo original; no se rediseña. Versiones: sobre crema (preferida) y sobre placa crema cuando el fondo es oscuro.</p><div style="display:flex;gap:30px;margin-top:20px;align-items:center"><div style="background:${CR};border:1px solid #0002;padding:20px"><img class=logo src="${LOGO}" height=170></div><div style="background:${GD};padding:30px"><div style="background:${CR};padding:10px 18px"><img class=logo src="${LOGO}" height=120></div></div></div><p style="margin-top:20px">Margen de protección: la altura de la letra «D» alrededor. Tamaño mínimo: 24 mm impreso / 90 px en pantalla. <b>Pendiente:</b> archivo vectorial original (el actual es un recorte de captura).</p>`),
+  mp("Logotipo", `<p>Se conserva el logotipo original; no se rediseña. Versiones: sobre crema (preferida) y sobre placa crema cuando el fondo es oscuro.</p><div style="display:flex;gap:30px;margin-top:20px;align-items:center"><div style="background:${CR};border:1px solid #0002;padding:20px"><img class=logo src="${LOGO}" height=170></div><div style="background:${GD};padding:30px"><div style="background:${CR};padding:10px 18px"><img class=logo src="${LOGO}" height=120></div></div></div><p style="margin-top:20px">Margen de protección: la altura de la letra «D» alrededor. Tamaño mínimo: 24 mm impreso / 90 px en pantalla. <b>Pendiente:</b> archivo vectorial (SVG/AI/PDF); se usa el PNG original entregado por el cliente.</p>`),
   mp("Fotografía y diseño", `<ul style="padding-left:22px"><li>Fotografía real de platillos del establecimiento, cenital o a 45°, luz suave, fondos crema o verdes.</li><li>No usar imágenes de stock presentadas como propias.</li><li>Tarjetas: fondo blanco, borde superior naranja, esquinas rectas, sin sombras artificiales.</li><li>Botones: naranja sólido, texto blanco Manrope 700, altura mínima 44 px.</li><li>Publicaciones: 1080×1350, titular Fraunces con una palabra en naranja, logotipo arriba.</li></ul>`),
   mp("Reglas de comunicación y usos incorrectos", `<ul style="padding-left:22px"><li>Tono cercano, claro y positivo. Sin promesas médicas ni datos nutricionales no verificados.</li><li>Solo promociones y precios aprobados por el negocio.</li><li>Pedidos por WhatsApp sujetos a confirmación.</li></ul><p style="margin-top:18px"><b>Evitar:</b> deformar o recolorear el logotipo · fondos que reduzcan su contraste · más de dos tipografías · textos sobre fotos sin contraste · degradados y sombras decorativas · emojis como recurso visual principal.</p>`),
 ];
 await pdf(out("01_Identidad_Visual", "Mini_manual_identidad_D_Fit_House.pdf"), 1123, 794, man.join(""));
-fs.copyFileSync(path.join(A, "logo.png"), out("01_Identidad_Visual", "Logo_recorte_TEMPORAL_pedir_original.png"));
 await browser.close(); console.log("ok");

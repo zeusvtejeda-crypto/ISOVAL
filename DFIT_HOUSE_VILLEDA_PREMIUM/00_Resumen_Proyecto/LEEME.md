@@ -5,3 +5,8 @@
 **Pendiente de VILLEDA:** proyecto Supabase + variables, repo independiente `dfit-house-villeda`, Vercel y DNS (sin tocar otros subdominios), Search Console/GA4, regenerar QR definitivo con la URL activa y probarlo, validar JSON-LD, Lighthouse en producción, motion/drawer lateral, carga de fotos en el panel.
 **No existe aún:** URL pública, repositorio independiente, ZIP final aprobado por el cliente.
 Regenerar gráficos: `cd _src && npm i && node build.mjs`.
+
+## Actualización 2026-12-22
+- Logo original (PNG alta resolución) recibido del cliente: `01_Identidad_Visual/Logo_original_recibido_del_cliente.png`. Falta vectorial.
+- Menú impreso con foto en portada y página de Frappés (Pro/Fresa $55, Oreo $65 "desde"; Fresa tenía un cartel con $60 → confirmar; Vainilla promo verano sin precio → pendiente). Precios siguen por aprobar.
+- QR final: `05_Codigos_QR/QR_menu.*` → https://dfithouse.villeda.com.mx/menu?utm_source=qr… (decodificado OK). Solo abre cuando el CNAME `dfithouse` esté en el DNS; no imprimir antes de aprobar precios.

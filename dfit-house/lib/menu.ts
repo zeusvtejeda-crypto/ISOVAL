@@ -3,7 +3,7 @@ export type Variant = { label: string; price: number };
 export type Addon = { label: string; price: number };
 export type Item = {
   id: string; cat: string; name: string; desc: string;
-  price?: number; variants?: Variant[]; addons?: Addon[]; featured?: boolean; active?: boolean; soldOut?: boolean;
+  price?: number; variants?: Variant[]; addons?: Addon[]; featured?: boolean; active?: boolean; soldOut?: boolean; from?: boolean;
 };
 export const CATEGORIES = [
   { id: "desayunos", name: "Desayunos" },
@@ -11,6 +11,7 @@ export const CATEGORIES = [
   { id: "platillos", name: "Platillos House" },
   { id: "bowls", name: "Bowls" },
   { id: "ensaladas", name: "Ensaladas" },
+  { id: "bebidas", name: "Frappés" },
 ] as const;
 const prot = (r: number, p: number, s: number, a: number): Variant[] => [
   { label: "Res", price: r }, { label: "Pollo", price: p }, { label: "Salmón", price: s }, { label: "Atún", price: a },
@@ -35,6 +36,10 @@ export const ITEMS: Item[] = [
   { id: "fresh-tuna", cat: "platillos", name: "Fresh Tuna", price: 140, desc: "Ceviche de atún fresco, marinado en cítricos, acompañado de pepino, cebolla morada y notas frescas que resaltan cada bocado. Refrescante, ligero y lleno de sabor." },
   { id: "bowl-house", cat: "bowls", name: "Bowl House", featured: true, variants: prot(125, 120, 150, 140), desc: "Bowl completo con base a elegir de arroz o pasta, acompañado de verduras frescas y su respectiva porción de proteína. Una combinación balanceada, práctica y llena de sabor." },
   { id: "ensalada", cat: "ensaladas", name: "Ensalada", variants: prot(110, 110, 135, 130), desc: "Ensalada fresca con mix de hojas verdes, vegetales crujientes y una porción de proteína a elegir. Ligera, balanceada y llena de sabor natural en cada bocado." },
+  // Precios "desde" tomados de los carteles del cliente; confirmar tamaños y precio final (un cartel de Fresa decía $55 y otro $60). Vainilla (promo verano) sin precio: pendiente.
+  { id: "frappe-pro", cat: "bebidas", name: "Frappé Pro", price: 55, from: true, desc: "Frappé con proteína, sabor café y cacao. Proteína · Energía · Rendimiento." },
+  { id: "frappe-fresa", cat: "bebidas", name: "Frappé Fresa", price: 55, from: true, desc: "Frappé de fresa con proteína. Proteína · Energía · Rendimiento." },
+  { id: "frappe-oreo", cat: "bebidas", name: "Frappé Oreo", price: 65, from: true, desc: "Frappé sabor galleta Oreo con proteína. Proteína · Energía · Rendimiento." },
 ];
 export const fromPrice = (i: Item) => i.price ?? Math.min(...(i.variants ?? []).map(v => v.price));
 export const mxn = (n: number) => n.toLocaleString("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });

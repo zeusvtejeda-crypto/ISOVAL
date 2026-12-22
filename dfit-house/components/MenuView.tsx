@@ -10,7 +10,7 @@ function Card({ it, onOpen }: { it: Item; onOpen: (i: Item) => void }) {
     <article className="card">
       <h3 className="serif">{it.name}</h3>
       <p>{it.desc}</p>
-      <div className="row"><span className="price">{multi && "Desde "}{mxn(fromPrice(it))}</span>
+      <div className="row"><span className="price">{(multi || it.from) && "Desde "}{mxn(fromPrice(it))}</span>
         {it.soldOut ? <span className="note warn">Agotado</span> : <button className="btn btn-o sm" onClick={() => onOpen(it)} aria-label={`Elegir ${it.name}`}>Elegir</button>}</div>
     </article>
   );
