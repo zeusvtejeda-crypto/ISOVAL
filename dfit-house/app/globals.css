@@ -47,3 +47,4 @@ form label{display:block;margin:12px 0;font-weight:600}form input,form select,fo
 @media(max-width:760px){.burger{display:block}.hdr .btn{order:2}.nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:var(--cr);padding:20px;gap:14px;border-bottom:1px solid #0002;transform:translateY(-130%);transition:transform .3s;margin:0}.nav.open{transform:none}.hdr{gap:8px}.hdr .brand{margin-right:auto}.burger{margin-left:0}.lines li{grid-template-columns:1fr auto}.ovl{align-items:flex-end}.hero{padding:48px 0}}
 @media(min-width:761px){.ovl{align-items:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.adm .card{margin:14px 0}.adm .row{margin:6px 0}

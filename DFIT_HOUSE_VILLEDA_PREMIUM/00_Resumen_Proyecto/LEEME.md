@@ -1,0 +1,7 @@
+# D Fit House × VILLEDA — estado al 2026-12-22
+**Hecho:** sitio (inicio, menú con búsqueda/filtros/variantes/complementos, carrito persistente, pedido por WhatsApp, nosotros, ubicación, privacidad, 404, favicon, sitemap, robots, JSON-LD) · panel /admin · menú impreso (PDF digital, PDF con sangrado 3 mm, PNG, versión WhatsApp, editable) · QR (PNG/SVG/PDF) · tarjeta de mesa 10×15, cartel A4, sticker 7×7, pantalla 1920×1080, cartel nuevo menú, tarjeta digital · 10 posts, 5 historias, carrusel (5), 4 portadas destacadas, portada Facebook, bios y textos · mini manual de identidad.
+**Todo lo visual está en BORRADOR:** precios sin aprobar, sin fotografías reales, logo = recorte de captura de Instagram, QR apunta a una URL aún no publicada.
+**Pendiente del cliente:** precios aprobados, WhatsApp autorizado, dirección y horarios, menú de bebidas, fotografías reales, logo original vectorial, promociones aprobadas, historia del negocio, responsable legal del aviso de privacidad, imprenta (medidas/sangrado/perfil de color).
+**Pendiente de VILLEDA:** proyecto Supabase + variables, repo independiente `dfit-house-villeda`, Vercel y DNS (sin tocar otros subdominios), Search Console/GA4, regenerar QR definitivo con la URL activa y probarlo, validar JSON-LD, Lighthouse en producción, motion/drawer lateral, carga de fotos en el panel.
+**No existe aún:** URL pública, repositorio independiente, ZIP final aprobado por el cliente.
+Regenerar gráficos: `cd _src && npm i && node build.mjs`.

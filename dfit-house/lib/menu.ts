@@ -3,7 +3,7 @@ export type Variant = { label: string; price: number };
 export type Addon = { label: string; price: number };
 export type Item = {
   id: string; cat: string; name: string; desc: string;
-  price?: number; variants?: Variant[]; addons?: Addon[]; featured?: boolean;
+  price?: number; variants?: Variant[]; addons?: Addon[]; featured?: boolean; active?: boolean; soldOut?: boolean;
 };
 export const CATEGORIES = [
   { id: "desayunos", name: "Desayunos" },

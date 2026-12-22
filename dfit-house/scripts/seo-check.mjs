@@ -1,9 +1,8 @@
-import fs from "node:fs"; import path from "node:path";
-const root = ".next/server/app"; let bad = 0;
-const pages = { "index.html": "/", "menu.html": "/menu", "nosotros.html": "/nosotros", "ubicacion.html": "/ubicacion", "privacidad.html": "/privacidad" };
-for (const [f, route] of Object.entries(pages)) {
-  const p = path.join(root, f); if (!fs.existsSync(p)) { console.log("FALTA", f); bad++; continue; }
-  const h = fs.readFileSync(p, "utf8");
+const base = process.argv[2] ?? "http://localhost:3000"; let bad = 0;
+const pages = { a: "/", b: "/menu", c: "/nosotros", d: "/ubicacion", e: "/privacidad" };
+for (const route of Object.values(pages)) {
+  const r = await fetch(base + route); if (!r.ok) { console.log("HTTP", r.status, route); bad++; continue; }
+  const h = await r.text();
   const t = (h.match(/<title>([^<]*)/) || [])[1] || ""; const d = (h.match(/<meta name="description" content="([^"]*)/) || [])[1] || "";
   const h1 = (h.match(/<h1[ >]/g) || []).length;
   const errs = [];

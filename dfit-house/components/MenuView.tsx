@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { CATEGORIES, ITEMS, fromPrice, mxn, type Item } from "@/lib/menu";
+import { CATEGORIES, fromPrice, mxn, type Item } from "@/lib/menu";
 import { useCart } from "./Cart";
 import Link from "next/link";
 
@@ -11,7 +11,7 @@ function Card({ it, onOpen }: { it: Item; onOpen: (i: Item) => void }) {
       <h3 className="serif">{it.name}</h3>
       <p>{it.desc}</p>
       <div className="row"><span className="price">{multi && "Desde "}{mxn(fromPrice(it))}</span>
-        <button className="btn btn-o sm" onClick={() => onOpen(it)} aria-label={`Elegir ${it.name}`}>Elegir</button></div>
+        {it.soldOut ? <span className="note warn">Agotado</span> : <button className="btn btn-o sm" onClick={() => onOpen(it)} aria-label={`Elegir ${it.name}`}>Elegir</button>}</div>
     </article>
   );
 }
@@ -38,17 +38,18 @@ function Sheet({ it, close }: { it: Item; close: () => void }) {
     </div>
   );
 }
-export default function MenuView({ initial = "todo" }: { initial?: string }) {
+export default function MenuView({ initial = "todo", items = [], order = [] }: { initial?: string; items?: Item[]; order?: string[] }) {
   const [cat, setCat] = useState(initial); const [q, setQ] = useState(""); const [sel, setSel] = useState<Item | null>(null);
   const { count } = useCart();
-  const list = useMemo(() => ITEMS.filter(i => (cat === "todo" || i.cat === cat) && (i.name + " " + i.desc).toLowerCase().includes(q.trim().toLowerCase())), [cat, q]);
+  const cats = (order.length ? order : CATEGORIES.map(c => c.id)).map(id => CATEGORIES.find(c => c.id === id)).filter(Boolean) as { id: string; name: string }[];
+  const list = useMemo(() => items.filter(i => (cat === "todo" || i.cat === cat) && (i.name + " " + i.desc).toLowerCase().includes(q.trim().toLowerCase())), [cat, q, items]);
   return (
     <>
       <div className="tools">
         <label className="sr" htmlFor="q">Buscar platillo</label>
         <input id="q" type="search" placeholder="Buscar platillo…" value={q} onChange={e => setQ(e.target.value)} />
         <div className="tabs" role="tablist" aria-label="Categorías">
-          {[{ id: "todo", name: "Todo" }, ...CATEGORIES].map(c => <button key={c.id} role="tab" aria-selected={cat === c.id} className={cat === c.id ? "on" : ""} onClick={() => setCat(c.id)}>{c.name}</button>)}
+          {[{ id: "todo", name: "Todo" }, ...cats].map(c => <button key={c.id} role="tab" aria-selected={cat === c.id} className={cat === c.id ? "on" : ""} onClick={() => setCat(c.id)}>{c.name}</button>)}
         </div>
       </div>
       <div className="grid">{list.map(i => <Card key={i.id} it={i} onOpen={setSel} />)}</div>

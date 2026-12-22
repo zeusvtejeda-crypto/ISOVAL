@@ -1,13 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CATEGORIES, ITEMS, fromPrice, mxn } from "@/lib/menu";
+import { CATEGORIES, fromPrice, mxn } from "@/lib/menu";
+import { getData, visible } from "@/lib/store";
 import { SITE } from "@/lib/site";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 const ld = { "@context": "https://schema.org", "@type": "Restaurant", name: "D Fit House", url: SITE.url, logo: `${SITE.url}/img/logo.png`,
   hasMenu: `${SITE.url}/menu`, servesCuisine: "Comida saludable", sameAs: [SITE.instagram],
   address: { "@type": "PostalAddress", addressLocality: "Tepic", addressRegion: "Nayarit", addressCountry: "MX" } };
-export default function Home() {
-  const feat = ITEMS.filter(i => i.featured);
+export const dynamic = "force-dynamic";
+export default async function Home() {
+  const d = await getData(); const feat = visible(d).filter(i => i.featured);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
