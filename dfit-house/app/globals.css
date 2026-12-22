@@ -92,3 +92,7 @@ form label{display:block;margin:12px 0;font-weight:600}form input,form select,fo
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hero-bg{transform:none!important}}
 .hero-in{width:100%}
 @media(max-width:760px){.ph.tx{aspect-ratio:16/6}.ph.tx span{font-size:3rem}}
+
+.hr{margin:0;font-size:.9rem;opacity:.85}.hrs{list-style:none;padding:0;margin:0 0 18px}.hrs li{padding:6px 0;border-bottom:1px solid #14201c1a}
+.chips{list-style:none;padding:0;margin:18px 0 22px;display:flex;flex-wrap:wrap;gap:8px}.chips li{border:1px solid #ffffff44;border-radius:99px;padding:6px 14px;font-size:.85rem;color:var(--sa)}
+.prose h2{font-size:1.5rem;margin:22px 0 6px}

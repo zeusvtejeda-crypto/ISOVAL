@@ -16,7 +16,9 @@ export async function getData(): Promise<Data> {
       raw = (await r.json())?.data ?? undefined;
     } else if (process.env.NODE_ENV !== "production") raw = JSON.parse(await fs.readFile(FILE, "utf8"));
     if (raw?.items) d.items = raw.items.map(i => ({ ...i, img: i.img ?? ITEMS.find(x => x.id === i.id)?.img, alt: i.alt ?? ITEMS.find(x => x.id === i.id)?.alt }));
+    if (raw?.items) { const ids = new Set(d.items.map(i => i.id)); d.items.push(...ITEMS.filter(i => !ids.has(i.id))); }
     if (raw?.settings) d.settings = { ...d.settings, ...raw.settings };
+    d.settings.catOrder = [...d.settings.catOrder.filter(c => CATEGORIES.some(x => x.id === c)), ...CATEGORIES.map(c => c.id).filter(c => !d.settings.catOrder.includes(c))];
   } catch {}
   return d;
 }
