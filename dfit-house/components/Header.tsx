@@ -10,7 +10,7 @@ export default function Header() {
   const nav = [["/", "Inicio"], ["/menu", "Menú"], ["/nosotros", "Nosotros"], ["/ubicacion", "Ubicación"]];
   return (
     <header className={"hdr" + (small ? " small" : "")}>
-      <Link href="/" className="brand" aria-label="D Fit House, inicio"><Image src="/img/logo.png" alt="D Fit House" width={505} height={435} priority /></Link>
+      <Link href="/" className="brand" aria-label="D Fit House, inicio"><Image src="/img/logo.png" alt="D Fit House" width={176} height={152} priority /></Link>
       <nav className={"nav" + (open ? " open" : "")} aria-label="Principal">
         {nav.map(([h, t]) => <Link key={h} href={h} onClick={() => setOpen(false)}>{t}</Link>)}
       </nav>

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "D Fit House | Comida saludable y desayunos en Tepic",
   description: "Descubre el menú de D Fit House en Tepic: desayunos, bowls, ensaladas y platillos con opciones de proteína. Consulta los precios y realiza tu pedido por WhatsApp.",
   alternates: { canonical: "/" },
+  icons: { icon: "/img/logo.png" },
   robots: SITE.live ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: { type: "website", locale: "es_MX", siteName: "D Fit House", title: "D Fit House | Comida saludable y desayunos en Tepic", url: SITE.url, images: ["/img/logo.png"] },
   twitter: { card: "summary", title: "D Fit House | Tepic" },
