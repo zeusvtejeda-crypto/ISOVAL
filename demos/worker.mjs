@@ -20,6 +20,6 @@ if(M[p+"/index.html"])return new Response(null,{status:301,headers:{...H,Locatio
 if(p==="/robots.txt")return new Response("User-agent: *\\nAllow: /\\n",{headers:{...H,"Content-Type":"text/plain"}});
 if(p.endsWith("/"))p+="index.html";const m=M[p];
 if(!m)return new Response("404",{status:404,headers:H});
-return new Response(r.method==="HEAD"?null:F[m[0]],{headers:{...H,"Content-Type":m[1],"Cache-Control":p.endsWith(".woff2")?"public, max-age=31536000, immutable":"public, max-age=300"}})}}`;
+return new Response(r.method==="HEAD"?null:F[m[0]],{headers:{...H,"Content-Type":m[1],"Cache-Control":p.endsWith(".woff2")?"public, max-age=31536000, immutable":"public, max-age=300, no-transform"}})}}`;
   return { main, files };
 };
