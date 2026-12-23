@@ -1,2 +1,5 @@
 imgs/*.png
 .wrangler/
+
+# Métricas y prospectos de Ads Factory: privados
+ads-factory/resultados/

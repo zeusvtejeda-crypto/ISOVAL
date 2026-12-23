@@ -95,3 +95,16 @@ export async function hit(key, max) {
   // primera inserción deja n=0, así que n cuenta los usos previos
   return r[0].n < max;
 }
+
+/* ── Ads Factory: módulo interno, solo para los correos de ADS_OWNER_EMAILS (separados por coma) ── */
+export function adsEmail(email) {
+  const ok = String(process.env.ADS_OWNER_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+  return ok.includes(String(email || '').toLowerCase());
+}
+export async function adsOwner(req) {
+  const uid = session(req);
+  if (!uid || !sql) return null;
+  await ensureSchema();
+  const u = await sql`SELECT id, email FROM vos_users WHERE id = ${uid}`;
+  return u.length && adsEmail(u[0].email) ? u[0].id : null;
+}

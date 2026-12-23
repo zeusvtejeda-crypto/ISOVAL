@@ -18,11 +18,16 @@ Sistema administrativo demo (agenda, ventas, clientes, gastos y reportes) para m
 - **Cuenta en la nube** (Ajustes): registro e inicio de sesión con correo y contraseña (scrypt), cookie de sesión httpOnly firmada, datos por usuario y rubro con control de versión (`rev`) para no pisar cambios de otro dispositivo, eliminar cuenta.
 - **VILLEDA AI**: chat con Google Gemini (`gemini-flash-latest`, configurable con `GEMINI_MODEL`; respuesta en streaming). El navegador manda un resumen de los datos (totales, conceptos, gastos, agenda, clientes frecuentes y alertas), nunca la clave. Límite diario: 10 consultas sin cuenta, 100 con cuenta.
 
+## Ads Factory (módulo interno)
+Investigación, campañas, creativos, aprobaciones, resultados y prospectos por cliente. En la versión publicada solo lo ve una cuenta incluida en `ADS_OWNER_EMAILS`; en local está abierto. Guía: `../docs/ADS-FACTORY.md`. Pruebas: `npm test`.
+
 ## Backend (Vercel Functions, carpeta `api/`)
 | Endpoint | Qué hace |
 |---|---|
 | `GET/POST api/session` | Estado de servicios, registro, login, logout, eliminar cuenta |
 | `GET/PUT api/data` | Leer y guardar los datos de un rubro (409 si hay una versión más nueva) |
+| `GET api/meta` | Métricas de Meta Ads, solo lectura (cuentas autorizadas) |
+| `POST api/ads-ai` | Conceptos publicitarios con Gemini (cuentas autorizadas) |
 | `POST api/ai` | Pregunta a Gemini, respuesta por SSE |
 
 Tablas (se crean solas): `vos_users`, `vos_data`, `vos_limits`.

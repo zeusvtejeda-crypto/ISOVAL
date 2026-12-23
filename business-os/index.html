@@ -466,6 +466,9 @@ tbody tr:last-child td{border-bottom:0}
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="config.js"></script>
+<script src="ads/brands.js"></script>
+<script src="ads/engine.js"></script>
+<script src="ads/ui.js"></script>
 <script>
 (function(){
 'use strict';
@@ -540,6 +543,7 @@ building:'<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4
 plug:'<path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
 send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
 clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ads:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
 team:'<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>'
 };
 var ic=function(n,c){return '<svg class="ico'+(c?' '+c:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(I[n]||'')+'</svg>'};
@@ -631,13 +635,16 @@ function periodo(p){
 function vPrev(pr){var vs=ventasDe(pr.pa,pr.pb);return pr.cut?vs.filter(function(v){return v.hora<=pr.cut}):vs}
 
 /* ═════════ estado de la interfaz ═════════ */
-var TABS=['inicio','agenda','vender','clientes','gastos','reportes','ajustes'];
-var GROUPS=[['Operación',['inicio','agenda','vender','clientes']],['Finanzas',['gastos','reportes']],['Sistema',['ajustes']]];
+var TABS=['inicio','agenda','vender','clientes','gastos','reportes','ads','ajustes'];
+var GROUPS=[['Operación',['inicio','agenda','vender','clientes']],['Finanzas',['gastos','reportes']],['Agencia',['ads']],['Sistema',['ajustes']]];
 var S={tab:TABS.indexOf(location.hash.slice(1))>-1?location.hash.slice(1):'inicio',dia:today(),cart:[],cartCli:'',cartStaff:'',pago:'Efectivo',desc:0,citaCobro:null,q:'',fcat:'todo',mes:today().slice(0,7),per:ls('vos:per')||'30d',edit:false,dt:{},seg:{},enter:false};
 if(!PER[S.per])S.per='30d';
-function label(t){var x=T();return {inicio:'Inicio',agenda:x.agenda,vender:'Vender',clientes:x.clientes,gastos:'Gastos',reportes:'Reportes',ajustes:'Ajustes'}[t]}
+function label(t){var x=T();return {inicio:'Inicio',agenda:x.agenda,vender:'Vender',clientes:x.clientes,gastos:'Gastos',reportes:'Reportes',ads:'Ads Factory',ajustes:'Ajustes'}[t]}
 
 /* ═════════ shell ═════════ */
+/* Ads Factory es interno: en la versión publicada solo aparece con una cuenta autorizada (ADS_OWNER_EMAILS). */
+function adsOff(){if(!CLOUD.ads)return;CLOUD.ads=false;if(S.tab==='ads'&&!adsOn())S.tab='inicio';shell();render()}
+function adsOn(){return !!CLOUD&&CLOUD.ads||!HTTP||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}
 function bizColor(){return DB.cfg.color||P[RK].color}
 function avatar(c,n){return '<span class="av" aria-hidden="true" style="background:linear-gradient(145deg,'+esc(c)+','+esc(c)+'b3)">'+esc((n||'B').trim().charAt(0).toUpperCase())+'</span>'}
 function shell(){
@@ -645,7 +652,7 @@ function shell(){
   $('#biz').dataset.tip=DB.cfg.nombre;
   $('#qa').innerHTML=ic('plus')+'<span>Nueva venta</span>';
   var h='<span class="ind" id="ind" aria-hidden="true"></span>';
-  GROUPS.forEach(function(g){h+='<div class="grp" aria-hidden="true">'+g[0]+'</div>';g[1].forEach(function(t){h+='<button data-t="'+t+'" data-tip="'+esc(label(t))+'" aria-label="'+esc(label(t))+'">'+ic(t)+'<span class="lbl">'+esc(label(t))+'</span></button>'})});
+  GROUPS.forEach(function(g){if(g[1][0]==='ads'&&!adsOn())return;h+='<div class="grp" aria-hidden="true">'+g[0]+'</div>';g[1].forEach(function(t){h+='<button data-t="'+t+'" data-tip="'+esc(label(t))+'" aria-label="'+esc(label(t))+'">'+ic(t)+'<span class="lbl">'+esc(label(t))+'</span></button>'})});
   $('#nav').innerHTML=h;
   $('#aiS').innerHTML=ic('ai')+'<span class="lbl">VILLEDA AI</span>';
   $('#dock').innerHTML='<span class="ind" aria-hidden="true"></span>'+['inicio','agenda','vender','clientes'].map(function(t){return '<button data-t="'+t+'">'+ic(t)+'<span>'+esc(label(t))+'</span></button>'}).join('')+'<button data-more aria-label="Más opciones">'+ic('more')+'<span>Más</span></button>';
@@ -1157,7 +1164,7 @@ function bizMenu(anchor){dropdown(anchor,'<div class="h">Rubro de la demo</div>'
 
 /* ═════════ hoja "Más" (iPhone) ═════════ */
 function sheetMas(){modal('<h2>Más</h2><p class="sub">'+esc(DB.cfg.nombre)+'</p><div style="margin-top:10px">'+
-  [['gastos','Gastos'],['reportes','Reportes'],['ajustes','Ajustes']].map(function(o){return '<div class="li click" data-mgo="'+o[0]+'" tabindex="0" role="button"><span class="ic info">'+ic(o[0],'s')+'</span><div class="mm"><b>'+o[1]+'</b></div>'+ic('right','s')+'</div>'}).join('')+
+  [['gastos','Gastos'],['reportes','Reportes']].concat(adsOn()?[['ads','Ads Factory']]:[],[['ajustes','Ajustes']]).map(function(o){return '<div class="li click" data-mgo="'+o[0]+'" tabindex="0" role="button"><span class="ic info">'+ic(o[0],'s')+'</span><div class="mm"><b>'+o[1]+'</b></div>'+ic('right','s')+'</div>'}).join('')+
   '<div class="li click" data-mai tabindex="0" role="button"><span class="ic info">'+ic('ai','s')+'</span><div class="mm"><b>VILLEDA AI</b><span>Asistente empresarial</span></div>'+ic('right','s')+'</div>'+
   '<div class="li click" data-mal tabindex="0" role="button"><span class="ic warn">'+ic('bell','s')+'</span><div class="mm"><b>Alertas</b></div>'+ic('right','s')+'</div>'+
   '</div><label class="f" for="mrk">Rubro</label><select id="mrk">'+Object.keys(P).map(function(k){return '<option value="'+k+'"'+(k===RK?' selected':'')+'>'+esc(P[k].rubro)+'</option>'}).join('')+'</select><label class="f">Tema</label>'+seg('mth',[['dark','Oscuro'],['light','Claro'],['auto','Auto']],document.documentElement.dataset.theme),
@@ -1170,7 +1177,7 @@ function sheetMas(){modal('<h2>Más</h2><p class="sub">'+esc(DB.cfg.nombre)+'</p
 function notifPanel(){var al=alertas();drawer('Alertas','<span class="ic warn" style="width:34px;height:34px;border-radius:11px">'+ic('bell')+'</span>',al.length?al.map(alertLi).join(''):emptyS('check','Sin alertas','Todo en orden por ahora.'),'<p class="note">Calculadas en este momento con tus ventas, '+plural(T().unidad)+', '+T().clientes.toLowerCase()+' y gastos.</p>',function(d){bindAl(d,function(){closeOv(d)})})}
 
 /* ═════════ nube: cuenta y sincronización (Postgres vía /api) ═════════ */
-var CLOUD={api:false,db:false,ai:false,user:null,rev:{},st:'off',timer:null,busy:false,q:{},retry:null};
+var CLOUD={api:false,db:false,ai:false,ads:false,user:null,rev:{},st:'off',timer:null,busy:false,q:{},retry:null};
 var HTTP=/^https?:$/.test(location.protocol);
 function api(path,opt){opt=opt||{};var o={method:opt.method||'GET',credentials:'same-origin',headers:{}};if(opt.body!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(opt.body)}
   return fetch('api/'+path,o).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._s=r.status;return j})})}
@@ -1179,7 +1186,7 @@ function pillHTML(){
   return DB.demo?' <span class="pill-demo" title="Datos de ejemplo">DEMO</span>':''}
 function setSt(s){CLOUD.st=s;var c=$('#crumb .pill-demo'),tmp=document.createElement('div');tmp.innerHTML=pillHTML();var n=tmp.firstElementChild;if(c&&n)c.replaceWith(n);else if(n)$('#crumb').appendChild(n);else if(c)c.remove()}
 function dirtyKey(rk){return 'vos:dirty:'+rk}
-function cloudInit(){if(!HTTP)return;api('session').then(function(j){if(j._s!==200)return;CLOUD.api=true;CLOUD.db=!!j.db;CLOUD.ai=!!j.ai;CLOUD.user=j.user||null;
+function cloudInit(){if(!HTTP)return;api('session').then(function(j){if(j._s!==200)return;CLOUD.api=true;CLOUD.db=!!j.db;CLOUD.ai=!!j.ai;CLOUD.user=j.user||null;CLOUD.ads=!!j.ads;if(CLOUD.ads)shell();if(S.tab==='ads')render();
   if(CLOUD.user)cloudPull(RK);if(S.tab==='ajustes')render()}).catch(function(){})}
 function cloudPush(){if(!CLOUD.user)return;CLOUD.q[RK]=DB;ls(dirtyKey(RK),'1');clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(doPush,700)}
 function cloudFlush(){if(CLOUD.timer){clearTimeout(CLOUD.timer);CLOUD.timer=null;doPush()}}
@@ -1189,7 +1196,7 @@ function doPush(){
   api('data',{method:'PUT',body:{rubro:rk,rev:CLOUD.rev[rk]||0,data:data}}).then(function(j){
     if(j._s===200){CLOUD.rev[rk]=j.rev;if(!CLOUD.q[rk])try{localStorage.removeItem(dirtyKey(rk))}catch(e){}setSt('ok')}
     else if(j._s===409){CLOUD.rev[rk]=j.rev;if(j.data){ls('vos:'+rk+':db',JSON.stringify(j.data));try{localStorage.removeItem(dirtyKey(rk))}catch(e){}if(rk===RK){DB=j.data;shell();render()}toast('Había cambios más nuevos desde otro dispositivo; se cargaron esos.','info')}setSt('ok')}
-    else if(j._s===401){CLOUD.user=null;setSt('off');toast('Tu sesión terminó. Vuelve a iniciar sesión para sincronizar.','bad')}
+    else if(j._s===401){CLOUD.user=null;adsOff();setSt('off');toast('Tu sesión terminó. Vuelve a iniciar sesión para sincronizar.','bad')}
     else{CLOUD.q[rk]=CLOUD.q[rk]||data;setSt('err');if(j._s!==413)retryLater();toast(j.error||'No se pudo guardar en la nube','bad')}
   }).catch(function(){CLOUD.q[rk]=CLOUD.q[rk]||data;setSt('err');retryLater()}).then(function(){CLOUD.busy=false;if(CLOUD.st!=='err'&&Object.keys(CLOUD.q).length)doPush()})}
 function retryLater(){clearTimeout(CLOUD.retry);CLOUD.retry=setTimeout(doPush,15000)}
@@ -1203,7 +1210,7 @@ function cloudPull(rk,fresh){setSt('sync');return api('data?rubro='+encodeURICom
     else if(!same&&fresh&&!DB.demo)useServer=confirm('Ya tienes datos de '+P[rk].rubro+' en la nube.\n\nAceptar: usar los de la nube en este dispositivo.\nCancelar: subir los de este dispositivo y reemplazar los de la nube.');
     if(useServer){if(!same){DB=j.data;ls(key(),JSON.stringify(DB));shell();render()}setSt('ok')}else cloudPush()}
   else if(j._s===404){CLOUD.rev[rk]=0;cloudPush()}
-  else if(j._s===401){CLOUD.user=null;setSt('off')}
+  else if(j._s===401){CLOUD.user=null;adsOff();setSt('off')}
   else setSt('err')}).catch(function(){setSt('err')})}
 function cloudCard(){
   var t='Cuenta en la nube';
@@ -1218,13 +1225,13 @@ function bindCloud(m){
   $$('[data-seg="cmode"] button',m).forEach(function(b){b.onclick=function(){S.cmode=b.dataset.v;render()}});
   var f=$('#cform',m);if(f)f.onsubmit=function(e){e.preventDefault();var btn=$('button[type=submit]',f);btn.disabled=true;
     api('session',{method:'POST',body:{action:S.cmode==='signup'?'signup':'login',email:$('#cem',f).value,password:$('#cpw',f).value,name:$('#cnm',f)?$('#cnm',f).value:''}}).then(function(j){
-      if(j._s===200&&j.user){CLOUD.user=j.user;CLOUD.ai=!!j.ai;CLOUD.rev={};toast(S.cmode==='signup'?'Cuenta creada':'Sesión iniciada');render();cloudPull(RK,true)}
+      if(j._s===200&&j.user){CLOUD.user=j.user;CLOUD.ai=!!j.ai;CLOUD.ads=!!j.ads;shell();CLOUD.rev={};toast(S.cmode==='signup'?'Cuenta creada':'Sesión iniciada');render();cloudPull(RK,true)}
       else{btn.disabled=false;toast(j.error||'No se pudo completar','bad')}}).catch(function(){btn.disabled=false;toast('Sin conexión con el servidor','bad')})};
   var c;
   if(c=$('#csync',m))c.onclick=function(){if(Object.keys(CLOUD.q).length)doPush();else cloudPull(RK)};
-  if(c=$('#cout',m))c.onclick=function(){cloudFlush();api('session',{method:'POST',body:{action:'logout'}}).then(function(){CLOUD.user=null;CLOUD.rev={};CLOUD.q={};setSt('off');render();toast('Sesión cerrada. Los datos siguen en este dispositivo.','info')})};
+  if(c=$('#cout',m))c.onclick=function(){cloudFlush();api('session',{method:'POST',body:{action:'logout'}}).then(function(){CLOUD.user=null;adsOff();CLOUD.rev={};CLOUD.q={};setSt('off');render();toast('Sesión cerrada. Los datos siguen en este dispositivo.','info')})};
   if(c=$('#cdel',m))c.onclick=function(){var pw=prompt('Para eliminar tu cuenta y todos sus datos en la nube, escribe tu contraseña. Los datos de este dispositivo se conservan.');if(!pw)return;
-    api('session',{method:'POST',body:{action:'delete',password:pw}}).then(function(j){if(j._s===200){CLOUD.user=null;CLOUD.rev={};CLOUD.q={};setSt('off');render();toast('Cuenta eliminada','info')}else toast(j.error||'No se pudo eliminar','bad')})};
+    api('session',{method:'POST',body:{action:'delete',password:pw}}).then(function(j){if(j._s===200){CLOUD.user=null;adsOff();CLOUD.rev={};CLOUD.q={};setSt('off');render();toast('Cuenta eliminada','info')}else toast(j.error||'No se pudo eliminar','bad')})};
 }
 
 /* ═════════ VILLEDA AI (Gemini vía /api/ai; la clave vive solo en el servidor) ═════════ */
@@ -1297,7 +1304,7 @@ function palette(){
   ov.addEventListener('click',function(e){if(e.target===ov)close()});
   var inp=$('#pq',ov),ul=$('#pl',ov),items=[],sel=0;
   var acts=function(){var L=[];
-    TABS.forEach(function(t){L.push({g:'Ir a',i:t,t:label(t),k:'ir abrir modulo',f:function(){go(t)}})});
+    TABS.forEach(function(t){if(t==='ads'&&!adsOn())return;L.push({g:'Ir a',i:t,t:label(t),k:'ir abrir modulo',f:function(){go(t)}})});
     L.push({g:'Acciones',i:'vender',t:'Nueva venta',s:'Punto de venta',k:'cobrar ticket',f:function(){go('vender')}});
     L.push({g:'Acciones',i:'agenda',t:'Nueva '+x.unidad,k:'agendar cita reservar',f:function(){modalCita(null)}});
     L.push({g:'Acciones',i:'userplus',t:'Nuevo '+x.cliente,k:'cliente alta',f:function(){modalCli(null)}});
@@ -1329,6 +1336,7 @@ function palette(){
 }
 
 /* ═════════ arranque ═════════ */
+var ADS=window.VADS_UI({$:$,$$:$$,esc:esc,ic:ic,ls:ls,lj:lj,vh:vh,card:card,emptyS:emptyS,modal:modal,toast:toast,render:render,api:api,csv:csv,dl:dl,today:today,addDays:addDays,fd:fd,fmes:fmes,cap:cap,uid:uid,hbars:hbars,cloud:function(){return CLOUD},on:adsOn});V.ads=ADS.view;A.ads=ADS.bind;
 loadDB();shell();thBtn();render({enter:true,count:true});cloudInit();
 $('#biz').onclick=function(){bizMenu(this)};
 $('#qa').onclick=function(){go('vender')};

@@ -1,5 +1,5 @@
 // GET: estado de servicios y usuario actual. POST: {action: signup|login|logout, email, password, name}
-import { sql, ensureSchema, send, jsonOnly, ip, hashPass, checkPass, setSession, clearSession, session, hit } from './_lib.js';
+import { sql, ensureSchema, send, jsonOnly, ip, hashPass, checkPass, setSession, clearSession, session, hit, adsEmail } from './_lib.js';
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
@@ -11,7 +11,7 @@ export default async function handler(req, res) {
       if (!uid || !services.db) return send(res, 200, { ...services, user: null });
       await ensureSchema();
       const u = await sql`SELECT id, email, name FROM vos_users WHERE id = ${uid}`;
-      return send(res, 200, { ...services, user: u[0] || null });
+      return send(res, 200, { ...services, user: u[0] || null, ads: adsEmail(u[0]?.email) });
     }
     if (req.method !== 'POST' || !jsonOnly(req)) return send(res, 405, { error: 'Método no permitido' });
     const { action } = req.body || {};
@@ -40,14 +40,14 @@ export default async function handler(req, res) {
         ON CONFLICT (email) DO NOTHING RETURNING id, email, name`;
       if (!r.length) return send(res, 409, { error: 'Ese correo ya tiene cuenta. Inicia sesión.' });
       setSession(res, r[0].id);
-      return send(res, 200, { ...services, user: r[0] });
+      return send(res, 200, { ...services, user: r[0], ads: adsEmail(r[0].email) });
     }
     if (action === 'login') {
       if (!(await hit('login:' + ip(req), 30))) return send(res, 429, { error: 'Demasiados intentos. Intenta mañana.' });
       const r = await sql`SELECT id, email, name, pass_hash FROM vos_users WHERE email = ${email}`;
       if (!r.length || !(await checkPass(pass, r[0].pass_hash))) return send(res, 401, { error: 'Correo o contraseña incorrectos' });
       setSession(res, r[0].id);
-      return send(res, 200, { ...services, user: { id: r[0].id, email: r[0].email, name: r[0].name } });
+      return send(res, 200, { ...services, user: { id: r[0].id, email: r[0].email, name: r[0].name }, ads: adsEmail(r[0].email) });
     }
     return send(res, 400, { error: 'Acción no válida' });
   } catch (e) {
