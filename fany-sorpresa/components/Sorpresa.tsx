@@ -45,7 +45,7 @@ const GIFTS: { title: string; text: string; anim: "lid" | "pop" | "flip"; icon: 
 ];
 
 const CARTA = [
-  { t: "Fany:", c: "font-serif text-2xl text-[#8a5a5f] mb-4" },
+  { t: "Fany:", c: "font-script text-4xl text-[#8d4f5c] mb-3" },
   {
     t: "Aunque no hemos tenido tantas oportunidades de conocernos como me gustaría, quería tomarme un momento para reconocer lo increíble que lo estás haciendo.",
     c: "mb-4",
@@ -60,7 +60,7 @@ const CARTA = [
   },
   { t: "Sigue brillando, futura nutrióloga. ❤️", c: "mb-6 italic" },
   { t: "Con cariño,", c: "" },
-  { t: "Zeus.", c: "font-serif text-xl text-[#b08d5b]" },
+  { t: "Zeus.", c: "font-script text-4xl text-[#a98149]" },
 ];
 
 /* ---------- Helpers ---------- */
@@ -246,6 +246,53 @@ function Particles({
   );
 }
 
+/* ---------- Adornos ---------- */
+function Flower({ x, y, r = 14, fill = "#eec0c4" }: { x: number; y: number; r?: number; fill?: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {[0, 72, 144, 216, 288].map((a) => (
+        <ellipse key={a} cx="0" cy={-r * 0.72} rx={r * 0.55} ry={r * 0.72} fill={fill} opacity="0.85" transform={`rotate(${a})`} />
+      ))}
+      <circle r={r * 0.38} fill="#d9b57f" />
+      <circle r={r * 0.16} fill="#fff6ea" />
+    </g>
+  );
+}
+
+function Corner({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 160 160" className={`pointer-events-none fixed z-[1] h-32 w-32 sm:h-44 sm:w-44 ${className}`} aria-hidden>
+      <path d="M0 18C50 22 96 44 150 8M18 0C24 54 44 98 8 150" fill="none" stroke="#c9a46a" strokeWidth="1.1" />
+      {[[62, 27, 30], [96, 27, -35], [27, 66, 60], [28, 100, 120], [124, 19, 20]].map(([x, y, a]) => (
+        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="11" ry="4.5" fill="#b9bfa0" opacity="0.7" transform={`rotate(${a} ${x} ${y})`} />
+      ))}
+      <Flower x={24} y={24} r={20} />
+      <Flower x={64} y={14} r={11} fill="#f4d6d6" />
+      <Flower x={14} y={66} r={12} fill="#e3aab0" />
+    </svg>
+  );
+}
+
+function Divider() {
+  return (
+    <div className="my-4 flex w-44 items-center gap-3 text-[#c9a46a]" aria-hidden>
+      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#c9a46a]" />
+      <span className="text-sm">❦</span>
+      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#c9a46a]" />
+    </div>
+  );
+}
+
+function Title({ kicker, children }: { kicker: string; children: ReactNode }) {
+  return (
+    <header className="flex flex-col items-center">
+      <p className="text-[13px] font-semibold uppercase tracking-[0.35em] text-[#a98149]">{kicker}</p>
+      <h2 className="mt-2 font-script text-[44px] leading-[1.2] text-[#8d4f5c]">{children}</h2>
+      <Divider />
+    </header>
+  );
+}
+
 /* ---------- Piezas reutilizables ---------- */
 function Screen({ children }: { children: ReactNode }) {
   return (
@@ -254,7 +301,7 @@ function Screen({ children }: { children: ReactNode }) {
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       exit={{ opacity: 0, y: -24, filter: "blur(8px)" }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-md flex-col items-center justify-center px-6 py-16 text-center"
+      className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-md flex-col items-center justify-center px-7 py-16 text-center"
     >
       {children}
     </motion.section>
@@ -269,7 +316,7 @@ function ContinueBtn({ onClick, label = "Continuar", delay = 0 }: { onClick: () 
       transition={{ delay }}
       whileTap={{ scale: 0.96 }}
       onClick={onClick}
-      className="mt-10 rounded-full px-8 py-3 font-serif text-white shadow-lg"
+      className="btn mt-8"
       style={{ background: GOLD_BTN }}
     >
       {label}
@@ -283,79 +330,73 @@ function Sobre({ onOpen }: { onOpen: () => void }) {
   const go = () => {
     if (opening) return;
     setOpening(true);
-    window.setTimeout(onOpen, 1700);
+    window.setTimeout(onOpen, 2300);
   };
   return (
     <Screen>
-      <motion.div animate={{ opacity: opening ? 0 : 1 }} transition={{ duration: 0.6 }}>
-        <p className="font-serif text-base italic text-[#9a7b5f]">Para alguien muy especial…</p>
+      <motion.div className="flex flex-col items-center" animate={{ opacity: opening ? 0 : 1 }} transition={{ duration: 0.4 }}>
+        <p className="font-script text-[32px] leading-snug text-[#a98149]">Para alguien muy especial…</p>
+        <Divider />
       </motion.div>
 
       <motion.div
-        className="relative mt-10 h-56 w-72 max-w-full"
-        style={{ perspective: 1200 }}
-        animate={opening ? { y: 0 } : { y: [0, -8, 0] }}
-        transition={opening ? { duration: 0.4 } : { duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        onClick={go}
+        className="relative mt-8 h-[196px] shrink-0 w-[292px] cursor-pointer"
+        style={{ perspective: 1000 }}
+        animate={opening ? { y: 20 } : { y: [0, -8, 0] }}
+        transition={opening ? { duration: 0.6 } : { duration: 4, repeat: Infinity, ease: "easeInOut" }}
       >
-        {/* cuerpo del sobre */}
-        <div
-          className="absolute inset-0 rounded-2xl shadow-2xl"
-          style={{ background: "linear-gradient(160deg,#fffdf8,#f6dede)", border: "1px solid #e6cfa6" }}
-        />
-        {/* carta interior */}
+        {/* fondo interior */}
+        <div className="absolute inset-0 rounded-xl bg-[#d99da4] shadow-[0_28px_50px_-18px_rgba(140,70,85,.55)]" />
+        {/* carta: queda oculta tras el frente hasta abrir */}
         <motion.div
-          className="absolute inset-x-5 bottom-5 top-6 z-[2] flex flex-col items-center justify-center gap-1 rounded-xl bg-white shadow"
-          animate={opening ? { y: -95 } : { y: 0 }}
-          transition={{ delay: 0.7, duration: 0.9, ease: "easeOut" }}
+          className="paper absolute inset-x-4 top-3 z-[2] flex h-[168px] flex-col items-center justify-start rounded-lg pt-5"
+          animate={opening ? { y: -112 } : { y: 0 }}
+          transition={{ delay: 0.85, duration: 1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="font-serif text-lg text-[#8a5a5f]">Para Fany</span>
-          <span className="text-xs text-[#b08d5b]">con cariño</span>
+          <span className="font-script text-4xl leading-tight text-[#8d4f5c]">Fany</span>
+          <span className="mt-1 text-sm italic text-[#a98149]">algo hecho solo para ti</span>
         </motion.div>
-        {/* solapa 3D */}
+        {/* frente del sobre */}
+        <svg viewBox="0 0 292 196" className="pointer-events-none absolute inset-0 z-[3] h-full w-full" aria-hidden>
+          <path d="M0 4L146 112L292 4V184Q292 196 280 196H12Q0 196 0 184Z" fill="#f6dcdd" />
+          <path d="M2 194L122 94M290 194L170 94" stroke="#e3bfc2" strokeWidth="1.2" fill="none" />
+          <path d="M0 4L146 112L292 4" stroke="#c9a46a" strokeWidth="1.4" fill="none" />
+        </svg>
+        {/* solapa */}
         <motion.div
-          className="absolute inset-x-0 top-0 z-[3] h-1/2 origin-top"
-          style={{
-            clipPath: "polygon(0 0,100% 0,50% 100%)",
-            transformStyle: "preserve-3d",
-            background: "linear-gradient(180deg,#f8e2e2,#efcfcf)",
-            borderRadius: "16px 16px 0 0",
-          }}
-          animate={opening ? { rotateX: -180 } : { rotateX: 0 }}
-          transition={{ duration: 0.9, ease: "easeInOut" }}
-        />
-        {/* sello */}
+          className="absolute inset-x-0 top-0 h-[116px] origin-top"
+          style={{ transformStyle: "preserve-3d" }}
+          initial={false}
+          animate={opening ? { rotateX: 180, zIndex: 1 } : { rotateX: 0, zIndex: 4 }}
+          transition={{ rotateX: { duration: 0.9, ease: "easeInOut" }, zIndex: { delay: 0.45, duration: 0 } }}
+        >
+          <svg viewBox="0 0 292 116" className="h-full w-full" aria-hidden>
+            <path d="M0 8Q0 0 12 0H280Q292 0 292 8L154 112Q146 118 138 112Z" fill="#efc9cc" stroke="#c9a46a" strokeWidth="1.4" />
+          </svg>
+        </motion.div>
+        {/* sello de lacre */}
         <motion.div
-          className="absolute left-1/2 top-1/2 z-[4] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-2xl text-white shadow-lg"
-          style={{ background: "radial-gradient(circle at 30% 30%,#f0d7a4,#b8905a)" }}
-          animate={opening ? { scale: 0, opacity: 0 } : { scale: 1, opacity: 1 }}
-          transition={{ duration: 0.35 }}
+          className="absolute left-1/2 top-[112px] z-[5] -ml-8 -mt-8 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#f3dcae] text-3xl text-[#fff6ea]"
+          style={{ background: "radial-gradient(circle at 32% 28%,#d6808c,#8d3f50)", boxShadow: "0 6px 14px rgba(90,30,45,.45)" }}
+          animate={opening ? { scale: 1.8, opacity: 0 } : { scale: [1, 1.08, 1], opacity: 1 }}
+          transition={opening ? { duration: 0.45 } : { duration: 1.8, repeat: Infinity }}
         >
           ♥
         </motion.div>
       </motion.div>
 
       {opening && (
-        <Particles
-          mode="burst"
-          count={34}
-          colors={PETAL}
-          chars={["✿", "❀", "♡", "✦"]}
-          origin={{ x: 50, y: 38 }}
-        />
+        <Particles mode="burst" count={46} colors={PETAL} chars={["✿", "❀", "♡", "✦"]} origin={{ x: 50, y: 48 }} />
       )}
 
       <motion.div
-        className="mt-10"
+        className="mt-8 flex flex-col items-center"
         animate={{ opacity: opening ? 0 : 1, y: opening ? 10 : 0 }}
         transition={{ duration: 0.5 }}
       >
-        <p className="font-serif text-2xl text-[#7a4f55]">Fany, tengo una pequeña sorpresa para ti.</p>
-        <motion.button
-          onClick={go}
-          whileTap={{ scale: 0.96 }}
-          className="mt-8 rounded-full px-8 py-3 font-serif text-white shadow-xl"
-          style={{ background: ROSE_BTN }}
-        >
+        <p className="text-[22px] leading-snug text-[#6f3f4a]">Fany, tengo una pequeña sorpresa para ti.</p>
+        <motion.button onClick={go} whileTap={{ scale: 0.96 }} className="btn mt-5" style={{ background: ROSE_BTN }}>
           Abrir mi sorpresa 💌
         </motion.button>
       </motion.div>
@@ -365,11 +406,23 @@ function Sobre({ onOpen }: { onOpen: () => void }) {
 
 function Felicidades({ next }: { next: () => void }) {
   const lines = useTyping(FELICIDADES, 18);
+  // El texto completo va invisible debajo para reservar el alto y que nada se mueva al escribir
+  const typed = (i: number) => (
+    <span className="grid">
+      <span className="invisible col-start-1 row-start-1">{FELICIDADES[i]}</span>
+      <span className="col-start-1 row-start-1">{lines[i]}</span>
+    </span>
+  );
   return (
     <Screen>
-      <h2 className="font-serif text-3xl leading-snug text-[#8a5a5f]">{lines[0]}</h2>
-      <p className="mt-6 min-h-[5rem] text-[17px] leading-relaxed text-[#6d5552]">{lines[1]}</p>
-      <p className="mt-4 min-h-[3rem] text-[17px] leading-relaxed text-[#6d5552]">{lines[2]}</p>
+      <div className="frame w-full">
+        <h2 className="font-script text-[40px] leading-[1.3] text-[#8d4f5c]">{typed(0)}</h2>
+        <div className="flex justify-center">
+          <Divider />
+        </div>
+        <p className="text-[19px] leading-relaxed">{typed(1)}</p>
+        <p className="mt-4 text-[19px] leading-relaxed">{typed(2)}</p>
+      </div>
       <ContinueBtn onClick={next} label="Seguir ✨" delay={5.5} />
     </Screen>
   );
@@ -382,49 +435,50 @@ function Logros({ next }: { next: () => void }) {
     return () => window.clearTimeout(t);
   }, []);
   const stats = [
-    { label: "Promedio", node: <Counter to={99.1} decimals={2} /> },
-    { label: "Materias con 100", node: <Counter to={15} /> },
-    { label: "Materias con calificación numérica", node: <Counter to={20} /> },
+    { label: "materias con 100", node: <Counter to={15} /> },
+    { label: "materias con calificación numérica", node: <Counter to={20} /> },
   ];
   return (
     <Screen>
-      <p className="text-xs uppercase tracking-[0.3em] text-[#b08d5b]">Tus logros</p>
-      <div className="mt-6 grid w-full grid-cols-2 gap-3">
+      <Title kicker="Tus logros">Brillaste, Fany</Title>
+      <div className="relative h-48 w-48">
+        <svg viewBox="0 0 200 200" className="h-full w-full -rotate-90" aria-hidden>
+          <circle cx="100" cy="100" r="88" fill="rgba(255,255,255,.75)" stroke="#efd9d4" strokeWidth="9" />
+          <motion.circle
+            cx="100" cy="100" r="88" fill="none" stroke="#c9a46a" strokeWidth="9" strokeLinecap="round"
+            strokeDasharray={553} initial={{ strokeDashoffset: 553 }} animate={{ strokeDashoffset: 5 }} transition={{ duration: 2, ease: "easeOut" }}
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-5xl font-semibold tabular-nums text-[#a98149]"><Counter to={99.1} decimals={2} /></span>
+          <span className="mt-1 text-sm uppercase tracking-[0.25em] text-[#8a6a6d]">promedio</span>
+        </div>
+      </div>
+      <div className="mt-5 grid w-full grid-cols-2 gap-3">
         {stats.map((s, i) => (
           <motion.div
             key={s.label}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 + i * 0.25 }}
-            className={`rounded-3xl border border-[#ead7b8] bg-white/70 p-4 shadow-md backdrop-blur ${
-              i === 0 ? "col-span-2" : ""
-            }`}
+            transition={{ delay: 0.3 + i * 0.25 }}
+            className="card px-3 py-4"
           >
-            <div className="font-serif text-4xl text-[#b08d5b] tabular-nums">{s.node}</div>
-            <div className="mt-1 text-xs text-[#8a7170]">{s.label}</div>
+            <div className="text-4xl font-semibold tabular-nums text-[#a98149]">{s.node}</div>
+            <div className="mt-1 text-[15px] leading-tight">{s.label}</div>
           </motion.div>
         ))}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1 }}
-          className="col-span-2 rounded-3xl bg-gradient-to-br from-[#f8e2e2] to-[#fff6ea] p-5 shadow-md"
-        >
-          <p className="font-serif text-lg text-[#8a5a5f]">Una futura nutrióloga increíble</p>
-        </motion.div>
       </div>
-
+      <p className="mt-6 font-script text-[30px] leading-snug text-[#8d4f5c]">Una futura nutrióloga increíble</p>
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.4, duration: 1 }}
-        className="mt-8 rounded-2xl border border-[#ead7b8] bg-white/60 px-6 py-5 font-serif italic leading-relaxed text-[#7a4f55]"
+        className="card mt-4 px-6 py-4 text-[18px] italic leading-relaxed text-[#6f3f4a]"
       >
         No solo tienes unos ojos preciosos, también una inteligencia que merece admirarse.
       </motion.p>
-
       {celebrate && (
-        <Particles mode="burst" count={60} colors={[GOLD, "#f4c7cc", "#e8b4b8", "#fff6ea"]} chars={["■", "●", "♥", "✦"]} origin={{ x: 50, y: 30 }} />
+        <Particles mode="burst" count={60} colors={[GOLD, "#f4c7cc", "#d9929c", "#e3c27f"]} chars={["■", "●", "♥", "✦"]} origin={{ x: 50, y: 34 }} />
       )}
       <ContinueBtn onClick={next} delay={2.8} />
     </Screen>
@@ -441,51 +495,59 @@ function GiftBox({
   index,
   anim,
   icon,
+  title,
   isOpen,
   onOpen,
 }: {
   index: number;
   anim: "lid" | "pop" | "flip";
   icon: string;
+  title: string;
   isOpen: boolean;
   onOpen: () => void;
 }) {
   return (
-    <motion.button
-      onClick={onOpen}
-      whileTap={{ scale: 0.94 }}
-      aria-label={`Regalo ${index + 1}`}
-      className="relative h-28 w-28 shrink-0"
-      style={{ perspective: 800 }}
-    >
-      <motion.div
-        className="absolute inset-0 overflow-visible rounded-2xl shadow-lg"
-        style={{ background: "linear-gradient(145deg,#f7d9da,#e8b4b8)" }}
-        animate={isOpen ? GIFT_OPEN[anim] : { rotate: [0, -4, 4, 0] }}
-        transition={isOpen ? { duration: 0.8, ease: "easeInOut" } : { duration: 2.6, repeat: Infinity, repeatDelay: 1.6 }}
+    <div className="flex w-[104px] flex-col items-center">
+      <motion.button
+        onClick={onOpen}
+        whileTap={{ scale: 0.94 }}
+        aria-label={`Regalo ${index + 1}`}
+        className="relative h-[112px] w-[104px]"
+        style={{ perspective: 800 }}
       >
-        <div className="absolute inset-y-0 left-1/2 w-3 -translate-x-1/2" style={{ background: GOLD }} />
-        <div className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2" style={{ background: GOLD }} />
-        {anim === "lid" && (
-          <motion.div
-            className="absolute -inset-x-1.5 -top-3 h-7 origin-bottom-left rounded-xl shadow"
-            style={{ background: "linear-gradient(145deg,#f0d7a4,#c9a46a)" }}
-            animate={isOpen ? { y: -58, rotate: -28, opacity: 0 } : { y: 0, rotate: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          />
-        )}
-      </motion.div>
-      {isOpen && (
-        <motion.span
-          initial={{ scale: 0, rotate: -90, opacity: 0 }}
-          animate={{ scale: 1, rotate: 0, opacity: 1 }}
-          transition={{ delay: 0.35, type: "spring", stiffness: 180, damping: 12 }}
-          className="pointer-events-none absolute inset-0 flex items-center justify-center text-4xl text-[#b08d5b]"
+        <motion.div
+          className="absolute inset-x-1 bottom-0 top-5"
+          animate={isOpen ? GIFT_OPEN[anim] : { rotate: [0, -4, 4, 0] }}
+          transition={isOpen ? { duration: 0.8, ease: "easeInOut" } : { duration: 2.4, delay: index * 0.3, repeat: Infinity, repeatDelay: 1.6 }}
         >
-          {icon}
-        </motion.span>
-      )}
-    </motion.button>
+          <div className="absolute inset-0 rounded-b-xl shadow-lg" style={{ background: "linear-gradient(145deg,#efc0c5,#cf8791)" }} />
+          <div className="absolute inset-y-0 left-1/2 w-3.5 -translate-x-1/2" style={{ background: GOLD_BTN }} />
+          <motion.div
+            className="absolute -inset-x-1.5 -top-2 origin-bottom-left"
+            animate={isOpen && anim === "lid" ? { y: -44, rotate: -26, opacity: 0 } : { y: 0, rotate: 0, opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <svg viewBox="0 0 60 24" className="mx-auto -mb-1 h-6 w-16" aria-hidden>
+              <path d="M30 22C14 22 2 14 8 6S26 6 30 22ZM30 22C46 22 58 14 52 6S34 6 30 22Z" fill="none" stroke="#c9a46a" strokeWidth="4" />
+            </svg>
+            <div className="relative h-6 rounded-md shadow" style={{ background: "linear-gradient(145deg,#f7d6d9,#dfa0a9)" }}>
+              <div className="absolute inset-y-0 left-1/2 w-3.5 -translate-x-1/2" style={{ background: GOLD_BTN }} />
+            </div>
+          </motion.div>
+        </motion.div>
+        {isOpen && (
+          <motion.span
+            initial={{ scale: 0, rotate: -90, opacity: 0 }}
+            animate={{ scale: 1, rotate: 0, opacity: 1 }}
+            transition={{ delay: 0.5, type: "spring", stiffness: 180, damping: 12 }}
+            className="pointer-events-none absolute left-1/2 top-1/2 -ml-9 -mt-8 flex h-[72px] w-[72px] items-center justify-center rounded-full border-2 border-[#c9a46a] bg-[#fffaf4] text-3xl text-[#a98149] shadow-lg"
+          >
+            {icon}
+          </motion.span>
+        )}
+      </motion.button>
+      <span className="mt-3 min-h-[2.6em] text-[15px] leading-tight text-[#8a6a6d]">{isOpen ? title : "Tócame"}</span>
+    </div>
   );
 }
 
@@ -499,16 +561,13 @@ function Regalos({ next }: { next: () => void }) {
   const allOpen = opened.every(Boolean);
   return (
     <Screen>
-      <p className="text-xs uppercase tracking-[0.3em] text-[#b08d5b]">Tres regalos</p>
-      <h2 className="mt-2 font-serif text-3xl text-[#8a5a5f]">Ábrelos uno por uno</h2>
-
-      <div className="mt-8 flex gap-3">
+      <Title kicker="Tres regalos">Ábrelos uno por uno</Title>
+      <div className="mt-2 flex justify-center gap-3">
         {GIFTS.map((g, i) => (
-          <GiftBox key={g.title} index={i} anim={g.anim} icon={g.icon} isOpen={opened[i]} onOpen={() => open(i)} />
+          <GiftBox key={g.title} index={i} anim={g.anim} icon={g.icon} title={g.title} isOpen={opened[i]} onOpen={() => open(i)} />
         ))}
       </div>
-
-      <div className="mt-8 min-h-[160px] w-full">
+      <div className="mt-5 min-h-[190px] w-full">
         <AnimatePresence mode="wait">
           {active !== null && (
             <motion.div
@@ -516,16 +575,15 @@ function Regalos({ next }: { next: () => void }) {
               initial={{ opacity: 0, y: 16, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.5 }}
-              className="rounded-3xl border border-[#e7d2b0] bg-white/70 p-6 shadow-lg backdrop-blur"
+              transition={{ duration: 0.45 }}
+              className="frame"
             >
-              <h3 className="font-serif text-xl text-[#b08d5b]">{GIFTS[active].title}</h3>
-              <p className="mt-3 leading-relaxed text-[#6d5552]">{GIFTS[active].text}</p>
+              <h3 className="font-script text-[32px] leading-tight text-[#8d4f5c]">{GIFTS[active].title}</h3>
+              <p className="mt-2 text-[19px] leading-relaxed">{GIFTS[active].text}</p>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-
       {allOpen && <ContinueBtn onClick={next} />}
     </Screen>
   );
@@ -535,15 +593,14 @@ function Carta({ next }: { next: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <Screen>
-      <p className="text-xs uppercase tracking-[0.3em] text-[#b08d5b]">Una carta para ti</p>
+      <Title kicker="Una carta">Solo para ti</Title>
       <motion.div
         role="button"
         tabIndex={0}
         onClick={() => setOpen(true)}
         onKeyDown={(e) => e.key === "Enter" && setOpen(true)}
         whileHover={open ? undefined : { y: -4 }}
-        className="mt-8 w-full overflow-hidden rounded-[28px] border border-[#ead7b8] p-7 text-left shadow-xl"
-        style={{ background: "#fffdf9" }}
+        className="frame paper w-full cursor-pointer !text-left text-[19px]"
       >
         {!open ? (
           <div className="flex flex-col items-center py-10">
@@ -588,11 +645,11 @@ function Final() {
     <Screen>
       {stage === 0 && (
         <>
-          <p className="font-serif text-lg text-[#8a5a5f]">Una última cosita…</p>
+          <Title kicker="Espera">Una última cosita…</Title>
           <motion.button
             onClick={() => setStage(1)}
             whileTap={{ scale: 0.96 }}
-            className="mt-8 rounded-full px-8 py-3 font-serif text-white shadow-xl"
+            className="btn mt-4"
             style={{ background: ROSE_BTN }}
           >
             Todavía falta algo…
@@ -609,8 +666,8 @@ function Final() {
       )}
 
       {stage === 1 && (
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6, duration: 0.8 }}>
-          <p className="font-serif text-2xl leading-relaxed text-[#7a4f55]">
+        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6, duration: 0.8 }} className="flex flex-col items-center">
+          <p className="frame font-script text-[42px] leading-[1.35] text-[#8d4f5c]">
             100 en tus materias y otro 100 en lo bonita que eres.
           </p>
           <motion.button
@@ -619,7 +676,7 @@ function Final() {
             transition={{ delay: 1.6 }}
             onClick={() => setStage(2)}
             whileTap={{ scale: 0.96 }}
-            className="mt-10 rounded-full px-8 py-3 font-serif text-white shadow-xl"
+            className="btn relative z-[55] mt-8"
             style={{ background: GOLD_BTN }}
           >
             Aceptar mi cafecito ☕
@@ -630,8 +687,8 @@ function Final() {
       {stage === 2 && (
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
           <Particles mode="burst" count={50} colors={[GOLD, ROSE, "#fff6ea"]} chars={["♥", "☕", "✦"]} origin={{ x: 50, y: 40 }} />
-          <p className="font-serif text-3xl text-[#8a5a5f]">¡Qué bonito! ☕❤️</p>
-          <p className="mt-4 text-sm leading-relaxed text-[#8a7170]">
+          <p className="font-script text-5xl leading-snug text-[#8d4f5c]">¡Qué bonito! ☕❤️</p>
+          <p className="mt-4 text-[18px] leading-relaxed">
             Se abrirá WhatsApp con el mensaje listo. Tú decides si lo envías.
           </p>
           <motion.a
@@ -639,7 +696,7 @@ function Final() {
             target="_blank"
             rel="noopener noreferrer"
             whileTap={{ scale: 0.96 }}
-            className="mt-8 inline-block rounded-full px-8 py-3 font-serif text-white shadow-xl"
+            className="btn mt-8 inline-block"
             style={{ background: ROSE_BTN }}
           >
             Abrir WhatsApp 💬
@@ -659,9 +716,18 @@ export default function Sorpresa() {
   return (
     <main
       className="relative min-h-[100dvh] overflow-hidden"
-      style={{ background: "radial-gradient(ellipse at top,#fffdf8 0%,#fbeeee 45%,#f4d6d6 100%)" }}
+      style={{ background: "radial-gradient(circle at 15% 85%,rgba(233,190,195,.55),transparent 45%),radial-gradient(circle at 90% 18%,rgba(226,196,140,.35),transparent 40%),radial-gradient(ellipse at top,#fffdf8 0%,#fbeeee 50%,#f3d4d6 100%)" }}
     >
       <Ambient />
+      <Corner className="left-0 top-0" />
+      <Corner className="bottom-0 right-0 rotate-180" />
+      {step !== "sobre" && (
+        <div className="pointer-events-none fixed inset-x-0 top-0 z-20 flex justify-center gap-2 pt-[max(1.6rem,env(safe-area-inset-top))]" aria-hidden>
+          {ORDER.slice(1).map((o) => (
+            <span key={o} className={`h-1.5 rounded-full transition-all duration-500 ${o === step ? "w-6 bg-[#c9a46a]" : "w-1.5 bg-[#dfc3b4]"}`} />
+          ))}
+        </div>
+      )}
       <AnimatePresence mode="wait">
         {step === "sobre" && <Sobre key="sobre" onOpen={next} />}
         {step === "felicidades" && <Felicidades key="felicidades" next={next} />}
@@ -674,10 +740,10 @@ export default function Sorpresa() {
       <button
         onClick={music.toggle}
         aria-label={music.on ? "Pausar música" : "Activar música"}
-        className="fixed bottom-5 right-5 z-[60] rounded-full border border-[#e6cfa6] bg-white/80 px-4 py-2 font-serif text-sm text-[#8a5a5f] shadow-lg backdrop-blur"
-        style={{ bottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
+        className="fixed right-3 z-[60] flex h-11 w-11 items-center justify-center rounded-full border border-[#e6cfa6] bg-white/90 text-lg text-[#8d4f5c] shadow-md"
+        style={{ top: "max(0.75rem, env(safe-area-inset-top))" }}
       >
-        {music.on ? "♫ Pausar" : "♪ Música"}
+        {music.on ? "❚❚" : "♪"}
       </button>
     </main>
   );
