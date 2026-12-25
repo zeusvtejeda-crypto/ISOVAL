@@ -1,0 +1,28 @@
+@import "@fontsource/great-vibes/400.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-text-size-adjust: 100%; background: #2a0a17; }
+body {
+  margin: 0;
+  color: #f7e7da;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.55;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button { cursor: pointer; font-family: inherit; }
+
+@layer components {
+  .btn { @apply inline-block rounded-full border border-[#f3d9a4]/60 px-8 py-3.5 text-[19px] font-semibold text-[#3a0d1d]; background: linear-gradient(135deg, #f8e2ae, #cfa35a); box-shadow: 0 14px 34px -12px rgba(232, 190, 110, 0.65); }
+  .btn-ghost { @apply inline-block rounded-full border border-[#e8b4b8]/60 bg-white/5 px-7 py-3.5 text-[19px] text-[#f7dfe0] backdrop-blur; }
+  .frame { @apply relative rounded-[26px] border border-[#d9b370]/60 bg-[#3d0f20]/75 px-6 py-8 backdrop-blur; outline: 1px solid rgba(217, 179, 112, 0.3); outline-offset: -8px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+}
