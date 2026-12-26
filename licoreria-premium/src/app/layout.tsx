@@ -46,6 +46,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd />
         {children}
+        <div style={{ background: "#111", color: "#fff", fontSize: 13, lineHeight: 1.6, textAlign: "center", padding: "16px 16px 90px" }}>
+          Sitio desarrollado por VILLEDA ·{" "}
+          <a href="https://villeda.com.mx/aviso-sitios" style={{ color: "#fff", textDecoration: "underline" }}>Aviso legal y privacidad</a>
+        </div>
       </body>
     </html>
   );
