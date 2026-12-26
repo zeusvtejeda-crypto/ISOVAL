@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  output: process.env.STATIC_EXPORT ? "export" : undefined,
+  images: { unoptimized: !!process.env.STATIC_EXPORT, formats: ["image/avif", "image/webp"] },
   transpilePackages: ["three"],
   async headers() {
     return [
