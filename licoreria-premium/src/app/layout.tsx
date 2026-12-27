@@ -3,6 +3,7 @@ import { Bangers, Cormorant_Garamond, Inter } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { JsonLd } from "./JsonLd";
 import "./globals.css";
+import CookieNotice from "@/components/CookieNotice";
 
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" });
 const comic = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-comic", display: "swap" });
@@ -46,9 +47,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd />
         {children}
+        <CookieNotice />
         <div style={{ background: "#111", color: "#fff", fontSize: 13, lineHeight: 1.6, textAlign: "center", padding: "16px 16px 90px" }}>
           Sitio desarrollado por VILLEDA ·{" "}
-          <a href="https://villeda.com.mx/aviso-sitios" style={{ color: "#fff", textDecoration: "underline" }}>Aviso legal y privacidad</a>
+          <a href="/privacidad" style={{ color: "#fff", textDecoration: "underline" }}>Aviso de privacidad</a> ·{" "}
+          <a href="/terminos" style={{ color: "#fff", textDecoration: "underline" }}>Términos</a> ·{" "}
+          <a href="https://villeda.com.mx/aviso-sitios" style={{ color: "#fff", textDecoration: "underline" }}>Aviso legal</a>
         </div>
       </body>
     </html>
