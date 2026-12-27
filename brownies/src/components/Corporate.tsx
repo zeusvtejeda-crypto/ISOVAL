@@ -44,7 +44,7 @@ export default function Corporate() {
         </div>
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <div data-corp-img className="frame hidden md:block"><ImageSlot emblem="building" src={null} alt="Regalos corporativos" hint="/fotos/corporativo.jpg" className="aspect-[4/5] w-full max-md:aspect-[16/7]" sizes="(max-width:1024px) 90vw, 45vw" /></div>
+            <div data-corp-img className="frame hidden md:block"><ImageSlot src="/fotos/regalo.webp" alt="Caja de brownies para regalo empresarial" hint="" className="aspect-[4/5] w-full max-md:aspect-[16/7]" sizes="(max-width:1024px) 90vw, 45vw" /></div>
             <ul data-chips className="mt-4 flex md:mt-8 flex-wrap gap-2">{site.sectors.map((s) => <li data-chip key={s} className="glass glass-light rounded-full px-5 py-3 text-xs uppercase tracking-[.18em]">{s}</li>)}</ul>
           </div>
           <form id="cotizar" onSubmit={submit} className="glass glass-light scroll-mt-28 space-y-5 rounded-[32px] p-6 md:p-10">

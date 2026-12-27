@@ -143,3 +143,39 @@ section[id] { scroll-margin-top: 5rem; }
 .wood .btn-dark { background: linear-gradient(135deg, #E8CB8A, #C9A45C 55%, #A8812F); color: #1F130B; border-color: transparent; }
 .btn { white-space: normal; text-align: center; }
 @media (min-width: 640px) { .btn { white-space: nowrap; } }
+
+/* ===== Rediseño boutique (dic 2026): crema, cacao y listón café ===== */
+html { color-scheme: light; background: #FAF6EF; scrollbar-color: #8A4B1F #FAF6EF; }
+body { background-color: #FAF6EF; color: #2A1710; }
+[data-theme="light"], .wood, .ivory { background-color: #FAF6EF; color: #2A1710; }
+#catalogo, #preguntas { background-color: #FFFFFF; }
+#ocasiones { background-color: #F1E8DA; }
+.eyebrow, .wood .eyebrow, .ivory .eyebrow, .wood .text-gold, .ivory .text-gold { color: #8A4B1F !important; }
+.ribbon-text { color: #8A4B1F; }
+.hero .display { line-height: .98; }
+.arch { border-radius: 999px 999px 24px 24px; box-shadow: 0 40px 70px -40px rgba(70,35,15,.55); }
+@media (max-width: 767px) { .arch { border-radius: 24px; } }
+.ribbon { height: 14px; background: linear-gradient(180deg, #7A3F1C, #4E2610); }
+.btn-dark, .wood .btn-dark, .ivory .btn-dark { background: #2A1710; color: #FAF6EF; border: 1px solid #2A1710; }
+.btn-dark:hover, .wood .btn-dark:hover, .ivory .btn-dark:hover { background: #8A4B1F; border-color: #8A4B1F; color: #FFF; }
+.btn-line { border: 1px solid #2A1710; color: #2A1710; }
+.btn-gold, .btn-gold:hover { background: #8A4B1F; color: #FFF; box-shadow: none; }
+.btn-gold:hover { background: #6B3916; }
+.pulse-gold, .btn-gold::after { animation: none; display: revert; } .btn-gold::after { content: none; }
+.wood .glass, .wood .glass-light, .ivory .glass, .ivory .glass-light { background: #FFFFFF; color: #2A1710; border: 1px solid #E6D9C4; box-shadow: 0 18px 40px -30px rgba(70,35,15,.4); }
+.glass-light::before, .glass::before { display: none; }
+.frame::before, .frame::after { display: none; }
+.nav-light, .nav-light.glass { background: rgba(255,252,247,.94); border: 1px solid #E6D9C4; color: #2A1710; box-shadow: 0 12px 30px -20px rgba(70,35,15,.45); }
+.wood .field, .wood .field-light { background: #FBF7F0; border-color: #D9C8AC; color: #2A1710; }
+.wood .field::placeholder, .wood .field-light::placeholder { color: rgba(42,23,16,.55); }
+/* bloques de cacao oscuro */
+#empresas { background-color: #2A1710; color: #FAF6EF; }
+#empresas .eyebrow, #empresas .text-gold, #empresas [data-corp-title] span { color: #EBCB8B !important; }
+#empresas [data-corp-title] { color: #FAF6EF; }
+#empresas [data-corp-title] > span:not(:last-child) span { color: #FAF6EF !important; }
+#empresas .btn-ghost.glass { background: transparent; color: #FAF6EF; border-color: rgba(250,246,239,.5); }
+#empresas form .eyebrow { color: #8A4B1F !important; }
+#ordenar { background-color: #F1E8DA; }
+#ordenar > .bg-gradient-to-b, #ordenar [data-conv-img] { display: none; }
+footer.wood { background-color: #2A1710; color: #FAF6EF; }
+footer.wood .eyebrow, footer.wood [data-foot-brand] { color: #EBCB8B !important; }

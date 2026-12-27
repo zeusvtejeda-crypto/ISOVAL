@@ -28,7 +28,7 @@ export default function Nav() {
   return (
     <>
       <header ref={ref} className={`fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 transition-transform duration-500 md:pt-5 ${hidden && !menu ? "-translate-y-[140%]" : ""}`}>
-        <nav aria-label="Principal" className="glass !bg-espresso/60 flex w-full max-w-5xl items-center justify-between rounded-full py-2 pl-5 pr-2 text-warm gap-2 min-w-0">
+        <nav aria-label="Principal" className="glass nav-light flex w-full max-w-5xl items-center justify-between rounded-full py-2 pl-5 pr-2 gap-2 min-w-0">
           <a href="#inicio" onClick={(e) => { e.preventDefault(); go("inicio"); }} className="display shrink-0 whitespace-nowrap text-[.95rem] tracking-[.1em] sm:text-xl sm:tracking-[.18em]">{site.brand.name}</a>
           <ul className="hidden items-center gap-8 md:flex">
             {site.nav.map((n) => (
@@ -53,7 +53,7 @@ export default function Nav() {
       <AnimatePresence>
         {menu && (
           <motion.div initial={{ clipPath: "circle(0% at calc(100% - 40px) 40px)" }} animate={{ clipPath: "circle(150% at calc(100% - 40px) 40px)" }} exit={{ clipPath: "circle(0% at calc(100% - 40px) 40px)" }} transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-center bg-espresso/95 px-8 text-warm backdrop-blur-xl md:hidden" role="dialog" aria-label="Menú">
+            className="fixed inset-0 z-40 flex flex-col justify-center bg-[#FAF6EF] px-8 text-[#2A1710] backdrop-blur-xl md:hidden" role="dialog" aria-label="Menú">
             <ul className="space-y-2">
               {site.nav.map((n, i) => (
                 <motion.li key={n.id} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.25 + i * 0.07, duration: 0.6 }}>

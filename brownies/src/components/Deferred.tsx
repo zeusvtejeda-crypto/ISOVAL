@@ -3,7 +3,6 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
 const SmoothScroll = dynamic(() => import("./SmoothScroll"), { ssr: false });
-const ThemeShift = dynamic(() => import("./ThemeShift"), { ssr: false });
 const FluidScroll = dynamic(() => import("./FluidScroll"), { ssr: false });
 const Cursor = dynamic(() => import("./Cursor"), { ssr: false });
 
@@ -20,5 +19,5 @@ export default function Deferred() {
     return () => { window.removeEventListener("pointerdown", first); window.removeEventListener("scroll", first); if (!w.requestIdleCallback) clearTimeout(id); };
   }, []);
   if (!on) return null;
-  return <><SmoothScroll /><ThemeShift /><FluidScroll /><Cursor /></>;
+  return <><SmoothScroll /><FluidScroll /><Cursor /></>;
 }

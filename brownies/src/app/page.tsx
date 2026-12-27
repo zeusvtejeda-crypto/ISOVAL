@@ -4,8 +4,6 @@ import Deferred from "@/components/Deferred";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import { SceneCine } from "@/components/Story";
-import ChocolateDrip from "@/components/ChocolateDrip";
-import BoxOpen from "@/components/BoxOpen";
 import Catalog from "@/components/Catalog";
 import Corporate from "@/components/Corporate";
 import Conversion from "@/components/Conversion";
@@ -25,9 +23,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <ChocolateDrip />
         <SceneCine />
-        <BoxOpen />
         <Occasions />
         <Catalog />
         <Trust />
