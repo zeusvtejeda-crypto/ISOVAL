@@ -1114,6 +1114,7 @@ V.ajustes=function(){
   '<div class="bento">'+
    '<div class="w">'+card('Apariencia','sun','<label class="f">Tema</label>'+seg('theme',[['dark','Oscuro'],['light','Claro'],['auto','Automático']],th)+'<p class="note" style="margin-top:10px">Automático sigue la configuración de tu Mac, iPad o iPhone.</p><label class="f">Centro de operaciones</label><button class="btn" id="lreset2">'+ic('grid','s')+'Restablecer widgets</button>')+'</div>'+
    '<div class="w">'+cloudCard()+'</div>'+
+   (CLOUD.user?'<div class="w">'+card('Voice OS','bell','<p class="note" style="margin-bottom:12px">Llamadas con asistente virtual, historial y gasto.</p><a class="btn" href="voz.html">Abrir Voice OS</a>')+'</div>':'')+
    '<div class="w l">'+card('Negocio','building','<div class="row"><div><label class="f" for="an">Nombre</label><input id="an" value="'+esc(DB.cfg.nombre)+'"/></div><div><label class="f" for="am">Meta mensual ($)</label><input id="am" inputmode="numeric" value="'+DB.cfg.meta+'"/></div><div style="max-width:120px"><label class="f" for="ac">Color de marca</label><input type="color" id="ac" value="'+esc(bizColor())+'"/></div></div>'+
     '<label class="f" for="as">'+esc(x.staff)+' (separados por coma)</label><input id="as" value="'+esc(DB.cfg.staff.join(', '))+'"/>'+
     '<label class="f" for="ag">Categorías de gasto (separadas por coma)</label><input id="ag" value="'+esc(DB.cfg.gastosCat.join(', '))+'"/>'+
